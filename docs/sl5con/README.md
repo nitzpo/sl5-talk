@@ -64,6 +64,12 @@
   better: RAND's site refuses downloads from the container), the real blocks JSON, the reviewer agent's report
   (link-review-2026-11.md, verbatim) in a Claude Code window; S8 = the ICD 203 table cropped from the public PDF.
 
+- Distillation (Nitzan, Nov 29): not a hard SL3 ceiling ("in theory there could be a solution for distillation that's
+  good enough"). v2 asked to make it counterable by a research-gated control + a gap preset. QG row 5 added:
+  "Copying the model through its API (distillation)" (c-QG.distill). On screen: "the simulator", never "my simulator".
+- The bottom strip (ledger) is labelled "My numbers, fixed by this room"; slot titles carry the unit; values the
+  simulator hasn't produced yet read "at the pin" (filled from model-values.json after the pin).
+
 ## Facts checked
 - Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
   warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.

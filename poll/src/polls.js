@@ -159,6 +159,8 @@ function qgRows() {
     ["hardware", "Hardware attack after a break-in (incl. chip-level tamper)"],
     ["api", "Weights leaking out through the API"],
     ["ownmodel", "The lab's own model manipulating its operators"],
+    // ✅ Nov 29 (Nitzan, option a): distillation as its own gap; v2 makes it counterable by a research-gated control
+    ["distill", "Copying the model through its API (distillation)"],
   ].map(([k, q]) => ({ id: `c-QG.${k}`, grp: "c-QG", short: q, q, o, bins, lo: 1, hi: 4 }));
 }
 

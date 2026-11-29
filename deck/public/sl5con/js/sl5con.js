@@ -24,18 +24,20 @@
     if (ss.some(function (s) { return !s.ok || !s.p50; })) return { low: true };
     return { txt: f(ss) };
   }
+  // titles carry the unit; values are bare numbers so "mine → yours" fits one line
+  function num(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ""); }
   var SLOTS = [
-    { k: "bar", t: "The bar", mine: "2 of 10", v: function () { return need(["c-Q12"], function (s) { return of10(s[0].p50.v); }); } },
-    { k: "strong", t: "A strong control", mine: "4 and 3 of 10", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return of10(s[0].p50.v).replace(" of 10", "") + " and " + of10(s[1].p50.v); }); } },
-    { k: "detect", t: "Noticed × stopped", mine: "5 of 10", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return of10(s[0].p50.v * s[1].p50.v / 10); }); } },
-    { k: "exit", t: "Insider exit", mine: "–", v: function () { return need(["c-Q15"], function (s) { return of10(s[0].p50.v); }); } },
-    { k: "lead", t: "Time to activate", mine: "–", v: function () { var a = actNow(); return a && a.txt ? { txt: Math.round(a.txt.months) + " months" } : a; } },
-    { k: "cap", t: "In build at once", mine: "12 (Crash 24)", v: function () { return need(["c-CAP"], function (s) { return Math.round(s[0].p50.v) + " controls"; }); } },
-    { k: "gaps", t: "Gaps closable", mine: "1 of 4", v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of 4"; }); } },
+    { k: "bar", t: "The bar, of 10", mine: "2", v: function () { return need(["c-Q12"], function (s) { return num(s[0].p50.v); }); } },
+    { k: "strong", t: "Strong controls, of 10", mine: "4, 3", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return num(s[0].p50.v) + ", " + num(s[1].p50.v); }); } },
+    { k: "detect", t: "Noticed × stopped, of 10", mine: "5", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return num(s[0].p50.v * s[1].p50.v / 10); }); } },
+    { k: "exit", t: "Insider exit, of 10", mine: null, v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
+    { k: "lead", t: "Time to activate", mine: null, v: function () { var a = actNow(); return a && a.txt ? { txt: Math.round(a.txt.months) + " mo" } : a; } },
+    { k: "cap", t: "Controls in build at once", mine: "12", v: function () { return need(["c-CAP"], function (s) { return String(Math.round(s[0].p50.v)); }); } },
+    { k: "gaps", t: "Gaps closable", mine: "1 of " + QG.length, v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of " + QG.length; }); } },
     { k: "serve", t: "Serving", mine: "Public API", v: function () {
       var d = SL5Poll.store["c-Q8"]; if (!d || !d.counts || !S.total(d.counts)) return null;
       if (S.total(d.counts) < S.MIN) return { low: true };
-      return { txt: ["Public API", "Vetted only", "Internal only"][S.plurality(d.counts)] };
+      return { txt: ["Public API", "Vetted", "Internal"][S.plurality(d.counts)] };
     } },
   ];
 
@@ -46,12 +48,14 @@
     var on = !!(el && el.hasAttribute("data-ledger"));
     led.classList.toggle("is-on", on);
     if (!on) return;
-    led.innerHTML = SLOTS.filter(function (s) { return inDeck(s.k); }).map(function (s) {
+    // mine: null = the simulator's value comes with the pinned version (research/sl5con/model-values.json)
+    led.innerHTML = '<div class="led-h"><b>My numbers</b><span>fixed by this room</span></div>' + SLOTS.filter(function (s) { return inDeck(s.k); }).map(function (s) {
       var v = null; try { v = s.v(); } catch (e) { console.error(e); }
       var cls = "slot" + (v && v.txt ? " is-yours" : "") + (v && v.low ? " is-low" : "") + (el.dataset.slot === s.k ? " is-cur" : "");
-      var val = v && v.txt ? '<span class="sl-mine">' + s.mine + '</span><span class="sl-arrow">→</span><span class="sl-yours">' + v.txt + "</span>"
-        : '<span class="sl-mine">' + s.mine + "</span>" + (v && v.low ? '<span class="sl-note">too few answers: mine stays</span>' : "");
-      return '<div class="' + cls + '"><span class="sl-t">' + s.t + "</span>" + val + "</div>";
+      var mine = s.mine == null ? '<span class="sl-pend">at the pin</span>' : '<span class="sl-mine">' + s.mine + "</span>";
+      var val = v && v.txt ? mine + '<span class="sl-yours">' + v.txt + "</span>"
+        : mine + (v && v.low ? '<span class="sl-note">too few answers: mine stays</span>' : "");
+      return '<div class="' + cls + '"><span class="sl-t">' + s.t + '</span><span class="sl-v">' + val + "</span></div>";
     }).join("");
   }
 

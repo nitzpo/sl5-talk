@@ -720,6 +720,41 @@ window.SL5_POLLS = {
    "talk": "sl5con",
    "hide": true,
    "skip": true,
+   "id": "c-QG.distill",
+   "grp": "c-QG",
+   "short": "Copying the model through its API (distillation)",
+   "q": "Copying the model through its API (distillation)",
+   "o": [
+    "Solved today",
+    "Known engineering",
+    "Needs research",
+    "No known approach"
+   ],
+   "bins": [
+    [
+     0.5,
+     1.5
+    ],
+    [
+     1.5,
+     2.5
+    ],
+    [
+     2.5,
+     3.5
+    ],
+    [
+     3.5,
+     4.5
+    ]
+   ],
+   "lo": 1,
+   "hi": 4
+  },
+  {
+   "talk": "sl5con",
+   "hide": true,
+   "skip": true,
    "id": "c-Q8",
    "grp": "c-Q8",
    "short": "At SL5: how is the top model used?",
@@ -1116,7 +1151,8 @@ window.SL5_POLLS = {
    "c-QG.airgap",
    "c-QG.hardware",
    "c-QG.api",
-   "c-QG.ownmodel"
+   "c-QG.ownmodel",
+   "c-QG.distill"
   ],
   "c-Q8": [
    "c-Q8"
