@@ -179,11 +179,10 @@ export const FORMS = {
   "c-N1": {},
 };
 
-const SL5CON_LINKS = [
-  { t: "Play with the simulator", s: "Open it on a computer: it's not built for phones.", u: "https://nitzpo.github.io/sl5/" },
+const SL5CON_LINKS = [ // no report links: this room has read them (Nitzan, Nov 29)
+  { t: "Play with the simulator", s: "SL5 Explorable. Open it on a computer: it's not built for phones.", u: "https://nitzpo.github.io/sl5/" },
+  { t: "The 6-minute introduction", s: "Works on your phone", u: "https://nitzpo.github.io/sl5/v2/intro/" },
   { t: "Break my simulator", s: "Open source. Disagree with a number? It's a one-file JSON change.", u: "https://github.com/nitzpo/sl5" },
-  { t: "RAND: Securing AI Model Weights", s: "RR-A2849-1", u: "https://www.rand.org/pubs/research_reports/RRA2849-1.html" },
-  { t: "The SL5 Standard", s: "Security Level 5", u: "https://standard.sl5.org/" },
   { t: "Talk to me", s: "Book a 1:1 today, or LinkedIn", u: "https://www.linkedin.com/in/nitzan-pomerantz/" },
 ];
 

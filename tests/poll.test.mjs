@@ -289,7 +289,7 @@ test("poll worker: SL5Con features", async (t) => {
     assert.equal(s.mode, "links");
     assert.equal(s.talk, "sl5con");
     const lp = await (await get("/links?t=sl5con")).text();
-    assert.match(lp, /standard\.sl5\.org/);
+    assert.match(lp, /v2\/intro/);
     const csv = await (await get("/api/admin/export.csv", auth)).text();
     assert.match(csv, /"Skip \/ not my area"/);
   });

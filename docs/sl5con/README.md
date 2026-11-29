@@ -30,6 +30,14 @@
 9. Phones after close: "Results on the screen" (no bars on phones).
 10. Simulator slide: Playwright capture of live v2; caption `nitzpo.github.io/sl5` (version picker).
 
+## Decisions (Nitzan, Nov 29, round 2)
+- A. Non-proactive story = Reactive CISO. Finale stories: Reactive · Proactive · Crash (best case).
+- B. All stories start in 2026, from today's posture ("we don't care about the past"). A simulator fix (v2 session);
+  the deck shifts the stories itself only as a stopgap.
+- C. Title: something about SL5 Explorable, not just the conference name. The talk must not be just polls: context
+  slides where relevant, a basics refresher at the start (terms), what the simulator is, and how it was built.
+- D. Phone links: no report links (this room has read them): simulator, the v2 intro, the repo, 1:1 / LinkedIn.
+
 ## Facts checked
 - Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
   warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.

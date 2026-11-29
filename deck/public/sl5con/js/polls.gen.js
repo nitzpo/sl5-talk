@@ -1117,23 +1117,18 @@ window.SL5_POLLS = {
  "LINKS": [
   {
    "t": "Play with the simulator",
-   "s": "Open it on a computer: it's not built for phones.",
+   "s": "SL5 Explorable. Open it on a computer: it's not built for phones.",
    "u": "https://nitzpo.github.io/sl5/"
+  },
+  {
+   "t": "The 6-minute introduction",
+   "s": "Works on your phone",
+   "u": "https://nitzpo.github.io/sl5/v2/intro/"
   },
   {
    "t": "Break my simulator",
    "s": "Open source. Disagree with a number? It's a one-file JSON change.",
    "u": "https://github.com/nitzpo/sl5"
-  },
-  {
-   "t": "RAND: Securing AI Model Weights",
-   "s": "RR-A2849-1",
-   "u": "https://www.rand.org/pubs/research_reports/RRA2849-1.html"
-  },
-  {
-   "t": "The SL5 Standard",
-   "s": "Security Level 5",
-   "u": "https://standard.sl5.org/"
   },
   {
    "t": "Talk to me",
