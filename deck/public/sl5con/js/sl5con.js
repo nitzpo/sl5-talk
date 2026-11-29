@@ -26,33 +26,41 @@
   }
   // titles carry the unit; values are bare numbers so "mine → yours" fits one line
   function num(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ""); }
+  // Plain-words titles (Nitzan, Nov 29: "the texts are not clear"); each slot appears once its question has been asked
   var SLOTS = [
-    { k: "bar", t: "The bar, of 10", mine: "2", v: function () { return need(["c-Q12"], function (s) { return num(s[0].p50.v); }); } },
-    { k: "strong", t: "Strong controls, of 10", mine: "4, 3", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return num(s[0].p50.v) + ", " + num(s[1].p50.v); }); } },
-    { k: "detect", t: "Noticed × stopped, of 10", mine: "5", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return num(s[0].p50.v * s[1].p50.v / 10); }); } },
-    { k: "exit", t: "Insider exit, of 10", mine: null, v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
-    { k: "lead", t: "Time to activate", mine: null, v: function () { var a = actNow(); return a && a.txt ? { txt: Math.round(a.txt.months) + " mo" } : a; } },
-    { k: "cap", t: "Controls in build at once", mine: "12", v: function () { return need(["c-CAP"], function (s) { return String(Math.round(s[0].p50.v)); }); } },
-    { k: "gaps", t: "Gaps closable", mine: "1 of " + QG.length, v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of " + QG.length; }); } },
-    { k: "serve", t: "Serving", mine: "Public API", v: function () {
+    { k: "bar", t: "Attacks allowed at SL5 (of 10)", mine: "2", v: function () { return need(["c-Q12"], function (s) { return num(s[0].p50.v); }); } },
+    { k: "strong", t: "Beat a 2-person rule, a one-way link (of 10)", mine: "4, 3", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return num(s[0].p50.v) + ", " + num(s[1].p50.v); }); } },
+    { k: "detect", t: "Failed attacks caught (of 10)", mine: "5", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return num(s[0].p50.v * s[1].p50.v / 10); }); } },
+    { k: "exit", t: "Insiders who walk out (of 10)", mine: null, v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
+    { k: "lead", t: "Months from go to SL5", mine: null, v: function () { var a = actNow(); return a && a.txt ? { txt: String(Math.round(a.txt.months)) } : a; } },
+    { k: "cap", on: "lead", t: "Controls built in parallel", mine: "12", v: function () { return need(["c-CAP"], function (s) { return String(Math.round(s[0].p50.v)); }); } },
+    { k: "gaps", t: "Gaps with a known fix", mine: "1 of " + QG.length, v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of " + QG.length; }); } },
+    { k: "serve", t: "How the top model is served", mine: "Public", v: function () {
       var d = SL5Poll.store["c-Q8"]; if (!d || !d.counts || !S.total(d.counts)) return null;
       if (S.total(d.counts) < S.MIN) return { low: true };
-      return { txt: ["Public API", "Vetted", "Internal"][S.plurality(d.counts)] };
+      return { txt: ["Public", "Vetted", "Internal"][S.plurality(d.counts)] };
     } },
   ];
 
   var led = document.getElementById("ledger");
-  function inDeck(k) { return Deck.slides().some(function (el) { return el.dataset.slot === k; }); }
+  function inDeck(k) { var x = SLOTS.filter(function (s) { return s.k === k; })[0]; if (x && x.on) k = x.on; return Deck.slides().some(function (el) { return el.dataset.slot === k; }); }
+  // asked = its slide is this one or earlier in the current version of the deck
+  function asked(k) {
+    var sl = Deck.slides(), cur = sl.indexOf(Deck.current().el);
+    var x = SLOTS.filter(function (s) { return s.k === k; })[0]; if (x && x.on) k = x.on;
+    for (var i = 0; i <= cur; i++) if (sl[i].dataset.slot === k) return true;
+    return false;
+  }
   function renderLedger() {
     var c = Deck.current(), el = c.el;
-    var on = !!(el && el.hasAttribute("data-ledger"));
+    var on = !!(el && el.hasAttribute("data-ledger")) && SLOTS.some(function (x) { return asked(x.k); });
     led.classList.toggle("is-on", on);
     if (!on) return;
     // mine: null = the simulator's value comes with the pinned version (research/sl5con/model-values.json)
-    led.innerHTML = '<div class="led-h"><b>My numbers</b><span>fixed by this room</span></div>' + SLOTS.filter(function (s) { return inDeck(s.k); }).map(function (s) {
+    led.innerHTML = '<div class="led-h"><b>My guesses</b><span>→ your answers</span></div>' + SLOTS.filter(function (s) { return inDeck(s.k) && asked(s.k); }).map(function (s) {
       var v = null; try { v = s.v(); } catch (e) { console.error(e); }
       var cls = "slot" + (v && v.txt ? " is-yours" : "") + (v && v.low ? " is-low" : "") + (el.dataset.slot === s.k ? " is-cur" : "");
-      var mine = s.mine == null ? '<span class="sl-pend">at the pin</span>' : '<span class="sl-mine">' + s.mine + "</span>";
+      var mine = s.mine == null ? '<span class="sl-pend">pending</span>' : '<span class="sl-mine">' + s.mine + "</span>";
       var val = v && v.txt ? mine + '<span class="sl-yours">' + v.txt + "</span>"
         : mine + (v && v.low ? '<span class="sl-note">too few answers: mine stays</span>' : "");
       return '<div class="' + cls + '"><span class="sl-t">' + s.t + '</span><span class="sl-v">' + val + "</span></div>";

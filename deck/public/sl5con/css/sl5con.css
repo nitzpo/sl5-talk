@@ -415,3 +415,14 @@ img.c9-diode { width: 460px; height: 460px; object-fit: cover; border-radius: 18
 .sl-t { font-size: 14px; letter-spacing: .05em; }
 #ledger .sl-yours { font-size: 21px; }
 #ledger .slot.is-yours .sl-mine { font-size: 15px; }
+/* ledger v3: plain titles, grows as questions are asked */
+#ledger { justify-content: flex-start; }
+#ledger .slot { flex: 0 0 205px; }
+#ledger .sl-t { font: 500 16px/1.25 var(--sans); letter-spacing: 0; text-transform: none; color: var(--mut); white-space: normal; overflow: visible; text-overflow: clip; }
+#ledger .sl-mine { font-size: 20px; }
+#ledger .led-h { flex: 0 0 170px; }
+#ledger .led-h span { font: 600 16px var(--sans); }
+#ledger { height: 128px; }
+.slide[data-ledger] .pad { padding-bottom: 160px; }
+#ledger .slot { flex: 0 0 196px; }
+.env-low { bottom: 182px; }
