@@ -38,6 +38,13 @@
   slides where relevant, a basics refresher at the start (terms), what the simulator is, and how it was built.
 - D. Phone links: no report links (this room has read them): simulator, the v2 intro, the repo, 1:1 / LinkedIn.
 
+## Talk flow
+- Slide-by-slide page (Notion, Nov 29): "Fix My Numbers: the talk, slide by slide (draft v1)"
+  https://app.notion.com/p/42758933bf328156a145d16b73949a0c (subpage of the plan). Title ✅ "Fix My Numbers";
+  D28 story and the ledger strip: yes for now.
+- v2 changes in progress: Notion "SL5 Explorable v2: questions to align on" https://app.notion.com/p/42658933bf32812195c2d7883dc94810
+  (own model out of SL → rogue-AI meter; stories start 2026; build pace 0.75; serving modes + trigger; OC5 small uplift).
+
 ## Facts checked
 - Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
   warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.

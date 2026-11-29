@@ -189,8 +189,8 @@ const SL5CON_LINKS = [ // no report links: this room has read them (Nitzan, Nov 
 // ================================================================ both talks
 export const TALKS = {
   tlv: { ...TALK, links: TLV_LINKS, linksCur: "links" },
-  // TODO(Nitzan): SL5Con title/subtitle
-  sl5con: { title: "SL5Con live calibration", subtitle: "Your numbers, rerun live", speaker: TALK.speaker, links: SL5CON_LINKS, linksCur: "c-links" },
+  // title ✅ Nitzan, Nov 29; subtitle 🟡 proposed
+  sl5con: { title: "Fix My Numbers", subtitle: "A live recalibration of SL5 Explorable", speaker: TALK.speaker, links: SL5CON_LINKS, linksCur: "c-links" },
 };
 export const POLLS = [...TLV_POLLS, ...SL5CON_POLLS];
 export const GROUPS = { ...TLV_GROUPS, ...SL5CON_GROUPS };
