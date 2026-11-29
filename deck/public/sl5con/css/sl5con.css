@@ -393,3 +393,5 @@
 .st-n { width: 190px; font-size: 18px; }
 .env-low .env-open { white-space: normal; right: 0; }
 .gagslide[data-step="0"] .q-stage .cb, .gagslide[data-step="0"] .q-stage .cb-foot { display: none; } /* jump/reload onto step 0 of a closed poll: never spill into the ledger */
+img.c9-diode { width: 460px; height: 460px; object-fit: cover; border-radius: 18px; margin-top: 40px; }
+.c9-cap { font-size: 20px; margin-top: 12px; }
