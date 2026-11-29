@@ -23,6 +23,7 @@ Subtitle: *Protecting from superpowers, and against rogue AI* (final, v7.5, Nov 
 - User is an expert Python dev. Learn from corrections; record learnings in this file.
 - ⚠️ Learning (Nov 29, Nitzan: "i don't understand your phrasing… i need more context and simpler words"): when asking Nitzan to decide, give each question its own context in plain words (what it is, why it matters, an example), the options, and my pick. No shorthand ids or jargon without explanation.
 - ⚠️ Learning (Nov 29): "84 answered" was all phones over the whole Tel Aviv talk, not one question (max 63). Quote each question's own n.
+- ⚠️ Learning (Nov 29, Nitzan: "unclear", "what?", "the texts are not clear"): on-screen text must read cold, for someone seeing the slide once: no internal shorthand (milestone names like "M3", "the bar", "at the pin", "Model" = ambiguous in an AI room → "the simulator", "My number"), no placeholders that look final, no eyebrow labels (all-caps kickers) or "·" / "—" separators (read as AI-made). Before pushing UI, read every visible string as an outsider.
 
 ## Hard constraints
 - **Any laptop.** The speaker may not present from his own laptop. Deck = URL in Chrome; keys: →/Space/PageDown next, ←/PageUp back (clickers send these), `F` fullscreen. Non-poll slides must also work offline (backup copy).
