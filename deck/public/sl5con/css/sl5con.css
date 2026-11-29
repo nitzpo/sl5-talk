@@ -241,3 +241,16 @@
 .c6-src { position: absolute; right: 18px; bottom: 12px; font-size: 18px; color: #57606a; background: rgba(255,255,255,.9); padding: 4px 10px; border-radius: 6px; }
 .c7-tag { margin-left: 14px; font: 800 22px var(--mono); color: var(--bg); background: var(--amb); padding: 2px 10px; border-radius: 6px; }
 .c7-zero .cb-lbl { color: var(--fg); }
+
+/* ---------- title wall: the model's real data lines, being red-penned ---------- */
+.wall { position: absolute; inset: -40px 0 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; padding: 0 40px; overflow: hidden; transform: rotate(-4deg) scale(1.15); transform-origin: 60% 40%; }
+.wall-col { animation: wallup 140s linear infinite; }
+.wall-col p { font: 500 19px/1.65 var(--mono); color: #3a414c; white-space: nowrap; }
+.wall .num { font-style: normal; color: #6f7784; position: relative; }
+.wall .num.pen { color: #6f7784; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+.wall .num.pen::after { content: "?"; position: absolute; left: 100%; top: -.55em; margin-left: 2px; font: 800 34px var(--sans); color: var(--amb); transform: rotate(-8deg); animation: penin .4s ease-out both; }
+@keyframes penin { from { opacity: 0; transform: rotate(-8deg) scale(1.8); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+@keyframes wallup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.wall-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,11,.97) 0%, rgba(8,9,11,.88) 42%, rgba(8,9,11,.55) 100%); }
+.c1-shade { background: radial-gradient(ellipse at 50% 50%, rgba(8,9,11,.95) 0%, rgba(8,9,11,.85) 40%, rgba(8,9,11,.55) 100%); }
+#s1 .statement { font-size: 150px; letter-spacing: -.04em; }

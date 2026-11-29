@@ -82,7 +82,33 @@
     el.querySelector(".c14-how").textContent = a && a.txt ? "(longest row " + Math.round(a.txt.longest) + " months · " + (Math.round(a.txt.cap * 10) / 10) + " programmes in parallel)" : "";
   }
 
-  Deck.onChange(function (el) { modelOn(el); q10(el); s14(el); renderLedger(); });
+  // Title wall (S0, S1): real lines of the model's data, scrolling; every ~1.4s a number gets red-penned → "?"
+  var walls = document.querySelectorAll(".wall"), wallT = null;
+  (function buildWalls() {
+    var L = window.SL5_WALL || [];
+    function esc2(x) { return String(x).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+    var html = "";
+    for (var c = 0; c < 4; c++) {
+      var col = L.slice(c * 80, c * 80 + 80); col = col.concat(col);
+      html += '<div class="wall-col" style="animation-delay:' + (-c * 23) + 's">' + col.map(function (l) {
+        return "<p>" + esc2(l).replace(/(: |\{ "min": |, "max": )(\d+)/g, '$1<i class="num">$2</i>') + "</p>";
+      }).join("") + "</div>";
+    }
+    walls.forEach(function (w) { w.innerHTML = html; });
+  })();
+  function penOne(w) {
+    var nums = w.querySelectorAll(".num:not(.pen)"); if (!nums.length) return;
+    var r = w.getBoundingClientRect(), pick = null;
+    for (var t = 0; t < 12 && !pick; t++) { var n = nums[Math.floor(Math.random() * nums.length)], b = n.getBoundingClientRect(); if (b.top > r.top + 40 && b.bottom < r.bottom - 40) pick = n; }
+    if (pick) pick.classList.add("pen");
+  }
+  function wallFor(el) {
+    clearInterval(wallT);
+    var w = el && el.querySelector(".wall"); if (!w || Deck.thumb) return;
+    wallT = setInterval(function () { penOne(w); }, 1400);
+  }
+
+  Deck.onChange(function (el) { modelOn(el); q10(el); s14(el); renderLedger(); wallFor(el); });
   Deck.listen("results", function (x) { q10(x.el); s14(x.el); renderLedger(); });
   Deck.listen("store", renderLedger);
   Deck.listen("len", renderLedger);
