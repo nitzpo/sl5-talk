@@ -97,6 +97,12 @@ background:#0f1216;border:2px solid var(--line);font-size:16px;font-weight:600;c
 .chips button.skip{flex:1 1 100%;font-size:13px;font-weight:500;color:var(--mut);border-style:dashed;padding:8px}
 .chips button.skip.sel{color:var(--fg)}
 .chips button[disabled]{opacity:.55;cursor:default}
+.sld{display:flex;flex-direction:column;gap:8px}
+.sld input{width:100%;accent-color:var(--amb);height:34px}
+.sld input.unset{opacity:.45}
+.sld .ticks{display:flex;justify-content:space-between;font:600 14px var(--mono);color:var(--mut)}
+.sld .ticks b{color:var(--amb)}
+.sld .val{font-weight:700;color:var(--mut);font-size:15px}
 button.submit{all:unset;box-sizing:border-box;width:100%;text-align:center;padding:16px;border-radius:14px;background:var(--amb);color:#111;
 font-size:18px;font-weight:800;cursor:pointer}
 button.submit[disabled]{opacity:.35;cursor:default}
@@ -182,9 +188,17 @@ function renderForm(){
   var ps=polls(),anyOpen=ps.some(function(p){return p.open});
   var rows=ps.map(function(p){
     var v=val(p.id),dis=p.open?"":" disabled";
-    var chips=p.o.map(function(o,i){return '<button data-row="'+esc(p.id)+'" data-i="'+i+'" class="'+(v===i?"sel":"")+'"'+dis+'>'+esc(o)+'</button>'}).join("");
-    if(p.skip)chips+='<button data-row="'+esc(p.id)+'" data-i="'+SKIP+'" class="skip'+(v===SKIP?" sel":"")+'"'+dis+'>'+SKIP_TXT+'</button>';
-    return '<div class="rowq'+(p.open&&v===undefined?" todo":"")+'"><div class="rq">'+esc(p.q)+'</div>'+wasTxt(p)+'<div class="chips">'+chips+'</div></div>';
+    var skip=p.skip?'<button data-row="'+esc(p.id)+'" data-i="'+SKIP+'" class="skip'+(v===SKIP?" sel":"")+'"'+dis+'>'+SKIP_TXT+'</button>':'';
+    var body;
+    if(p.ui==="slider"){ // discrete stops; untouched = no answer
+      var on=v!==undefined&&v!==SKIP;
+      body='<div class="sld"><input type="range" min="0" max="'+(p.o.length-1)+'" step="1" value="'+(on?v:Math.floor((p.o.length-1)/2))+'" data-slider="'+esc(p.id)+'" class="'+(on?"":"unset")+'"'+dis+'>'+
+        '<div class="ticks">'+p.o.map(function(o,i){return on&&v===i?'<b>'+esc(o)+'</b>':'<span>'+esc(o)+'</span>'}).join("")+'</div>'+
+        '<div class="val">'+(on?"":v===SKIP?"Skipped":"Slide to answer")+'</div><div class="chips">'+skip+'</div></div>';
+    }else{
+      body='<div class="chips">'+p.o.map(function(o,i){return '<button data-row="'+esc(p.id)+'" data-i="'+i+'" class="'+(v===i?"sel":"")+'"'+dis+'>'+esc(o)+'</button>'}).join("")+skip+'</div>';
+    }
+    return '<div class="rowq'+(p.open&&v===undefined?" todo":"")+'"><div class="rq">'+esc(p.q)+'</div>'+wasTxt(p)+body+'</div>';
   }).join("");
   var sent=ps.some(function(p){return mine[p.id]!==undefined}),n=pending().length;
   var msg=!anyOpen?closedTxt(ps[0],sent?0:undefined):n?"":sent?"Counted. Change any answer and submit again.":"Answer each row (or skip it), then submit.";
@@ -195,6 +209,12 @@ function renderForm(){
   app.querySelectorAll("[data-row]").forEach(function(b){b.onclick=function(){
     var id=b.dataset.row,i=+b.dataset.i;if(busy)return;draft[id]=i;renderForm();
   }});
+  app.querySelectorAll("[data-slider]").forEach(function(r){
+    r.oninput=function(){if(busy)return;draft[r.dataset.slider]=+r.value;r.classList.remove("unset");
+      var t=r.parentNode.querySelectorAll(".ticks > *");t.forEach(function(x,i){x.outerHTML=i===+r.value?"<b>"+x.textContent+"</b>":"<span>"+x.textContent+"</span>"});
+      r.parentNode.querySelector(".val").textContent="";var sb=document.getElementById("sub");if(sb)sb.disabled=!pending().length;};
+    r.onchange=function(){renderForm()};
+  });
   var sub=document.getElementById("sub");if(sub)sub.onclick=submitForm;
 }
 function submitForm(){

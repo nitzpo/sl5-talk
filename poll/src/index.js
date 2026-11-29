@@ -99,6 +99,7 @@ function publicState(s) {
       if (p.skip) x.skip = true;
       if (p.hide) x.hide = true;
       if (p.of) x.of = p.of;
+      if (p.ui) x.ui = p.ui;
       return x;
     });
   }

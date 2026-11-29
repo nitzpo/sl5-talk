@@ -112,11 +112,6 @@ const SL5CON_POLLS = [
     o: ["0–1", "2–3", "4–6", "7–8", "9–10"],
     bins: [[-0.5, 1.5], [1.5, 3.5], [3.5, 6.5], [6.5, 8.5], [8.5, 10.5]], ...OUT10 },
   ...actRows(),
-  // ✅ added Nov 29 (Nitzan: "add it anyway"); 🟡 wording draft. Feeds v2's deployment-wave capacity (item A4).
-  { id: "c-CAP", grp: "c-CAP", short: "Major security programmes at once",
-    q: "A lab builds its SL5 defenses as separate programmes: a facility, vetting, a hardware rollout, one-way links… How many major ones can it run at the same time before they slow each other down?",
-    o: ["1–2", "3–4", "5–6", "7 or more"],
-    bins: [[0.5, 2.5], [2.5, 4.5], [4.5, 6.5], [6.5, 9.5]], lo: 1 },
   ...qgRows(),
   { id: "c-Q8", grp: "c-Q8", short: "At SL5: how is the top model used?",
     q: "At SL5, how is the lab's most capable model used?",
@@ -146,7 +141,13 @@ function actRows() {
     ["hardware", "Secure hardware delivered and installed"],
     ["links", "One-way links and secure interfaces (incl. serving) in place"],
     ["workflows", "Research workflows moved inside"],
-  ].map(([k, q]) => ({ id: `c-ACT.${k}`, grp: "c-ACT", short: q, q, o, bins, lo: 0, hi: 48, unit: "months" }));
+  ].map(([k, q]) => ({ id: `c-ACT.${k}`, grp: "c-ACT", short: q, q, o, bins, lo: 0, hi: 48, unit: "months" })).concat([
+    // ✅ Nov 29 (Nitzan): merged onto the ACT phone screen as a bottom slider (was its own slide). Feeds v2's
+    // deployment-wave capacity (item A4) and the "time to activate" (rows run in parallel up to this many).
+    { id: "c-CAP", grp: "c-ACT", ui: "slider", short: "Programmes in parallel",
+      q: "How many major security programmes can a lab run in parallel?",
+      o: ["1–2", "3–4", "5–6", "7+"], bins: [[0.5, 2.5], [2.5, 4.5], [4.5, 6.5], [6.5, 9.5]], lo: 1 },
+  ]);
 }
 function qgRows() {
   const o = ["Solved today", "Known engineering", "Needs research", "No known approach"];

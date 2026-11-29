@@ -218,7 +218,7 @@ test("poll worker: SL5Con features", async (t) => {
     const s = await state();
     assert.equal(s.form, true);
     assert.match(s.stem, /A lab says go/);
-    assert.equal(s.polls.length, 5);
+    assert.equal(s.polls.length, 6); // 5 ACT rows + c-CAP (slider)
     const ids = s.polls.map((p) => p.id);
     const all = Object.fromEntries(ids.map((id, i) => [id, i === 4 ? -1 : i % 4]));
     assert.equal((await votes(all, vid)).status, 200);

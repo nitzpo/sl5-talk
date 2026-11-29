@@ -540,14 +540,15 @@ window.SL5_POLLS = {
    "hide": true,
    "skip": true,
    "id": "c-CAP",
-   "grp": "c-CAP",
-   "short": "Major security programmes at once",
-   "q": "A lab builds its SL5 defenses as separate programmes: a facility, vetting, a hardware rollout, one-way links… How many major ones can it run at the same time before they slow each other down?",
+   "grp": "c-ACT",
+   "ui": "slider",
+   "short": "Programmes in parallel",
+   "q": "How many major security programmes can a lab run in parallel?",
    "o": [
     "1–2",
     "3–4",
     "5–6",
-    "7 or more"
+    "7+"
    ],
    "bins": [
     [
@@ -1102,9 +1103,7 @@ window.SL5_POLLS = {
    "c-ACT.clearance",
    "c-ACT.hardware",
    "c-ACT.links",
-   "c-ACT.workflows"
-  ],
-  "c-CAP": [
+   "c-ACT.workflows",
    "c-CAP"
   ],
   "c-QG": [
