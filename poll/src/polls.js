@@ -142,11 +142,13 @@ function actRows() {
     ["links", "One-way links and secure interfaces (incl. serving) in place"],
     ["workflows", "Research workflows moved inside"],
   ].map(([k, q]) => ({ id: `c-ACT.${k}`, grp: "c-ACT", short: q, q, o, bins, lo: 0, hi: 48, unit: "months" })).concat([
-    // ✅ Nov 29 (Nitzan): merged onto the ACT phone screen as a bottom slider (was its own slide). Feeds v2's
-    // deployment-wave capacity (item A4) and the "time to activate" (rows run in parallel up to this many).
-    { id: "c-CAP", grp: "c-ACT", ui: "slider", short: "Programmes in parallel",
-      q: "How many major security programmes can a lab run in parallel?",
-      o: ["1–2", "3–4", "5–6", "7+"], bins: [[0.5, 2.5], [2.5, 4.5], [4.5, 6.5], [6.5, 9.5]], lo: 1 },
+    // ✅ Nov 29 (Nitzan): on the ACT phone screen as a bottom slider (was its own slide). Asked in the model's own
+    // unit (Nitzan: "the model's units are better"): v2's waveCapacity = controls in build at once (Proactive 12,
+    // Crash 24) out of the catalogue's 59. Feeds the finale (relative to Proactive's plan; see sl5con finale).
+    { id: "c-CAP", grp: "c-ACT", ui: "slider", short: "Controls in build at once",
+      q: "A lab has about 60 security controls to build. How many can it have under construction at the same time?",
+      o: ["Up to 5", "6–10", "11–20", "21–40", "All of them"],
+      bins: [[0.5, 5.5], [5.5, 10.5], [10.5, 20.5], [20.5, 40.5], [40.5, 59]], lo: 1, hi: 59 },
   ]);
 }
 function qgRows() {

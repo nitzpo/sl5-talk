@@ -542,33 +542,39 @@ window.SL5_POLLS = {
    "id": "c-CAP",
    "grp": "c-ACT",
    "ui": "slider",
-   "short": "Programmes in parallel",
-   "q": "How many major security programmes can a lab run in parallel?",
+   "short": "Controls in build at once",
+   "q": "A lab has about 60 security controls to build. How many can it have under construction at the same time?",
    "o": [
-    "1–2",
-    "3–4",
-    "5–6",
-    "7+"
+    "Up to 5",
+    "6–10",
+    "11–20",
+    "21–40",
+    "All of them"
    ],
    "bins": [
     [
      0.5,
-     2.5
+     5.5
     ],
     [
-     2.5,
-     4.5
+     5.5,
+     10.5
     ],
     [
-     4.5,
-     6.5
+     10.5,
+     20.5
     ],
     [
-     6.5,
-     9.5
+     20.5,
+     40.5
+    ],
+    [
+     40.5,
+     59
     ]
    ],
-   "lo": 1
+   "lo": 1,
+   "hi": 59
   },
   {
    "talk": "sl5con",

@@ -8,20 +8,10 @@
   D.POLLS.forEach(function (p) { POLL[p.id] = p; });
   var ACT = D.GROUPS["c-ACT"].filter(function (id) { return id !== "c-CAP"; }), QG = D.GROUPS["c-QG"];
 
-  // Time to activate: the ACT rows (median months each) run in parallel, at most `cap` at a time (the room's
-  // "programmes in parallel"); longest-first onto the least-loaded slot. cap ≥ rows = simply the longest row.
-  function activation(months, cap) {
-    var slots = []; for (var i = 0; i < Math.max(1, Math.round(cap)); i++) slots.push(0);
-    months.slice().sort(function (a, b) { return b - a; }).forEach(function (m) {
-      var k = slots.indexOf(Math.min.apply(null, slots)); slots[k] += m;
-    });
-    return Math.max.apply(null, slots);
-  }
-  function actNow() { // {months, longest, cap} or a need() status
-    return need(ACT.concat(["c-CAP"]), function (s) {
-      var m = s.slice(0, ACT.length).map(function (x) { return x.p50.v; }), cap = s[ACT.length].p50.v;
-      return { months: activation(m, cap), longest: Math.max.apply(null, m), cap: cap };
-    });
+  // Time to activate = the longest ACT row (median months); "controls in build at once" (c-CAP) is asked in the
+  // model's unit and feeds the finale, not this.
+  function actNow() {
+    return need(ACT, function (s) { var m = s.map(function (x) { return x.p50.v; }); return { months: Math.max.apply(null, m), longest: Math.max.apply(null, m) }; });
   }
 
   function med(id) { var d = SL5Poll.store[id]; return d && d.counts ? S.summary(POLL[id], d) : null; }
@@ -36,10 +26,11 @@
   }
   var SLOTS = [
     { k: "bar", t: "The bar", mine: "2 of 10", v: function () { return need(["c-Q12"], function (s) { return of10(s[0].p50.v); }); } },
-    { k: "strong", t: "A strong control", mine: "≈4 · ≈3 of 10", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return of10(s[0].p50.v).replace(" of 10", "") + " · " + of10(s[1].p50.v).replace(" of 10", "") + " /10"; }); } },
+    { k: "strong", t: "A strong control", mine: "4 and 3 of 10", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return of10(s[0].p50.v).replace(" of 10", "") + " and " + of10(s[1].p50.v); }); } },
     { k: "detect", t: "Noticed × stopped", mine: "5 of 10", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return of10(s[0].p50.v * s[1].p50.v / 10); }); } },
     { k: "exit", t: "Insider exit", mine: "–", v: function () { return need(["c-Q15"], function (s) { return of10(s[0].p50.v); }); } },
     { k: "lead", t: "Time to activate", mine: "–", v: function () { var a = actNow(); return a && a.txt ? { txt: Math.round(a.txt.months) + " months" } : a; } },
+    { k: "cap", t: "In build at once", mine: "12 (Crash 24)", v: function () { return need(["c-CAP"], function (s) { return Math.round(s[0].p50.v) + " controls"; }); } },
     { k: "gaps", t: "Gaps closable", mine: "1 of 4", v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of 4"; }); } },
     { k: "serve", t: "Serving", mine: "Public API", v: function () {
       var d = SL5Poll.store["c-Q8"]; if (!d || !d.counts || !S.total(d.counts)) return null;
@@ -78,8 +69,8 @@
   function s14(el) {
     var v = el.querySelector(".c14-v"); if (!v) return;
     var a = actNow();
-    v.textContent = a && a.txt ? Math.round(a.txt.months) + " months" : a && a.low ? "too few answers" : "–";
-    el.querySelector(".c14-how").textContent = a && a.txt ? "(longest row " + Math.round(a.txt.longest) + " months · " + (Math.round(a.txt.cap * 10) / 10) + " programmes in parallel)" : "";
+    v.textContent = a && a.txt ? Math.round(a.txt.months) + " months" : a && a.low ? "too few answers" : "after the votes";
+    el.querySelector(".c14-how").textContent = a && a.txt ? "(the longest row)" : "";
   }
 
   // Title wall (S0, S1): real lines of the model's data, scrolling; every ~1.4s a number gets red-penned → "?"
@@ -108,8 +99,74 @@
     wallT = setInterval(function () { penOne(w); }, 1400);
   }
 
-  Deck.onChange(function (el) { modelOn(el); q10(el); s14(el); renderLedger(); wallFor(el); });
-  Deck.listen("results", function (x) { q10(x.el); s14(x.el); renderLedger(); });
+  // ---------- S12: the revote. Candidates = Q12, Q16 (a+b), Q10 (a+b); the pick = the widest middle half (IQR
+  // as a share of the scale), unless the presenter overrides it with keys 1-3 on this slide.
+  var CANDS = [
+    { g: "c-R12", t: "The bar", ids: ["c-Q12"] },
+    { g: "c-R16", t: "Stopping it", ids: ["c-Q16a", "c-Q16b"] },
+    { g: "c-R10", t: "Noticing it", ids: ["c-Q10a", "c-Q10b"] },
+  ];
+  var pickOverride = null, t0 = null, tick12 = null;
+  function spreadOf(c) {
+    var v = c.ids.map(function (id) { var d = SL5Poll.store[id]; return d && d.counts ? S.spread(POLL[id], d) : null; }).filter(function (x) { return x != null; });
+    return v.length ? Math.max.apply(null, v) : null;
+  }
+  function pick() {
+    if (pickOverride) return pickOverride;
+    var best = null, bv = -1;
+    CANDS.forEach(function (c) { var v = spreadOf(c); if (v != null && v > bv) { bv = v; best = c; } });
+    return best || CANDS[0];
+  }
+  window.SL5DynCurrent = function (el) { return el.id === "s12" ? pick().g : null; };
+  function s12(el) {
+    if (el.id !== "s12") return;
+    var p = pick();
+    el.querySelector(".c12-cands").innerHTML = CANDS.map(function (c, i) {
+      var v = spreadOf(c);
+      return '<div class="c12-c' + (c === p ? " is-pick" : "") + '"><span class="mono c12-k">' + (i + 1) + '</span><b>' + c.t + '</b>' +
+        '<span class="c12-bar"><i style="width:' + (v == null ? 0 : Math.round(v * 100)) + '%"></i></span><span class="mono mut">' +
+        (v == null ? "no answers yet" : "middle half spans " + Math.round(v * 100) + "% of the scale") + "</span></div>";
+    }).join("");
+    el.querySelector(".c12-q").textContent = p.t;
+    var n = el.querySelector(".c12-n"); n.dataset.voters = p.g;
+    var after = el.querySelector(".c12-after");
+    if (after.dataset.g !== p.g) {
+      after.dataset.g = p.g;
+      after.innerHTML = '<p class="cq">' + p.t + ': before and after talking</p><div class="c12-rows">' + p.ids.map(function (id) {
+        return '<div class="c12-row"><p class="rq">' + POLL[id].short + '</p><div class="cols"><div class="col"><p class="col-h">Before</p><div class="cbars compact" data-results="' + id +
+          '"></div></div><div class="col"><p class="col-h">After</p><div class="cbars compact" data-results="' + id + '.r"></div></div></div></div>';
+      }).join("") + "</div>";
+    }
+  }
+  function timer(el, step, dir) {
+    clearInterval(tick12);
+    var t = el.querySelector(".c12-timer"); if (!t) return;
+    if (step !== 1) return;
+    if (dir === 1 || !t0) t0 = Date.now();
+    var run = function () {
+      var left = Math.max(0, 120 - Math.floor((Date.now() - t0) / 1000));
+      t.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+      t.classList.toggle("is-done", left === 0);
+    };
+    run(); tick12 = setInterval(run, 250);
+  }
+  Deck.listen("key", function (k) {
+    var c = Deck.current(); if (!c.el || c.el.id !== "s12" || c.step !== 0) return;
+    var i = ["1", "2", "3"].indexOf(k); if (i < 0) return;
+    pickOverride = CANDS[i]; s12(c.el); Deck.toast("Revote: " + CANDS[i].t);
+  });
+
+  // S18: the room's gut (Q9) opens next to the Crash Program, the story that matches its wording
+  function gut(el) {
+    var x = el.querySelector(".fin-gut"); if (!x) return;
+    var p = POLL["c-Q9"], d = SL5Poll.store["c-Q9"], sm = d && d.counts ? S.summary(p, d) : null;
+    if (!sm || !sm.n) { x.textContent = "no answers"; return; }
+    var b = sm.p50.bin;
+    x.textContent = "SL5 by " + (p.top === "label" && b === p.o.length - 1 ? p.o[b] : String(Math.floor(sm.p50.v))) + (sm.ok ? "" : " (few answers)");
+  }
+
+  Deck.onChange(function (el, step, dir) { modelOn(el); q10(el); s14(el); s12(el); gut(el); timer(el, step, dir); renderLedger(); wallFor(el); });
+  Deck.listen("results", function (x) { q10(x.el); s14(x.el); if (Deck.current().step === 0) s12(x.el); renderLedger(); });
   Deck.listen("store", renderLedger);
   Deck.listen("len", renderLedger);
 })();

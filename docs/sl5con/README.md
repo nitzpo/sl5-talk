@@ -51,6 +51,19 @@
 - Speaker notes: Tel Aviv format (Notion bullets subpage → deck notes).
 - ❓ Open: what SL5Con is about in Nitzan's words ("no it isn't" on "being able to build SL5 within two years").
 
+## Decisions (Nitzan, Nov 29 night)
+- Opening framing (b + c): "This room is the people who will actually have to build SL5 … Everyone here wants SL5. Nobody
+  agrees how far away it is. I built a simulator that guesses. Today, you fix its guesses." S17's "SL5Con: 12–24 months"
+  line removed (Nitzan: the conference isn't "being able to build SL5 within two years").
+- QG row 4 (own model) stays; the finale gets a rogue-AI gauge line (v2 adds the meter value per sample).
+- "Programmes in parallel" asked in the model's unit: "A lab has about 60 security controls to build. How many can it have
+  under construction at the same time?" (up to 5 · 6–10 · 11–20 · 21–40 · all). v2's waveCapacity: Proactive 12, Crash 24.
+- Review fixes: no eyebrow labels; no "·" or em dashes on screen; "Model" → "My number" / "my simulator" (model = AI model
+  in this room); sealed = redaction bar (the ✉ glyph isn't in the font subset); this room left, Tel Aviv right.
+- Real artifacts: S3 = the live v2 screen; S6 = RAND Table 5.2 excerpt (transcribed; a screenshot of the PDF page would be
+  better: RAND's site refuses downloads from the container), the real blocks JSON, the reviewer agent's report
+  (link-review-2026-11.md, verbatim) in a Claude Code window; S8 = the ICD 203 table cropped from the public PDF.
+
 ## Facts checked
 - Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
   warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.

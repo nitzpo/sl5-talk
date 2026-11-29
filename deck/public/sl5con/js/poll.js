@@ -58,13 +58,16 @@
   var ALL_IDS = D.POLLS.map(function (p) { return p.id; });
   function groupOf(id) { return POLL[id] ? POLL[id].grp : D.GROUPS[id] ? id : null; }
   function closeIds(el) { return el.dataset.pollClose ? el.dataset.pollClose.split(",") : []; }
-  function revealIds(el) { var g = el.dataset.pollCurrent; return g && D.GROUPS[g] ? D.GROUPS[g] : []; }
+  // a slide's group: data-poll-current, or a dynamic one (the revote: picked live) via window.SL5DynCurrent(el)
+  function curOf(el) { return el.dataset.pollCurrent || (window.SL5DynCurrent ? window.SL5DynCurrent(el) : null); }
+  function curAt(el) { return +(el.dataset.currentAt || 0); } // the step at which the slide sets current (default: entry)
+  function revealIds(el) { var g = curOf(el); return g && D.GROUPS[g] ? D.GROUPS[g] : []; }
 
   // forward entry: close first, then set current (both read-modify-write `open` server-side)
   function pollActions(el) {
     var ids = closeIds(el);
     var p = ids.length ? admin("open", { ids: ids, open: false }) : Promise.resolve();
-    return p.then(function () { if (el.dataset.pollCurrent) return admin("current", { current: el.dataset.pollCurrent }); });
+    return p.then(function () { if (curOf(el) && !curAt(el)) return admin("current", { current: curOf(el) }); });
   }
   function reveal(el) {
     var ids = revealIds(el);
@@ -77,7 +80,7 @@
     for (var j = 0; j <= i; j++) {
       var s = slides[j];
       closed = closed.concat(closeIds(s));
-      if (s.dataset.pollCurrent) { cur = s.dataset.pollCurrent; closed = closed.filter(function (id) { return groupOf(id) !== cur; }); }
+      if (curOf(s) && (j < i || step >= curAt(s))) { cur = curOf(s); closed = closed.filter(function (id) { return groupOf(id) !== cur; }); }
       if (s.dataset.reveal !== undefined && (j < i || step >= +s.dataset.reveal)) closed = closed.concat(revealIds(s));
     }
     var open = cur && D.GROUPS[cur] ? D.GROUPS[cur].filter(function (id) { return closed.indexOf(id) < 0; }) : [];
@@ -117,7 +120,7 @@
     box.classList.toggle("is-hidden", !shown);
     if (!shown) {
       box.innerHTML = '<div class="cb-wait"><span class="cb-n">' + (d ? d.total : "–") + '</span> ' + (d && d.total === 1 ? "vote" : "votes") +
-        (d && d.skip ? ' <span class="cb-skip">· ' + d.skip + ' skipped</span>' : "") + "</div>";
+        (d && d.skip ? ' <span class="cb-skip">(' + d.skip + ' skipped)</span>' : "") + "</div>";
       box.dataset.built = "";
       return;
     }
@@ -126,7 +129,7 @@
     var max = Math.max.apply(null, counts);
     if (box.dataset.built !== poll.id) {
       box.innerHTML = poll.o.map(function (o, i) {
-        return '<div class="cb" data-i="' + i + '"><div class="cb-lbl">' + esc(o) + '</div><div class="cb-track"><div class="cb-fill"></div><span class="cb-model">model</span></div><div class="cb-pct">–</div></div>';
+        return '<div class="cb" data-i="' + i + '"><div class="cb-lbl">' + esc(o) + '</div><div class="cb-track"><div class="cb-fill"></div><span class="cb-model">mine</span></div><div class="cb-pct">–</div></div>';
       }).join("") + '<div class="cb-foot"></div>';
       box.dataset.built = poll.id;
       void box.offsetWidth;
@@ -139,7 +142,7 @@
       b.classList.toggle("lead", tot > 0 && n === max && n > 0);
       b.classList.toggle("is-model", i === model);
     });
-    box.querySelector(".cb-foot").textContent = plural(tot, "answer") + (d.skip ? " · " + d.skip + " skipped" : "") + (tot < SL5Stats.MIN ? " · under " + SL5Stats.MIN + ": not used" : "");
+    box.querySelector(".cb-foot").textContent = plural(tot, "answer") + (d.skip ? ", " + d.skip + " skipped" : "") + (tot < SL5Stats.MIN ? " (under " + SL5Stats.MIN + ": my number stays)" : "");
   }
 
   // one 100% bar per row, a segment per option (ordinal scale: lighter = sooner / more solved); share labels inside
@@ -156,7 +159,7 @@
       seg.style.width = pc + "%";
       seg.querySelector("span").textContent = pc >= 8 ? Math.round(pc) + "%" : "";
     });
-    box.querySelector(".st-n").textContent = tot + (d.skip ? " · " + d.skip + " skip" : "") + (tot < SL5Stats.MIN ? " · too few" : "");
+    box.querySelector(".st-n").textContent = !tot ? "no answers yet" : tot + (d.skip ? " (" + d.skip + " skipped)" : "") + (tot < SL5Stats.MIN ? ", too few" : "");
   }
 
   function setText(x, v) {
@@ -211,6 +214,7 @@
       lastIdx = idx;
       if (liveEls(el).length) { try { render(el); } catch (e) { console.error(e); } tick(); }
     } else if (dir === 1 && el.dataset.reveal !== undefined && step === +el.dataset.reveal) reveal(el);
+    else if (dir === 1 && curAt(el) && step === curAt(el) && curOf(el)) admin("current", { current: curOf(el) }).then(tick);
   });
 
   window.SL5Poll = {
