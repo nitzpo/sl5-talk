@@ -254,3 +254,28 @@
 .wall-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,11,.97) 0%, rgba(8,9,11,.88) 42%, rgba(8,9,11,.55) 100%); }
 .c1-shade { background: radial-gradient(ellipse at 50% 50%, rgba(8,9,11,.95) 0%, rgba(8,9,11,.85) 40%, rgba(8,9,11,.55) 100%); }
 #s1 .statement { font-size: 150px; letter-spacing: -.04em; }
+
+/* S11: the checkpoint as a cinematic band; shrinks to a strip once the bars appear */
+.c11-band { position: absolute; left: 0; top: 0; width: 1920px; height: 690px; object-fit: cover; object-position: 50% 50%; transition: height .9s cubic-bezier(.2,.8,.2,1), object-position .9s; }
+#s11[data-step="1"] .c11-band, #s11[data-step="2"] .c11-band { height: 300px; object-position: 50% 58%; }
+#s11 .c11-pad { padding-top: 0; }
+.c11-kick { position: absolute; left: 140px; top: 40px; background: rgba(8,9,11,.75); padding: 10px 16px; border-radius: 10px; }
+.c11-grid { position: absolute; left: 140px; right: 140px; top: 700px; transition: top .9s cubic-bezier(.2,.8,.2,1); }
+#s11[data-step="1"] .c11-grid, #s11[data-step="2"] .c11-grid { top: 320px; }
+#s11 .cq { margin-top: 0; font-size: 40px; }
+/* S13: the construction site and the vault door, waiting */
+.c13-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.c13-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,11,.92) 0%, rgba(8,9,11,.7) 45%, rgba(8,9,11,.05) 75%); }
+.c13 { justify-content: flex-end; padding-bottom: 150px; }
+.c13 .big2 { max-width: 1050px; font-size: 62px; }
+.c13-src { font-size: 26px; margin-top: 16px; }
+/* S15: four gap cards while voting, then the table */
+.gapcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 40px; }
+.gapcard { display: flex; flex-direction: column; gap: 12px; }
+.gapcard .gc-pic { width: 100%; aspect-ratio: 1; height: auto; border-radius: 16px; object-fit: cover; background: #0b0f17; }
+.gapcard b { font-size: 30px; line-height: 1.2; }
+.gapcard span { font-size: 22px; color: var(--mut); }
+.gc-count { position: absolute; right: 140px; top: 110px; }
+.gaptable { position: absolute; left: 140px; right: 140px; top: 170px; }
+#s11[data-step="1"] .c11-band, #s11[data-step="2"] .c11-band { object-position: 50% 74%; }
+#s11[data-step="0"] .cbars .cb, #s11[data-step="0"] .cbars .cb-foot { display: none; } /* step 0 = the picture + the count; bars only after close */

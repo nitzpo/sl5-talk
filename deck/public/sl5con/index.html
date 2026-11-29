@@ -213,21 +213,20 @@
   <aside class="notes"><p class="nh">2:00 · 2 clicks</p><ul><li>(Nitzan's notes) The model assumes noticing always stops the campaign; Q10b tests that.</li></ul></aside>
 </section>
 
-<section class="slide" id="s11" data-title="Q15 insider walks out (gag image)" data-at="13:00" data-len="30,45" data-poll-current="c-Q15" data-reveal="1" data-clicks="2" data-ledger data-slot="exit">
-  <div class="img ph c11-img" data-img="s11-checkpoint" data-label="#S11 checkpoint: weights.bin box through the metal detector, guard checks for liquids (Gemini)"></div>
-  <div class="c11-shade"></div>
-  <div class="pad">
-    <div class="kicker">Stopping a state · an insider walks out</div>
+<section class="slide" id="s11" data-title="Q15 insider walks out (checkpoint)" data-at="13:00" data-len="30,45" data-poll-current="c-Q15" data-reveal="1" data-clicks="2" data-ledger data-slot="exit">
+  <img class="c11-band" src="img/s11-checkpoint.webp" alt="">
+  <div class="pad c11-pad">
+    <div class="kicker c11-kick">Stopping a state · an insider walks out</div>
     <div class="qgrid c11-grid">
       <div>
         <p class="cq">Ten staff with legitimate access each decide to take a full copy (terabytes). How many get it out of the lab?</p>
-        <div class="cbars live" data-results="c-Q15"></div>
+        <div class="cbars live compact" data-results="c-Q15"></div>
         <p class="hands"><span class="tag">No connection</span>Show of hands</p>
       </div>
       <div><div class="env"><div class="env-sealed" data-out="2">✉︎ The model's guess</div><div class="env-open pop" data-in="2"><b>Model:</b> computed at the pinned commit</div></div></div>
     </div>
   </div>
-  <aside class="notes"><p class="nh">1:00 · 2 clicks</p><ul><li>(Nitzan's notes)</li></ul></aside>
+  <aside class="notes"><p class="nh">1:00 · 2 clicks</p><ul><li>(Nitzan's notes) Let the picture land first.</li></ul></aside>
 </section>
 
 <!-- ============================== ACT 5 · TALK TO YOUR NEIGHBOUR ============================== -->
@@ -241,11 +240,13 @@
 </section>
 
 <!-- ============================== ACT 6 · BUILDING IT ============================== -->
-<section class="slide" id="s13" data-title="Optionality vs activation" data-at="18:30" data-len="30,45">
-  <div class="pad center">
+<section class="slide" id="s13" data-title="Optionality vs activation" data-at="17:30" data-len="30,45">
+  <img class="c13-img" src="img/s13-construction-vault.webp" alt="">
+  <div class="c13-shade"></div>
+  <div class="pad c13">
     <div class="kicker">Building it</div>
     <p class="srcq big2">“to be able to activate that security level within six months of choosing to do so”</p>
-    <p class="mono mut">The SL5 Standard</p>
+    <p class="mono mut c13-src">The SL5 Standard</p>
   </div>
   <aside class="notes"><p class="nh">0:30</p><ul><li>(Nitzan's notes) ❓ framing of the conference (open on Notion).</li></ul></aside>
 </section>
@@ -270,21 +271,30 @@
 </section>
 
 
-<section class="slide" id="s15" data-title="QG open gaps" data-at="22:30" data-len="30,45" data-poll-current="c-QG" data-reveal="1" data-clicks="3" data-ledger data-slot="gaps">
+<section class="slide" id="s15" data-title="QG open gaps" data-at="21:00" data-len="30,45" data-poll-current="c-QG" data-reveal="1" data-clicks="3" data-ledger data-slot="gaps">
   <div class="pad">
-    <div class="kicker">Building it · the open gaps</div>
-    <div class="legend"><span class="lg0">Solved today</span><span class="lg1">Known engineering</span><span class="lg2">Needs research</span><span class="lg3">No known approach</span></div>
-    <div class="srows">
-      <div class="srow pic-row"><div class="ph-box pic" data-label="air gap"></div><p class="rq">Getting across an air gap</p><div class="cbars live stack" data-results="c-QG.airgap"></div></div>
-      <div class="srow pic-row"><div class="ph-box pic" data-label="break-in"></div><p class="rq">A hardware attack after a break-in</p><div class="cbars live stack" data-results="c-QG.hardware"></div></div>
-      <div class="srow pic-row"><div class="ph-box pic" data-label="API"></div><p class="rq">Weights leaking out through the API</p><div class="cbars live stack" data-results="c-QG.api"></div></div>
-      <div class="srow pic-row"><div class="ph-box pic" data-label="own model"></div><p class="rq">The lab's own model manipulating its operators</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
+    <div class="kicker">Building it · the open gaps: how close is each to a good answer?</div>
+    <div class="gapcards" data-out="1">
+      <div class="gapcard"><div class="ph-box gc-pic" data-label="air gap (image to make)"></div><b>Getting across an air gap</b><span>carrying data out of an isolated network</span></div>
+      <div class="gapcard"><div class="ph-box gc-pic" data-label="break-in (image to make)"></div><b>A hardware attack after a break-in</b><span>someone inside defeats the racks' tamper protection</span></div>
+      <div class="gapcard"><div class="ph-box gc-pic" data-label="API (image to make)"></div><b>Weights leaking out through the API</b><span>weight-scale data pulled out through serving</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-puppet-approver.webp" alt=""><b>The lab's own model manipulating its operators</b><span>every AI-control measure ends with a human approver</span></div>
+    </div>
+    <p class="counter gc-count live" data-out="1"><span class="n" data-voters="c-QG">–</span> answers</p>
+    <div class="gaptable" data-in="1">
+      <div class="legend"><span class="lg0">Solved today</span><span class="lg1">Known engineering</span><span class="lg2">Needs research</span><span class="lg3">No known approach</span></div>
+      <div class="srows">
+        <div class="srow"><p class="rq">Getting across an air gap</p><div class="cbars live stack" data-results="c-QG.airgap"></div></div>
+        <div class="srow"><p class="rq">A hardware attack after a break-in</p><div class="cbars live stack" data-results="c-QG.hardware"></div></div>
+        <div class="srow"><p class="rq">Weights leaking out through the API</p><div class="cbars live stack" data-results="c-QG.api"></div></div>
+        <div class="srow"><p class="rq">The lab's own model manipulating its operators</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
+      </div>
+      <div class="env"><div class="env-sealed" data-out="2">✉︎ The model's state</div><div class="env-open pop" data-in="2"><b>Model:</b> air gap closed (NET-08) · the other three need research</div></div>
+      <p class="mut c15-rev" data-in="3">Reveals: the OpenAI / Hugging Face incident (row 4) · NVIDIA rack-scale confidential computing (row 2)</p>
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
-    <div class="env"><div class="env-sealed" data-out="2">✉︎ The model's state</div><div class="env-open pop" data-in="2"><b>Model:</b> air gap closed (NET-08) · the other three need research</div></div>
-    <p class="mut c15-rev" data-in="3">Reveals: the OpenAI / Hugging Face incident (row 4) · NVIDIA rack-scale confidential computing (row 2)</p>
   </div>
-  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes)</li></ul></aside>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) The four cards while the room votes; <i class="clk">▶︎</i> close → the table</li></ul></aside>
 </section>
 
 <section class="slide" id="s16" data-title="Q8 serving" data-at="25:00" data-poll-current="c-Q8" data-reveal="1" data-clicks="2" data-ledger data-slot="serve">
