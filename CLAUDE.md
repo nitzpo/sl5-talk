@@ -12,11 +12,17 @@ Subtitle: *Protecting from superpowers, and against rogue AI* (final, v7.5, Nov 
   3. Phone pages: vote page (follows current poll), links page (end of talk).
   4. Admin page (phone-friendly) + offline backup (local HTML + PDF, no live polls).
 
+## Second talk: SL5Con (Dec 4 2026, SF)
+- 30-min live calibration session (20/45 variants). Build notes + decisions: `docs/sl5con/README.md`. Source of truth: Notion "SL5Con talk (Dec 4): plan and question bank" (link in that README); build brief linked there too.
+- Deck: `deck/public/sl5con/` (separate variant; Tel Aviv deck must keep working). Same poll worker; runs have a talk; Tel Aviv's live run 3 "PROD1" is locked: never touch it.
+
 ## User preferences
 - Extremely concise in all interactions and commits; sacrifice grammar.
 - Plans end with a list of unresolved questions (concise).
 - When you find a root cause, state it.
 - User is an expert Python dev. Learn from corrections; record learnings in this file.
+- ⚠️ Learning (Nov 29, Nitzan: "i don't understand your phrasing… i need more context and simpler words"): when asking Nitzan to decide, give each question its own context in plain words (what it is, why it matters, an example), the options, and my pick. No shorthand ids or jargon without explanation.
+- ⚠️ Learning (Nov 29): "84 answered" was all phones over the whole Tel Aviv talk, not one question (max 63). Quote each question's own n.
 
 ## Hard constraints
 - **Any laptop.** The speaker may not present from his own laptop. Deck = URL in Chrome; keys: →/Space/PageDown next, ←/PageUp back (clickers send these), `F` fullscreen. Non-poll slides must also work offline (backup copy).

@@ -1,0 +1,35 @@
+# SL5Con deck (Dec 4 2026, SF): build notes
+
+- Source of truth: Notion "SL5Con talk (Dec 4): plan and question bank" https://app.notion.com/p/42658933bf328108b6aadec815128f28
+- Build brief: https://app.notion.com/p/42658933bf32819cb770da355d6a84c8
+- Engine: v2 in `nitzpo/sl5`, branch `ccr-b3d0e506-skjj99` (D30 = overrides + `storySlOutcome`; D31 = SRV-01 engineering). Pin a tested commit by ~Dec 2.
+- Scripts: `nitzpo/sl5` PR #30, `research/sl5con/` (medians prototype, sensitivity runs).
+
+## Poll backend (M1, Nov 29)
+- Same `vote` worker. Runs have a `talk` (`tlv` | `sl5con`); current/open/votes take only the active run's talk, so the
+  Tel Aviv deck can't move SL5Con phones. Tel Aviv's live runs are `locked` (no votes, no resets; migration 0003).
+- SL5Con polls (`c-*`, `poll/src/polls.js`): skip (opt −1, not in bars/medians), results hidden while open (phones +
+  screen get the count only), `bins` per option for medians, form screens (several rows, one Submit, one INSERT),
+  revotes `<id>.r` (groups `c-R12`, `c-R16`, `c-R10`, 45 min `c-R8`).
+- Splits by W: `GET /api/admin/split?ids=…&by=c-W`, cells under 8 valid answers suppressed server-side.
+
+## Decisions (Nitzan, Nov 29)
+1. Finale range: low end = each question's more worried quartile (worse for the lab), high end = its more confident
+   quartile. Not "every input at p25". ("We want a little drama.")
+2. Open-ended bins: Q16 "6+" = 7 (5.5–8.5) · Q12 "4 or more" = 4 (τ 0.4 max) · ACT "2+ years" = 36 months (24–48) ·
+   Q9 "2032 or later" = label only.
+3. Q9 compares with Crash Program started in 2026 ("decides today"). Show how close (SL value, peak), not just never /
+   not never. Crash Program = "best case" line, never the headline (not realistic).
+4. Finale stories: a non-proactive story + Proactive + Crash (best case). Never Crash alone.
+5. Serving: public API is a decision in the model, not part of SL5's definition. Vetted customers depends on scale:
+   few customers with a small data center each ≈ internal only; many ≈ public API but limited, better against abuse,
+   distillation and insiders. Wait for the Notion update + v2's serving modes before building Q8.
+6. QG "solved today" = the host control's shortest lead time; "known engineering" = its longest.
+7. Drawings: simple line art by Claude first; Nitzan swaps in images where he prefers.
+8. W splits: presenter screen, plus an optional deck key.
+9. Phones after close: "Results on the screen" (no bars on phones).
+10. Simulator slide: Playwright capture of live v2; caption `nitzpo.github.io/sl5` (version picker).
+
+## Facts checked
+- Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
+  warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.
