@@ -426,3 +426,7 @@ img.c9-diode { width: 460px; height: 460px; object-fit: cover; border-radius: 18
 .slide[data-ledger] .pad { padding-bottom: 160px; }
 #ledger .slot { flex: 0 0 196px; }
 .env-low { bottom: 182px; }
+/* S16: the straw drawing while voting, then the sources in its place */
+#s16 .qgrid > div:last-child { position: relative; }
+.c16-pic { width: 520px; height: 520px; object-fit: cover; border-radius: 18px; }
+#s16 .c16-src { position: absolute; left: 0; top: 0; right: 0; }
