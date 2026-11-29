@@ -87,7 +87,7 @@ const SL5CON_POLLS = [
       "A $1B budget: a superpower's top-priority operation",
       "Impossible, even for a superpower",
     ] },
-  { id: "c-Q12", grp: "c-Q12", short: "The bar: successes allowed out of 10",
+  { id: "c-Q12", grp: "c-Q12", short: "Successful attacks allowed at SL5, out of 10",
     q: "Ten top-priority state campaigns hit a lab. How many may succeed for it to still count as SL5?",
     o: ["None", "1", "2", "3", "4 or more"],
     bins: [[-0.5, 0.5], [0.5, 1.5], [1.5, 2.5], [2.5, 3.5], [3.5, 4.5]], lo: 0, hi: 4 },
@@ -155,12 +155,13 @@ function qgRows() {
   const o = ["Solved today", "Known engineering", "Needs research", "No known approach"];
   const bins = [[0.5, 1.5], [1.5, 2.5], [2.5, 3.5], [3.5, 4.5]];
   return [
-    ["airgap", "Getting across an air gap"],
-    ["hardware", "Hardware attack after a break-in (incl. chip-level tamper)"],
-    ["api", "Weights leaking out through the API"],
-    ["ownmodel", "The lab's own model manipulating its operators"],
+    // rows name the defence, not the attack (Nitzan, Nov 29: "why talks about attacks and not defences?")
+    ["airgap", "Stopping data from crossing an air gap"],
+    ["hardware", "Hardware that resists tampering after a break-in (incl. chip level)"],
+    ["api", "Serving the model without leaking its weights"],
+    ["ownmodel", "Keeping the lab's own model from manipulating its operators"],
     // ✅ Nov 29 (Nitzan, option a): distillation as its own gap; v2 makes it counterable by a research-gated control
-    ["distill", "Copying the model through its API (distillation)"],
+    ["distill", "Serving the model without letting it be copied (distillation)"],
   ].map(([k, q]) => ({ id: `c-QG.${k}`, grp: "c-QG", short: q, q, o, bins, lo: 1, hi: 4 }));
 }
 
@@ -185,7 +186,7 @@ const SL5CON_GROUPS = groupsOf(SL5CON_POLLS);
 export const FORMS = {
   "c-Q16": {}, "c-R16": {}, "c-Q10": {}, "c-R10": {},
   "c-ACT": { stem: "The plans are written and most of the research is done. A lab says go. How long does each take?" },
-  "c-QG": { stem: "How close is each to a good answer against a top state actor?" },
+  "c-QG": { stem: "How close is each defence to working against a top state actor?" },
   "c-N1": {},
 };
 

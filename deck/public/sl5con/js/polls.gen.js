@@ -121,7 +121,7 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-Q12",
    "grp": "c-Q12",
-   "short": "The bar: successes allowed out of 10",
+   "short": "Successful attacks allowed at SL5, out of 10",
    "q": "Ten top-priority state campaigns hit a lab. How many may succeed for it to still count as SL5?",
    "o": [
     "None",
@@ -582,8 +582,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-QG.airgap",
    "grp": "c-QG",
-   "short": "Getting across an air gap",
-   "q": "Getting across an air gap",
+   "short": "Stopping data from crossing an air gap",
+   "q": "Stopping data from crossing an air gap",
    "o": [
     "Solved today",
     "Known engineering",
@@ -617,8 +617,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-QG.hardware",
    "grp": "c-QG",
-   "short": "Hardware attack after a break-in (incl. chip-level tamper)",
-   "q": "Hardware attack after a break-in (incl. chip-level tamper)",
+   "short": "Hardware that resists tampering after a break-in (incl. chip level)",
+   "q": "Hardware that resists tampering after a break-in (incl. chip level)",
    "o": [
     "Solved today",
     "Known engineering",
@@ -652,8 +652,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-QG.api",
    "grp": "c-QG",
-   "short": "Weights leaking out through the API",
-   "q": "Weights leaking out through the API",
+   "short": "Serving the model without leaking its weights",
+   "q": "Serving the model without leaking its weights",
    "o": [
     "Solved today",
     "Known engineering",
@@ -687,8 +687,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-QG.ownmodel",
    "grp": "c-QG",
-   "short": "The lab's own model manipulating its operators",
-   "q": "The lab's own model manipulating its operators",
+   "short": "Keeping the lab's own model from manipulating its operators",
+   "q": "Keeping the lab's own model from manipulating its operators",
    "o": [
     "Solved today",
     "Known engineering",
@@ -722,8 +722,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-QG.distill",
    "grp": "c-QG",
-   "short": "Copying the model through its API (distillation)",
-   "q": "Copying the model through its API (distillation)",
+   "short": "Serving the model without letting it be copied (distillation)",
+   "q": "Serving the model without letting it be copied (distillation)",
    "o": [
     "Solved today",
     "Known engineering",
@@ -896,7 +896,7 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-Q12.r",
    "grp": "c-R12",
-   "short": "Revote: The bar: successes allowed out of 10",
+   "short": "Revote: Successful attacks allowed at SL5, out of 10",
    "q": "Ten top-priority state campaigns hit a lab. How many may succeed for it to still count as SL5?",
    "o": [
     "None",
@@ -1191,7 +1191,7 @@ window.SL5_POLLS = {
    "stem": "The plans are written and most of the research is done. A lab says go. How long does each take?"
   },
   "c-QG": {
-   "stem": "How close is each to a good answer against a top state actor?"
+   "stem": "How close is each defence to working against a top state actor?"
   },
   "c-N1": {}
  },

@@ -34,7 +34,7 @@
     { k: "exit", t: "Insiders who walk out (of 10)", mine: null, v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
     { k: "lead", t: "Months from go to SL5", mine: null, v: function () { var a = actNow(); return a && a.txt ? { txt: String(Math.round(a.txt.months)) } : a; } },
     { k: "cap", on: "lead", t: "Controls built in parallel", mine: "12", v: function () { return need(["c-CAP"], function (s) { return String(Math.round(s[0].p50.v)); }); } },
-    { k: "gaps", t: "Gaps with a known fix", mine: "1 of " + QG.length, v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of " + QG.length; }); } },
+    { k: "gaps", t: "Defences we know how to build", mine: "1 of " + QG.length, v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of " + QG.length; }); } },
     { k: "serve", t: "How the top model is served", mine: "Public", v: function () {
       var d = SL5Poll.store["c-Q8"]; if (!d || !d.counts || !S.total(d.counts)) return null;
       if (S.total(d.counts) < S.MIN) return { low: true };
@@ -56,14 +56,17 @@
     var on = !!(el && el.hasAttribute("data-ledger")) && SLOTS.some(function (x) { return asked(x.k); });
     led.classList.toggle("is-on", on);
     if (!on) return;
+    // Two labelled rows (Nitzan, Nov 29: "where are my guesses? where are your answers?"): my number on top, the
+    // room's answer under it, and the answer row always says why it is empty.
     // mine: null = the simulator's value comes with the pinned version (research/sl5con/model-values.json)
-    led.innerHTML = '<div class="led-h"><b>My guesses</b><span>→ your answers</span></div>' + SLOTS.filter(function (s) { return inDeck(s.k) && asked(s.k); }).map(function (s) {
+    led.innerHTML = '<div class="led-h"><span></span><span class="lh-m">My number</span><span class="lh-y">Your answer</span></div>' + SLOTS.filter(function (s) { return inDeck(s.k) && asked(s.k); }).map(function (s) {
       var v = null; try { v = s.v(); } catch (e) { console.error(e); }
-      var cls = "slot" + (v && v.txt ? " is-yours" : "") + (v && v.low ? " is-low" : "") + (el.dataset.slot === s.k ? " is-cur" : "");
-      var mine = s.mine == null ? '<span class="sl-pend">pending</span>' : '<span class="sl-mine">' + s.mine + "</span>";
-      var val = v && v.txt ? mine + '<span class="sl-yours">' + v.txt + "</span>"
-        : mine + (v && v.low ? '<span class="sl-note">too few answers: mine stays</span>' : "");
-      return '<div class="' + cls + '"><span class="sl-t">' + s.t + '</span><span class="sl-v">' + val + "</span></div>";
+      var cur = el.dataset.slot === s.k || (s.on && el.dataset.slot === s.on);
+      var cls = "slot" + (v && v.txt ? " is-yours" : "") + (cur ? " is-cur" : "");
+      var mine = s.mine == null ? '<span class="sl-fill">to fill in</span>' : '<span class="sl-m">' + s.mine + "</span>";
+      var yours = v && v.txt ? '<span class="sl-y">' + v.txt + "</span>"
+        : '<span class="sl-wait">' + (v && v.low ? "too few answers" : cur ? "after the vote" : "no answers") + "</span>";
+      return '<div class="' + cls + '"><span class="sl-t">' + s.t + "</span>" + mine + yours + "</div>";
     }).join("");
   }
 
@@ -78,11 +81,18 @@
   }
 
   // S14: the room's time to activate, next to "within six months"
+  // Click 2 lights the longest row (= time to activate), click 3 the "controls built at once" row (Nov 29: "what
+  // happens in s14 when i click? i see nothing happening").
   function s14(el) {
     var v = el.querySelector(".c14-v"); if (!v) return;
-    var a = actNow();
-    v.textContent = a && a.txt ? Math.round(a.txt.months) + " months" : a && a.low ? "too few answers" : "after the votes";
+    var a = actNow(), ss = ACT.map(med), li = -1;
+    if (a && a.txt) ss.forEach(function (s, i) { if (li < 0 || s.p50.v > ss[li].p50.v) li = i; });
+    el.querySelectorAll(".srow").forEach(function (r) { var c = r.querySelector("[data-results]"); r.classList.toggle("is-longest", li >= 0 && c && c.dataset.results === ACT[li]); });
+    el.classList.toggle("has-longest", li >= 0);
+    v.textContent = a && a.txt ? Math.round(a.txt.months) + " months" : a && a.low ? "too few answers" : "no answers yet";
     el.querySelector(".c14-how").textContent = a && a.txt ? "(the longest row)" : "";
+    var cp = need(["c-CAP"], function (s) { return Math.round(s[0].p50.v); });
+    el.querySelector(".c14-cv").textContent = cp && cp.txt ? cp.txt : cp && cp.low ? "too few answers" : "no answers yet";
   }
 
   // Title wall (S0, S1): real lines of the model's data, scrolling; every ~1.4s a number gets red-penned → "?"
@@ -114,9 +124,9 @@
   // ---------- S12: the revote. Candidates = Q12, Q16 (a+b), Q10 (a+b); the pick = the widest middle half (IQR
   // as a share of the scale), unless the presenter overrides it with keys 1-3 on this slide.
   var CANDS = [
-    { g: "c-R12", t: "The bar", ids: ["c-Q12"] },
-    { g: "c-R16", t: "Stopping it", ids: ["c-Q16a", "c-Q16b"] },
-    { g: "c-R10", t: "Noticing it", ids: ["c-Q10a", "c-Q10b"] },
+    { g: "c-R12", t: "Attacks allowed at SL5", ids: ["c-Q12"] },
+    { g: "c-R16", t: "Beating a two-person rule or a one-way link", ids: ["c-Q16a", "c-Q16b"] },
+    { g: "c-R10", t: "Noticing and stopping failed attacks", ids: ["c-Q10a", "c-Q10b"] },
   ];
   var pickOverride = null, t0 = null, tick12 = null;
   function spreadOf(c) {
@@ -137,15 +147,15 @@
       var v = spreadOf(c);
       return '<div class="c12-c' + (c === p ? " is-pick" : "") + '"><span class="mono c12-k">' + (i + 1) + '</span><b>' + c.t + '</b>' +
         '<span class="c12-bar"><i style="width:' + (v == null ? 0 : Math.round(v * 100)) + '%"></i></span><span class="mono mut">' +
-        (v == null ? "no answers yet" : "middle half spans " + Math.round(v * 100) + "% of the scale") + "</span></div>";
+        (v == null ? "no answers yet" : "the middle half of you spans " + Math.round(v * 100) + "% of the scale") + "</span></div>";
     }).join("");
-    el.querySelector(".c12-q").textContent = p.t;
+    el.querySelector(".c12-q").textContent = p.ids.length === 1 ? POLL[p.ids[0]].q : p.t;
     var n = el.querySelector(".c12-n"); n.dataset.voters = p.g;
     var after = el.querySelector(".c12-after");
     if (after.dataset.g !== p.g) {
       after.dataset.g = p.g;
-      after.innerHTML = '<p class="cq">' + p.t + ': before and after talking</p><div class="c12-rows">' + p.ids.map(function (id) {
-        return '<div class="c12-row"><p class="rq">' + POLL[id].short + '</p><div class="cols"><div class="col"><p class="col-h">Before</p><div class="cbars compact" data-results="' + id +
+      after.innerHTML = '<p class="cq">Before and after talking to your neighbours</p><div class="c12-rows">' + p.ids.map(function (id) {
+        return '<div class="c12-row"><p class="rq">' + (p.ids.length === 1 ? POLL[id].q : POLL[id].short) + '</p><div class="cols"><div class="col"><p class="col-h">Before</p><div class="cbars compact" data-results="' + id +
           '"></div></div><div class="col"><p class="col-h">After</p><div class="cbars compact" data-results="' + id + '.r"></div></div></div></div>';
       }).join("") + "</div>";
     }
@@ -177,7 +187,9 @@
     x.textContent = "SL5 by " + (p.top === "label" && b === p.o.length - 1 ? p.o[b] : String(Math.floor(sm.p50.v))) + (sm.ok ? "" : " (few answers)");
   }
 
-  Deck.onChange(function (el, step, dir) { modelOn(el); q10(el); s14(el); s12(el); gut(el); timer(el, step, dir); renderLedger(); wallFor(el); });
+  // gag slides: the gag runs while the room votes; from the reveal click on, the bars move up (S9 has several gag beats)
+  function gagState(el, step) { if (el.classList.contains("gagslide")) el.classList.toggle("is-revealed", step >= +(el.dataset.reveal || 1)); }
+  Deck.onChange(function (el, step, dir) { gagState(el, step); modelOn(el); q10(el); s14(el); s12(el); gut(el); timer(el, step, dir); renderLedger(); wallFor(el); });
   Deck.listen("results", function (x) { q10(x.el); s14(x.el); if (Deck.current().step === 0) s12(x.el); renderLedger(); });
   Deck.listen("store", renderLedger);
   Deck.listen("len", renderLedger);

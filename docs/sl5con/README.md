@@ -75,3 +75,11 @@
 ## Facts checked
 - Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
   warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.
+
+## Nitzan review, Nov 29 (late)
+- S9: one beat per click (request needs 2 approvals → approver 1 paid → approver 2 lunch + APPROVED → one-way link → close → my numbers); the question being told is lit. Gag slides use `is-revealed` (step ≥ data-reveal), not step 0.
+- S11: "My number" placeholder = dashed "to fill in" (was "computed at the pinned commit", overflowed).
+- S12: "the bar" → plain names; key hint moved to notes (it sat on row 2); countdown shows the question; before/after shows the name once.
+- S14: click 2 lights the longest row + time to activate; click 3 lights the parallel row + my 12.
+- S15 / QG rows: named as defences ("Stopping data from crossing an air gap", …), phone stem "How close is each defence to working…". Notion question bank not yet updated to match.
+- Ledger: two labelled rows, "My number" / "Your answer"; the answer row says "after the vote" / "no answers" / "too few answers".

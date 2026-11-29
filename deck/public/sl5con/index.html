@@ -173,7 +173,7 @@
 </section>
 
 <!-- ============================== ACT 4 · STOPPING A STATE ============================== -->
-<section class="slide" id="s8" data-title="Q12 the bar" data-at="9:00" data-poll-current="c-Q12" data-reveal="1" data-clicks="3" data-ledger data-slot="bar">
+<section class="slide" id="s8" data-title="Q12 attacks allowed at SL5" data-at="9:00" data-poll-current="c-Q12" data-reveal="1" data-clicks="3" data-ledger data-slot="bar">
   <div class="pad">
     <div class="qgrid">
       <div>
@@ -195,25 +195,40 @@
   <aside class="notes"><p class="nh">1:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my number <i class="clk">▶︎</i> the sources. If "likely" means 55–80% stopped, up to 4 of 10 could succeed.</li></ul></aside>
 </section>
 
-<section class="slide gagslide" id="s9" data-title="Q16 stop it" data-at="9:00" data-poll-current="c-Q16" data-reveal="1" data-clicks="2" data-ledger data-slot="strong">
+<section class="slide gagslide" id="s9" data-title="Q16 two-person rule, one-way link" data-at="9:00" data-poll-current="c-Q16" data-reveal="4" data-clicks="5" data-ledger data-slot="strong">
+  <!-- Nov 29 (Nitzan: "need more animation so it's clear what I'm talking about in each part"): one beat per click.
+       0 the request needs 2 approvals · 1 approver 1 gets paid · 2 approver 2 wants lunch → APPROVED
+       3 the one-way link · 4 close → bars · 5 my numbers. The question being told is lit; the other is dimmed. -->
   <div class="gag-stage c9-gag">
-    <div class="c9-left">
-      <p class="c9-req"><b>Export request:</b> weights checkpoint <span>Needs 2 approvals</span></p>
+    <div class="c9-a" data-out="3">
+      <p class="c9-req"><b>Export request:</b> weights checkpoint <span>Two-person rule: needs 2 approvals</span></p>
       <div class="c9-pair">
-        <div class="c9-who"><p class="mono mut">Approver 1</p><div class="ios"><span class="ios-app"><i class="ic ic-bank"></i>BANK<em>now</em></span><b>MSS wire transfer: $2,000,000.00</b></div></div>
-        <div class="c9-who"><p class="mono mut">Approver 2</p><div class="ios"><span class="ios-app"><i class="ic ic-chat"></i>CHAT<em>12:58</em></span><b>Bro I just want to go to lunch, LGTM 👍</b></div></div>
+        <div class="c9-who">
+          <p class="c9-st"><i class="c9-av">1</i><b>Approver 1</b><span class="c9-stat"><span class="c9-wait" data-out="1">Waiting</span><span class="c9-ok" data-in="1">Approved</span></span><span class="c9-tag" data-in="1">recruited</span></p>
+          <div class="ios" data-in="1"><span class="ios-app"><i class="ic ic-bank"></i>BANK<em>now</em></span><b>MSS wire transfer: $2,000,000.00</b></div>
+        </div>
+        <div class="c9-who">
+          <p class="c9-st"><i class="c9-av">2</i><b>Approver 2</b><span class="c9-stat"><span class="c9-wait" data-out="2">Waiting</span><span class="c9-ok" data-in="2">Approved</span></span></p>
+          <div class="ios" data-in="2"><span class="ios-app"><i class="ic ic-chat"></i>CHAT<em>12:58</em></span><b>Bro I just want to go to lunch, LGTM 👍</b></div>
+        </div>
       </div>
-      <p class="c9-stamp">Approved</p>
+      <p class="c9-stamp" data-in="2">Approved</p>
     </div>
-    <div class="c9-right"><img class="c9-diode" src="img/s9-oneway-turnstile.webp" alt=""><p class="mono mut c9-cap">The one-way link: data comes in, nothing goes out</p></div>
+    <div class="c9-b" data-in="3">
+      <div class="c9-pic"><img src="img/s9-oneway-turnstile.webp" alt="">
+        <p class="c9-call c9-in"><b>Data comes in</b></p>
+        <p class="c9-call c9-out"><b>Nothing goes out</b></p>
+      </div>
+      <div class="c9-bt"><p class="c9-req"><b>The only link out</b> is one-way</p><p class="c9-bs">A top state team is already inside. It tries to copy the weights out through the link.</p></div>
+    </div>
   </div>
   <div class="q-stage cols">
-    <div class="col"><p class="rq">Two-person rule, one recruited insider. Out of 10, how many still get a copy out?</p><div class="cbars live compact" data-results="c-Q16a" data-model="3"></div></div>
-    <div class="col"><p class="rq">One-way link out, a team already inside. Out of 10 tries, how many succeed?</p><div class="cbars live compact" data-results="c-Q16b" data-model="2"></div></div>
+    <div class="col c9-qa"><p class="rq">Two-person rule, one recruited insider. Out of 10, how many still get a copy out?</p><div class="cbars live compact" data-results="c-Q16a" data-model="3"></div></div>
+    <div class="col c9-qb"><p class="rq">One-way link out, a team already inside. Out of 10 tries, how many succeed?</p><div class="cbars live compact" data-results="c-Q16b" data-model="2"></div></div>
   </div>
   <p class="hands gag-hands"><span class="tag">No connection</span>Show of hands per question</p>
-  <div class="env env-low"><div class="env-sealed" data-in="1" data-out="2"><b>My numbers:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My numbers:</b> about 4 and about 3 of 10</div></div>
-  <aside class="notes"><p class="nh">2:00 · 2 clicks</p><ul><li>(Nitzan's notes) The gag while they vote. <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my numbers</li></ul></aside>
+  <div class="env env-low"><div class="env-sealed" data-in="4" data-out="5"><b>My numbers:</b> <span class="redact"></span></div><div class="env-open pop" data-in="5"><b>My numbers:</b> about 4 and about 3 of 10</div></div>
+  <aside class="notes"><p class="nh">2:00 · 5 clicks</p><ul><li>(Nitzan's notes) The gag while they vote; one beat per click, the question being told is lit. Export request, needs two approvals <i class="clk">▶︎</i> approver 1 gets paid by the MSS <i class="clk">▶︎</i> approver 2 wants lunch → APPROVED <i class="clk">▶︎</i> the one-way link <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my numbers</li></ul></aside>
 </section>
 
 <section class="slide gagslide" id="s10" data-title="Q10 notice it" data-at="11:00" data-poll-current="c-Q10" data-reveal="1" data-clicks="2" data-ledger data-slot="detect">
@@ -244,7 +259,7 @@
         <div class="cbars live compact" data-results="c-Q15"></div>
         <p class="hands"><span class="tag">No connection</span>Show of hands</p>
       </div>
-      <div><div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> computed at the pinned commit</div></div></div>
+      <div><div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> <span class="tofill">to fill in</span></div></div></div>
     </div>
   </div>
   <aside class="notes"><p class="nh">1:00 · 2 clicks</p><ul><li>(Nitzan's notes) Let the picture land first.</li></ul></aside>
@@ -256,7 +271,6 @@
     <div class="c12-pick" data-out="1">
       <p class="cq">Where you disagreed the most</p>
       <div class="c12-cands"></div>
-      <p class="mono mut c12-keys">Keys 1, 2, 3 change the pick</p>
     </div>
     <div class="c12-talk" data-in="1" data-out="2">
       <p class="c12-q"></p>
@@ -266,7 +280,7 @@
     </div>
     <div class="c12-after" data-in="2"></div>
   </div>
-  <aside class="notes"><p class="nh">3:00 · 2 clicks</p><ul><li>(Nitzan's notes) The pick = the question where the room's middle half spread widest. <i class="clk">▶︎</i> phones get it again + 2-minute countdown <i class="clk">▶︎</i> close → before and after.</li></ul></aside>
+  <aside class="notes"><p class="nh">3:00 · 2 clicks</p><ul><li>(Nitzan's notes) The pick = the question where the room's middle half spread widest. Keys 1, 2, 3 (before the first click) override the pick. <i class="clk">▶︎</i> phones get it again + 2-minute countdown <i class="clk">▶︎</i> close → before and after.</li></ul></aside>
 </section>
 
 <!-- ============================== ACT 6 · BUILDING IT ============================== -->
@@ -292,32 +306,35 @@
       <div class="srow cap"><p class="rq">Controls under construction at once <span class="mut c14-capk">of about 60: up to 5, 6–10, 11–20, 21–40, all</span></p><div class="cbars live stack" data-results="c-CAP"></div></div>
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
-    <div class="c14-act" data-in="3"><span class="mono mut">your time to activate</span> <b class="c14-v amb">–</b> <span class="mut c14-how"></span> <span class="c14-vs">vs the Standard: “within six months”</span></div>
+    <div class="c14-lines">
+      <div class="c14-act" data-in="2" data-out="3"><span class="mut">Your time to activate:</span> <b class="c14-v amb">–</b> <span class="mut c14-how"></span> <span class="c14-vs">The Standard: “within six months”</span></div>
+      <div class="c14-act" data-in="3"><span class="mut">Controls built at the same time:</span> <b class="c14-cv amb">–</b> <span class="c14-vs">My number: 12</span></div>
+    </div>
   </div>
-  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) Time to activate = the longest row. The last row (controls in build at once, the model's own unit) feeds the finale; the model plans 12 for Proactive, 24 for the Crash Program.</li></ul></aside>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> close → the bars <i class="clk">▶︎</i> the longest row lights up = your time to activate, vs six months <i class="clk">▶︎</i> the last row lights up: controls built at once, vs my 12.</li><li>Time to activate = the longest row. The last row (controls in build at once, the model's own unit) feeds the finale; the model plans 12 for Proactive, 24 for the Crash Program.</li></ul></aside>
 </section>
 
 
-<section class="slide" id="s15" data-title="QG open gaps" data-at="21:00" data-len="30,45" data-poll-current="c-QG" data-reveal="1" data-clicks="3" data-ledger data-slot="gaps">
+<section class="slide" id="s15" data-title="QG open gaps (defences)" data-at="21:00" data-len="30,45" data-poll-current="c-QG" data-reveal="1" data-clicks="3" data-ledger data-slot="gaps">
   <div class="pad">
     <div class="gapcards" data-out="1">
-      <div class="gapcard"><img class="gc-pic" src="img/qg-airgap-plane.webp" alt=""><b>Getting across an air gap</b><span>carrying data out of an isolated network</span></div>
-      <div class="gapcard"><img class="gc-pic" src="img/qg-chip-crowbar.webp" alt=""><b>A hardware attack after a break-in</b><span>someone inside defeats the racks' tamper protection</span></div>
-      <div class="gapcard"><img class="gc-pic" src="img/qg-api-weights-ribbon.webp" alt=""><b>Weights leaking out through the API</b><span>weight-scale data pulled out through serving</span></div>
-      <div class="gapcard"><img class="gc-pic" src="img/qg-puppet-approver.webp" alt=""><b>The lab's own model manipulating its operators</b><span>every AI-control measure ends with a human approver</span></div>
-      <div class="gapcard"><img class="gc-pic" src="img/qg-distill-funnel.webp" alt=""><b>Copying the model through its API</b><span>distillation: training a copy on its answers</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-airgap-plane.webp" alt=""><b>Stopping data from crossing an air gap</b><span>against: carrying data out of an isolated network</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-chip-crowbar.webp" alt=""><b>Hardware that resists tampering</b><span>against: someone inside, after a break-in, defeating the racks' tamper protection</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-api-weights-ribbon.webp" alt=""><b>Serving without leaking the weights</b><span>against: weight-scale data pulled out through the API</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-puppet-approver.webp" alt=""><b>Keeping the lab's own model from manipulating its operators</b><span>against: a model that talks its human approver into it</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-distill-funnel.webp" alt=""><b>Serving without letting the model be copied</b><span>against: distillation, training a copy on its answers</span></div>
     </div>
     <p class="counter gc-count live" data-out="1"><span class="n" data-voters="c-QG">–</span> answers</p>
     <div class="gaptable" data-in="1">
       <div class="legend"><span class="lg0">Solved today</span><span class="lg1">Known engineering</span><span class="lg2">Needs research</span><span class="lg3">No known approach</span></div>
       <div class="srows">
-        <div class="srow"><p class="rq">Getting across an air gap</p><div class="cbars live stack" data-results="c-QG.airgap"></div></div>
-        <div class="srow"><p class="rq">A hardware attack after a break-in</p><div class="cbars live stack" data-results="c-QG.hardware"></div></div>
-        <div class="srow"><p class="rq">Weights leaking out through the API</p><div class="cbars live stack" data-results="c-QG.api"></div></div>
-        <div class="srow"><p class="rq">The lab's own model manipulating its operators</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
-        <div class="srow"><p class="rq">Copying the model through its API (distillation)</p><div class="cbars live stack" data-results="c-QG.distill"></div></div>
+        <div class="srow"><p class="rq">Stopping data from crossing an air gap</p><div class="cbars live stack" data-results="c-QG.airgap"></div></div>
+        <div class="srow"><p class="rq">Hardware that resists tampering</p><div class="cbars live stack" data-results="c-QG.hardware"></div></div>
+        <div class="srow"><p class="rq">Serving without leaking the weights</p><div class="cbars live stack" data-results="c-QG.api"></div></div>
+        <div class="srow"><p class="rq">Keeping the lab's own model from manipulating its operators</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
+        <div class="srow"><p class="rq">Serving without letting the model be copied (distillation)</p><div class="cbars live stack" data-results="c-QG.distill"></div></div>
       </div>
-      <div class="env"><div class="env-sealed" data-out="2"><b>The simulator today:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>The simulator today:</b> the air gap is closed (NET-08); the others need research</div></div>
+      <div class="env"><div class="env-sealed" data-out="2"><b>The simulator today:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>The simulator today:</b> the air gap defence is solved; the others need research</div></div>
       <p class="mut c15-rev" data-in="3">Row 4: the OpenAI and Hugging Face incident. Row 2: NVIDIA's rack-scale confidential computing.</p>
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
