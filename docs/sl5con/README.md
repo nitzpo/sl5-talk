@@ -2,7 +2,9 @@
 
 - Source of truth: Notion "SL5Con talk (Dec 4): plan and question bank" https://app.notion.com/p/42658933bf328108b6aadec815128f28
 - Build brief: https://app.notion.com/p/42658933bf32819cb770da355d6a84c8
-- Engine: v2 in `nitzpo/sl5`, branch `ccr-b3d0e506-skjj99` (D30 = overrides + `storySlOutcome`; D31 = SRV-01 engineering). Pin a tested commit by ~Dec 2.
+- Engine: v2 in `nitzpo/sl5`, branch `ccr-b3d0e506-skjj99` (D30 = overrides + `storySlOutcome`; D31 = SRV-01 engineering). Pin date open (Nov 29, Nitzan: "no pin for now, we have more work here"); batch OK'd, distillation stays
+  inside the SL, countered by a new research control. v2 is getting a UI pass (map first, views "Map"/"By stage", 3-part
+  rail + "More", bottom Timeline/Parameters tabs). S3's screenshots + spotlight coordinates must be re-shot after it merges.
 - Scripts: `nitzpo/sl5` PR #30, `research/sl5con/` (medians prototype, sensitivity runs).
 
 ## Poll backend (M1, Nov 29)
