@@ -45,6 +45,12 @@
 - v2 changes in progress: Notion "SL5 Explorable v2: questions to align on" https://app.notion.com/p/42658933bf32812195c2d7883dc94810
   (own model out of SL → rogue-AI meter; stories start 2026; build pace 0.75; serving modes + trigger; OC5 small uplift).
 
+## Decisions (Nitzan, Nov 29, Notion comments)
+- N3 rides along with Q9 on the phone (group c-Q9); N6 → 45 min only.
+- Add "programmes at once" (c-CAP, after ACT; 🟡 wording); feeds v2's wave capacity (A4). SenL vetting → 1:1s.
+- Speaker notes: Tel Aviv format (Notion bullets subpage → deck notes).
+- ❓ Open: what SL5Con is about in Nitzan's words ("no it isn't" on "being able to build SL5 within two years").
+
 ## Facts checked
 - Tel Aviv run 3 (PROD1): 84 distinct phones over the whole talk, max 63 on one question (A 62, B1 63, B2 62, C 61,
   warm 56). 28 phones skipped the warm-up (19 started at A, 9 at B/C); 16 stopped early. Quote each question's own n.

@@ -539,6 +539,40 @@ window.SL5_POLLS = {
    "talk": "sl5con",
    "hide": true,
    "skip": true,
+   "id": "c-CAP",
+   "grp": "c-CAP",
+   "short": "Major security programmes at once",
+   "q": "A lab builds its SL5 defenses as separate programmes: a facility, vetting, a hardware rollout, one-way links… How many major ones can it run at the same time before they slow each other down?",
+   "o": [
+    "1–2",
+    "3–4",
+    "5–6",
+    "7 or more"
+   ],
+   "bins": [
+    [
+     0.5,
+     2.5
+    ],
+    [
+     2.5,
+     4.5
+    ],
+    [
+     4.5,
+     6.5
+    ],
+    [
+     6.5,
+     9.5
+    ]
+   ],
+   "lo": 1
+  },
+  {
+   "talk": "sl5con",
+   "hide": true,
+   "skip": true,
    "id": "c-QG.airgap",
    "grp": "c-QG",
    "short": "Getting across an air gap",
@@ -695,6 +729,9 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-N6",
    "grp": "c-N6",
+   "len": [
+    45
+   ],
    "short": "How much does SL5 slow down research?",
    "q": "If you lock an AI lab inside SL5 controls today (strict air-gaps, no open internet, real two-person rules for every action), how much does it slow down AI research?",
    "o": [
@@ -1066,6 +1103,9 @@ window.SL5_POLLS = {
    "c-ACT.hardware",
    "c-ACT.links",
    "c-ACT.workflows"
+  ],
+  "c-CAP": [
+   "c-CAP"
   ],
   "c-QG": [
    "c-QG.airgap",

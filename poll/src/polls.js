@@ -112,11 +112,16 @@ const SL5CON_POLLS = [
     o: ["0–1", "2–3", "4–6", "7–8", "9–10"],
     bins: [[-0.5, 1.5], [1.5, 3.5], [3.5, 6.5], [6.5, 8.5], [8.5, 10.5]], ...OUT10 },
   ...actRows(),
+  // ✅ added Nov 29 (Nitzan: "add it anyway"); 🟡 wording draft. Feeds v2's deployment-wave capacity (item A4).
+  { id: "c-CAP", grp: "c-CAP", short: "Major security programmes at once",
+    q: "A lab builds its SL5 defenses as separate programmes: a facility, vetting, a hardware rollout, one-way links… How many major ones can it run at the same time before they slow each other down?",
+    o: ["1–2", "3–4", "5–6", "7 or more"],
+    bins: [[0.5, 2.5], [2.5, 4.5], [4.5, 6.5], [6.5, 9.5]], lo: 1 },
   ...qgRows(),
   { id: "c-Q8", grp: "c-Q8", short: "At SL5: how is the top model used?",
     q: "At SL5, how is the lab's most capable model used?",
     o: ["Public API, same weights", "Vetted customers only, from a hardened facility", "Internal only; the public gets a different model"] },
-  { id: "c-N6", grp: "c-N6", short: "How much does SL5 slow down research?",
+  { id: "c-N6", grp: "c-N6", len: [45], short: "How much does SL5 slow down research?",
     q: "If you lock an AI lab inside SL5 controls today (strict air-gaps, no open internet, real two-person rules for every action), how much does it slow down AI research?",
     o: ["<10%", "10–30%", "30–50%", ">50%"] },
   // 45 min only
