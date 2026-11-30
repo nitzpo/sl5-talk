@@ -31,8 +31,8 @@
     { k: "bar", t: "Attacks allowed at SL5 (of 10)", mine: "2", v: function () { return need(["c-Q12"], function (s) { return num(s[0].p50.v); }); } },
     { k: "strong", t: "Beat a 2-person rule, a one-way link (of 10)", mine: "4, 3", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return num(s[0].p50.v) + ", " + num(s[1].p50.v); }); } },
     { k: "detect", t: "Failed attacks caught (of 10)", mine: "5", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return num(s[0].p50.v * s[1].p50.v / 10); }); } },
-    { k: "exit", t: "Insiders who walk out (of 10)", mine: null, v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
-    { k: "lead", t: "Months from go to SL5", mine: null, v: function () { var a = actNow(); return a && a.txt ? { txt: String(Math.round(a.txt.months)) } : a; } },
+    { k: "exit", t: "Insiders who walk out (of 10)", mine: "6", v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
+    { k: "lead", t: "Months from go to SL5", mine: "44", v: function () { var a = actNow(); return a && a.txt ? { txt: String(Math.round(a.txt.months)) } : a; } },
     { k: "cap", on: "lead", t: "Controls built in parallel", mine: "12", v: function () { return need(["c-CAP"], function (s) { return String(Math.round(s[0].p50.v)); }); } },
     { k: "gaps", t: "Defences we know how to build", mine: "1 of " + QG.length, v: function () { return need(QG, function (s) { return s.filter(function (x) { return x.p50.v <= 2.5; }).length + " of " + QG.length; }); } },
     { k: "serve", t: "How the top model is served", mine: "Public", v: function () {
@@ -63,7 +63,11 @@
       var v = null; try { v = s.v(); } catch (e) { console.error(e); }
       var cur = el.dataset.slot === s.k || (s.on && el.dataset.slot === s.on);
       var cls = "slot" + (v && v.txt ? " is-yours" : "") + (cur ? " is-cur" : "");
-      var mine = s.mine == null ? '<span class="sl-fill">to fill in</span>' : '<span class="sl-m">' + s.mine + "</span>";
+      // the question being asked keeps my number sealed until the slide opens it (Nov 30, Nitzan: "why does it show my
+      // number before the vote?"): the strip must not anchor the room
+      var opensAt = +(el.dataset.mineAt || el.dataset["clicks-" + Deck.len()] || el.dataset.clicks || 0); // data-mine-at = the click that shows my number
+      var sealed = cur && !el.classList.contains("model-on") && Deck.current().step < opensAt;
+      var mine = sealed ? '<span class="redact sl-redact"></span>' : s.mine == null ? '<span class="sl-fill">to fill in</span>' : '<span class="sl-m">' + s.mine + "</span>";
       var yours = v && v.txt ? '<span class="sl-y">' + v.txt + "</span>"
         : '<span class="sl-wait">' + (v && v.low ? "too few answers" : cur ? "after the vote" : "no answers") + "</span>";
       return '<div class="' + cls + '"><span class="sl-t">' + s.t + "</span>" + mine + yours + "</div>";

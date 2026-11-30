@@ -36,7 +36,7 @@
       });
     }
     if (k === "h" || k === "H") { var hs = document.body.classList.toggle("show-hands"); Deck.toast(hs ? "Show-of-hands mode" : "Live polls"); }
-    if (k === "a" || k === "A") { if (base) window.open(base + "/admin", "_blank"); else Deck.toast("Offline: no admin page"); }
+    if (k === "a" || k === "A") { if (window.SL5_DEMO) Deck.toast("Demo mode: made-up votes, no admin page"); else if (base) window.open(base + "/admin", "_blank"); else Deck.toast("Offline: no admin page"); }
     if (k === "p" || k === "P") repush(Deck.current().el);
   });
 
@@ -91,9 +91,11 @@
   }
   function applyEffective(el, step) {
     var e = effective(el, step);
-    expect = {}; expectOpen(e.cur && D.GROUPS[e.cur] ? D.GROUPS[e.cur].filter(function (id) { return e.shut.indexOf(id) < 0; }) : []);
+    expect = {}; qrState(); expectOpen(e.cur && D.GROUPS[e.cur] ? D.GROUPS[e.cur].filter(function (id) { return e.shut.indexOf(id) < 0; }) : []);
     return admin("current", { current: e.cur }).then(function (ok) { return ok && e.shut.length ? admin("open", { ids: e.shut, open: false }) : ok; })
-      .then(function (ok) { return { ok: ok, cur: e.cur }; });
+      // a jump opens the group, then closes what is past its reveal: a fetch in between stored "hidden" for polls
+      // that are closed now. Refetch everything once settled, so the strip and the finale see the closed results.
+      .then(function (ok) { warmStore(); return { ok: ok, cur: e.cur }; });
   }
   function repush(el) {
     if (!base) return Deck.toast("Offline copy: no phones");
@@ -116,8 +118,13 @@
   // (Nitzan, Nov 30: "it shows bars of results, then disappears and starts counting").
   var expect = {};
   function hiddenCopy(d) { return { counts: null, hidden: true, open: true, total: d ? d.total : 0, skip: d ? d.skip : 0 }; }
-  function expectOpen(ids) { ids.forEach(function (id) { if (!POLL[id] || !POLL[id].hide) return; expect[id] = 1; if (!store[id] || store[id].counts) store[id] = hiddenCopy(store[id]); }); }
-  function expectClosed(ids) { ids.forEach(function (id) { delete expect[id]; }); }
+  function expectOpen(ids) { ids.forEach(function (id) { if (!POLL[id] || !POLL[id].hide) return; expect[id] = 1; if (!store[id] || store[id].counts) store[id] = hiddenCopy(store[id]); }); qrState(); }
+  function expectClosed(ids) { ids.forEach(function (id) { delete expect[id]; }); qrState(); }
+  // A small "scan to vote" QR in the corner while a poll is open, for late arrivals (Nov 30); not on slides with their own QR.
+  function qrState() {
+    var el = activeEl, own = el && el.querySelector("[data-qr]");
+    document.body.classList.toggle("show-voteqr", !!base && !thumb && !own && Object.keys(expect).length > 0);
+  }
   function liveEls(el) { return el.querySelectorAll("[data-results],[data-voters],[data-skip],[data-total]"); }
   function grpsFor(el) {
     var g = {};
@@ -226,7 +233,7 @@
       activeEl = el; enteredAt = Date.now(); clearTimeout(timer);
       if (dir === 1) pollActions(el);
       else if (dir === 0 && idx > lastIdx) { if (lastIdx < 0 && base) repush(el); else applyEffective(el, step); }
-      lastIdx = idx;
+      lastIdx = idx; qrState();
       if (liveEls(el).length) { try { render(el); } catch (e) { console.error(e); } tick(); }
     } else if (dir === 1 && el.dataset.reveal !== undefined && step === +el.dataset.reveal) reveal(el);
     else if (dir === 1 && curAt(el) && step === curAt(el) && curOf(el)) { expectOpen(D.GROUPS[curOf(el)] || []); render(el); admin("current", { current: curOf(el) }).then(tick); }

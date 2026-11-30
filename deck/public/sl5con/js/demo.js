@@ -2,8 +2,8 @@
  * Turn on with ?demo (or #demo) on a preview or localhost; ignored on the production deck host (never on talk day).
  * A fake poll server runs in the page: it answers poll.js's /api/results and /api/admin/* calls, so every path
  * (counts while open, hidden results, reveal on close, ledger, revote, finale) runs exactly as with real phones.
- * Votes are already in when a question opens (Nitzan, Nov 30: "I just want to see how it looks with the votes in");
- * numbers are seeded per question, so a reload shows the same ones.
+ * When a question opens, its count runs from 0 to the full number in about 3 s (Nitzan, Nov 30: "just show how the votes
+ * go from 0 to the number very quickly, so we understand where the voting happens"). Numbers are seeded per question.
  * A badge on screen says the votes are made up.
  */
 (function () {
@@ -20,7 +20,7 @@
   if (!on || Deck.thumb) return;
   if (/^sl5-deck\./.test(location.hostname)) { console.warn("demo mode refused on the production deck host"); return; }
 
-  var DEMO = "demo://votes";
+  var DEMO = "demo://votes", FILL_MS = 3000;
   var D = window.SL5_POLLS, POLL = {}, GRP = D.GROUPS;
   D.POLLS.forEach(function (p) { POLL[p.id] = p; });
 
@@ -46,10 +46,12 @@
   }
 
   // fake server state: like a fresh rehearsal run (current idle, all closed)
-  var st = { current: "idle", open: {} };
-  function shown(id) { // all votes in; while open the results stay hidden (count only), as with real phones
+  var st = { current: "idle", open: {}, openedAt: {} };
+  function shown(id) { // while open: results hidden (count only), as with real phones; the count fills over FILL_MS
     var f = profile(id);
-    return st.open[id] ? { counts: null, total: f.total, skip: f.skip } : f;
+    if (!st.open[id]) return f;
+    var k = Math.min(1, (Date.now() - (st.openedAt[POLL[id].grp] || 0)) / FILL_MS);
+    return { counts: null, total: Math.round(f.total * k), skip: Math.round(f.skip * k) };
   }
   function results(grps) {
     var polls = {}, voters = 0;
@@ -67,7 +69,7 @@
   function adminCall(path, body) {
     if (path === "current") {
       st.current = body.current;
-      if (GRP[body.current]) GRP[body.current].forEach(function (id) { st.open[id] = true; });
+      if (GRP[body.current]) { st.openedAt[body.current] = Date.now(); GRP[body.current].forEach(function (id) { st.open[id] = true; }); }
     } else if (path === "open") (body.ids || []).forEach(function (id) { st.open[id] = !!body.open; });
     return { ok: true };
   }

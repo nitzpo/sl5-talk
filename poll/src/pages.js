@@ -332,7 +332,7 @@ ol{padding-left:20px;color:var(--mut);font-size:14px;display:flex;flex-direction
 
 const ADMIN_JS = `
 (function(){
-var $=function(s){return document.querySelector(s)},app=$("#app"),T=localStorage.getItem("sl5:admin")||"",timer=null,last=null,newTalk="sl5con";
+var $=function(s){return document.querySelector(s)},app=$("#app"),T=localStorage.getItem("sl5:admin")||"",timer=null,last=null,newTalk=null; // new runs default to the active run's talk (was always sl5con: a Tel Aviv rehearsal run silently became an SL5Con run)
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function api(path,body){return fetch("/api/admin/"+path,{method:body?"POST":"GET",headers:{"authorization":"Bearer "+T,"content-type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){if(r.status===401){logout();throw new Error("unauthorized")}return r.json()})}
 function login(){
@@ -354,6 +354,7 @@ function draw(d){
       '<div class="row"><span class="sub">'+tot+(tot===1?' vote':' votes')+(p.skip!==undefined?' · '+p.skip+' skipped':'')+'</span><button class="'+(p.open?"on":"")+'" data-open="'+p.id+'" data-v="'+(p.open?0:1)+'">'+(p.open?"Open: close it":"Closed: open it")+'</button><button class="danger" data-reset="'+p.id+'">Reset</button></div></div>';
   }).join("");
   var runs=d.runs.map(function(r){return '<tr><td>#'+r.id+'</td><td><span class="badge'+(r.kind==="live"?" live":"")+'">'+r.kind+'</span>'+(r.locked?' <span class="badge lock">locked</span>':'')+'</td><td>'+esc(r.talk||"tlv")+'</td><td>'+esc(r.label)+'</td><td>'+r.votes+' votes</td><td>'+(r.id===s.run?"<b>active</b>":'<button data-act="'+r.id+'">activate</button>')+' <button data-lock="'+r.id+'" data-v="'+(r.locked?0:1)+'">'+(r.locked?"unlock":"lock")+'</button></td></tr>'}).join("");
+  if(!newTalk)newTalk=s.talk||"tlv";
   var topts=Object.keys(talks).map(function(t){return '<option value="'+t+'"'+(t===newTalk?" selected":"")+'>'+esc(t)+'</option>'}).join("");
   app.innerHTML='<div class="brand">'+esc(tk.title)+' · admin</div>'+
     '<div class="card"><div class="row"><span class="badge'+(run.kind==="live"?" live":"")+'">'+(run.kind||"").toUpperCase()+' #'+s.run+'</span>'+(s.locked?'<span class="badge lock">LOCKED: no votes, no resets</span>':'')+'<span class="tag">'+esc(s.talk)+'</span><span>'+esc(run.label||"")+'</span></div>'+

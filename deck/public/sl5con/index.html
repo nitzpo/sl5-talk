@@ -143,13 +143,14 @@
 </section>
 
 <!-- ============================== ACT 3 · STEALING IT TODAY ============================== -->
-<section class="slide" id="s7" data-title="Q1: Tel Aviv first, then this room" data-at="5:30" data-poll-current="c-Q1" data-reveal="2" data-clicks="4" data-ledger>
+<section class="slide" id="s7" data-title="Q1: Tel Aviv first, then this room" data-at="5:30" data-poll-current="c-Q1" data-reveal="1" data-clicks="4" data-ledger>
   <div class="pad">
     <p class="cq">You need to steal the flagship model weights from a top-3 AI lab today. What is the minimum level of attacker needed to pull it off?</p>
     <div class="cols">
-      <div class="col">
+      <div class="col c7-room">
         <p class="col-h">This room</p>
-        <div class="cbars compact live" data-results="c-Q1" data-model="0"></div>
+        <p class="counter c7-count" data-out="2"><span class="n" data-voters="c-Q1">–</span> answers <span class="c7-closed" data-in="1">Voting closed</span></p>
+        <div class="c7-bars" data-in="2"><div class="cbars compact live" data-results="c-Q1" data-model="0"></div></div>
         <p class="hands"><span class="tag">No connection</span>Show of hands</p>
       </div>
       <div class="col" data-in="1">
@@ -168,7 +169,7 @@
   </div>
   <aside class="notes"><p class="nh">2:00 · 4 clicks</p><ul>
 <li><i class="clk">▶︎</i> Tel Aviv first: <b>"Zero of 62 Israeli security practitioners said it's impossible... Let's see if San Francisco is more optimistic, or if you actually work at the labs."</b></li>
-<li><i class="clk">▶︎</i> close → this room's bars <i class="clk">▶︎</i> my number <i class="clk">▶︎</i> Anthropic</li>
+<li>(voting closes on the same click, so nobody votes after seeing Tel Aviv) <i class="clk">▶︎</i> this room's bars <i class="clk">▶︎</i> my number <i class="clk">▶︎</i> Anthropic</li>
 </ul></aside>
 </section>
 
@@ -199,6 +200,7 @@
   <!-- Nov 29 (Nitzan: "need more animation so it's clear what I'm talking about in each part"): one beat per click.
        0 the request needs 2 approvals · 1 approver 1 gets paid · 2 approver 2 wants lunch → APPROVED
        3 the one-way link · 4 close → bars · 5 my numbers. The question being told is lit; the other is dimmed. -->
+  <p class="c9-head">Two of the strongest controls. Against a top state team, how often do they still fail?</p>
   <div class="gag-stage c9-gag">
     <div class="c9-a" data-out="3">
       <p class="c9-req"><b>Export request:</b> weights checkpoint <span>Two-person rule: needs 2 approvals</span></p>
@@ -256,10 +258,10 @@
     <div class="qgrid c11-grid">
       <div>
         <p class="cq">Ten staff with legitimate access each decide to take a full copy (terabytes). How many get it out of the lab?</p>
-        <div class="cbars live compact" data-results="c-Q15"></div>
+        <div class="cbars live compact" data-results="c-Q15" data-model="2"></div>
         <p class="hands"><span class="tag">No connection</span>Show of hands</p>
       </div>
-      <div><div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> <span class="tofill">to fill in</span></div></div></div>
+      <div><div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> about 6 of 10, at a typical top lab today</div></div></div>
     </div>
   </div>
   <aside class="notes"><p class="nh">1:00 · 2 clicks</p><ul><li>(Nitzan's notes) Let the picture land first.</li></ul></aside>
@@ -294,7 +296,7 @@
   <aside class="notes"><p class="nh">0:30</p><ul><li>(Nitzan's notes) The Standard's own bar: once a lab decides, six months to activate. The next questions: what does it really take?</li></ul></aside>
 </section>
 
-<section class="slide" id="s14" data-title="ACT build times + programmes in parallel" data-at="18:00" data-poll-current="c-ACT" data-reveal="1" data-clicks="3" data-ledger data-slot="lead">
+<section class="slide" id="s14" data-title="ACT build times + programmes in parallel" data-at="18:00" data-poll-current="c-ACT" data-reveal="1" data-clicks="3" data-mine-at="2" data-ledger data-slot="lead">
   <div class="pad">
     <div class="legend"><span class="lg0">≤6 months</span><span class="lg1">6–12 months</span><span class="lg2">1–2 years</span><span class="lg3">2+ years</span></div>
     <div class="srows">
@@ -307,7 +309,7 @@
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
     <div class="c14-lines">
-      <div class="c14-act" data-in="2" data-out="3"><span class="mut">Your time to activate:</span> <b class="c14-v amb">–</b> <span class="mut c14-how"></span> <span class="c14-vs">The Standard: “within six months”</span></div>
+      <div class="c14-act" data-in="2" data-out="3"><span class="mut">Your time to activate:</span> <b class="c14-v amb">–</b> <span class="mut c14-how"></span> <span class="c14-vs">My number: 44. The Standard: “within six months”</span></div>
       <div class="c14-act" data-in="3"><span class="mut">Controls built at the same time:</span> <b class="c14-cv amb">–</b> <span class="c14-vs">My number: 12</span></div>
     </div>
   </div>
@@ -334,7 +336,7 @@
         <div class="srow"><p class="rq">Keeping the lab's own model from manipulating its operators</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
         <div class="srow"><p class="rq">Serving without letting the model be copied (distillation)</p><div class="cbars live stack" data-results="c-QG.distill"></div></div>
       </div>
-      <div class="env"><div class="env-sealed" data-out="2"><b>The simulator today:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>The simulator today:</b> the air gap is known engineering (hard to run, nothing to invent); the other four need research</div></div>
+      <div class="env"><div class="env-sealed" data-out="2"><b>The simulator today:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>The simulator today:</b> building the air gap is known engineering; doing frontier research inside it is the open part. The other four need research.</div></div>
       <p class="mut c15-rev" data-in="3">Row 4: the OpenAI and Hugging Face incident. Row 2: NVIDIA's rack-scale confidential computing.</p>
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
@@ -396,20 +398,19 @@
   <!-- js/finale.js: the v2 simulator (js/v2engine.gen.js) rerun on the room's answers. Click 1 your gut, 2 my numbers, 3 yours. -->
   <div class="pad">
     <div class="fin">
-      <div class="fin-h"><span></span><span>Your gut</span><span>The simulator, my numbers</span><span>The simulator, your numbers</span></div>
+      <div class="fin-h"><span></span><span>Your first answer</span><span>The simulator, my numbers</span><span>The simulator, your numbers</span></div>
       <div class="fin-r"><span>Reactive CISO</span><span></span><span class="fin-c" data-k="mine" data-s="reactive-ciso" data-in="2"></span><span class="fin-c" data-k="yours" data-s="reactive-ciso" data-in="3"></span></div>
       <div class="fin-r"><span>Proactive</span><span></span><span class="fin-c" data-k="mine" data-s="proactive-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="proactive-program" data-in="3"></span></div>
-      <div class="fin-r"><span>Crash Program (best case)</span><span class="fin-gut" data-in="1"></span><span class="fin-c" data-k="mine" data-s="crash-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="crash-program" data-in="3"></span></div>
+      <div class="fin-r"><span>Crash Program (best case)</span><span class="fin-gutc" data-in="1"><b class="fin-gut"></b><span class="fin-small">the first question: SL5 as fast as it can, starting today</span></span><span class="fin-c" data-k="mine" data-s="crash-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="crash-program" data-in="3"></span></div>
       <div class="fin-r fin-rogue"><span>Rogue AI in 2030 <small class="mut">Proactive: the lab's own model getting its weights out</small></span><span></span><span class="fin-c" data-k="mine" data-s="rogue" data-in="2"></span><span class="fin-c" data-k="yours" data-s="rogue" data-in="3"></span></div>
     </div>
+    <div class="fin-run" aria-hidden="true"><b>Running the simulator on your answers</b><span class="fin-bar"><i></i></span><span class="fin-story mut"></span></div>
     <div class="fin-foot" data-in="3">
       <p class="fin-act"></p>
-      <p class="mut">Worried: each of your answers at the room's quarter that is worse for the lab. Confident: the better quarter.</p>
       <p class="mut fin-kept"></p>
-      <p class="mut">Not in this rerun yet: insiders who walk out, copying the model through its API.</p>
     </div>
   </div>
-  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> your gut (Crash row) <i class="clk">▶︎</i> the simulator on my numbers <i class="clk">▶︎</i> on yours: the middle case, with the worried and the confident case under it.</li><li>Worried case = every answer at the room's quartile that is worse for the lab; confident = the better one.</li></ul></aside>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> your gut (Crash row) <i class="clk">▶︎</i> the simulator on my numbers <i class="clk">▶︎</i> on yours: the middle case, with the worried and the confident case under it.</li><li>Under the middle case: pessimistic = every answer at the room's quarter that is worse for the lab; optimistic = the better quarter.</li><li>Not in this rerun yet: insiders who walk out, copying the model through its API (v2 adds them at the pin).</li></ul></aside>
 </section>
 
 <!-- ============================== ACT 8 · CLOSE ============================== -->
@@ -423,6 +424,7 @@
 </section>
 
 <div id="ledger" aria-hidden="true"></div>
+<div id="voteqr" aria-hidden="true"><div class="qrbox" data-qr="vote"></div><span>Scan to vote</span></div>
 </div>
 <div id="black"></div>
 <div id="hud"></div>
@@ -438,6 +440,7 @@
 <script src="js/demo.js"></script>
 <script src="js/poll.js"></script>
 <script src="js/sl5con.js"></script>
+<script src="../js/sync.js"></script>
 <script src="js/v2engine.gen.js"></script>
 <script src="js/finale.js"></script>
 <script>Deck.start();</script>

@@ -26,7 +26,7 @@
         var n = el.querySelector(".notes");
         return { id: el.id, title: el.dataset.title || "", at: el.dataset.at || "", t: parseAt(el.dataset.at),
           clicks: +(el.dataset.clicks || 0), clicksCut: el.dataset.clicksCut !== undefined ? +el.dataset.clicksCut : null,
-          drop: el.dataset.cut === "drop", notes: n ? n.innerHTML.trim() : "" };
+          drop: el.dataset.cut === "drop", notes: n ? n.innerHTML.trim() : "", poll: el.dataset.pollCurrent || null };
       });
       slides.forEach(function (s, i) { // planned duration = gap to the next slide's planned start
         var nx = slides[i + 1]; s.dur = s.t !== null && nx && nx.t !== null ? nx.t - s.t : 0; byId[s.id] = s;
@@ -232,9 +232,30 @@
       return { nums: nums("C", d), hints: h };
     } },
   };
+  // SL5Con (sl5con/presenter.html sets SL5_PRESENTER_POLLS = "slide"): no hand-written hints; the box follows the slide's
+  // data-poll-current: answers per question, open or closed, and once closed the most picked option and the median.
+  function slideCfg(id) {
+    var s = byId[id], g = s && s.poll, ids = g && SL5_POLLS.GROUPS[g];
+    if (!ids) return null;
+    return { g: [g], f: function (r) {
+      var lines = ids.map(function (pid) {
+        var d = r.polls[pid], p = P[pid] || { short: pid, o: [] };
+        if (!d) return ["", p.short + ": –"];
+        var t = p.short + ": " + d.total + (d.skip ? " (+" + d.skip + " skipped)" : "") + (d.open ? ", open" : ", closed");
+        if (d.counts && d.total) {
+          var ld = leader(d); t += ". Most: " + p.o[ld] + " " + pct(d, ld) + "%";
+          var sm = window.SL5Stats && p.bins ? SL5Stats.summary(p, d) : null;
+          if (sm && sm.p50) t += ". Median " + (Math.round(sm.p50.v * 10) / 10) + (sm.ok ? "" : " (under " + SL5Stats.MIN + ")");
+        }
+        return ["", t];
+      });
+      return { nums: "<span>phones <b>" + r["v:" + g] + "</b></span>", hints: lines };
+    } };
+  }
   var pollT = null, pollFor = null;
   function pollBox(entered) {
-    var box = $("p-poll"), cfg = st && HINTS[st.id];
+    var box = $("p-poll"), cfg = st && (window.SL5_PRESENTER_POLLS === "slide" ? slideCfg(st.id) : HINTS[st.id]);
+    if (cfg && params.has("demo")) { box.hidden = false; box.innerHTML = '<div class="hint">Demo mode: the made-up votes live in the deck tab only</div>'; return; }
     if (entered && pollFor === (st && st.id)) return; // same slide, the timer keeps it fresh
     clearTimeout(pollT); pollFor = st && st.id;
     if (!cfg) { box.hidden = true; return; }

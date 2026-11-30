@@ -110,3 +110,17 @@
   stages, OC ladder, approach Insider, its vectors, numbered path, "Told as a scenario in The Long Game") for clicks 1–6;
   `img/sim-timeline.webp` (`?view=stage&story=crash-program&at=2030`, Timeline panel) for click 7. Capture: run the app
   (vite), localStorage `sl5v2_intro_seen=1`, URL params as above. Re-shoot if the UI changes again.
+
+## Nitzan review, Nov 30
+- S7: click 1 closes the vote and shows Tel Aviv (nobody votes after seeing it); click 2 this room's bars.
+- S8: the reveal's white flash = the "mine" outline fading from white (fixed). S9: one line on top ("Two of the strongest
+  controls…"); 2→3 no longer crossfades the gag over the drawing. S10/S9: my number right under the bars. S11: smaller
+  photo band. S11 + strip: my numbers from the simulator (v2 @ ce55db1): insiders walk out ≈ 6 of 10 (reach 0.66 ×
+  carry out 0.91, typical lab 2026); months from go to SL5 = 44 (longest ACT row = secure hardware HW-01/02 at build pace
+  0.75; facility 40). Re-derive at the pin.
+- Bottom strip: my number sealed while its question is asked (until the slide shows it; `data-mine-at`).
+- "Scan to vote" QR bottom right while any poll is open (not on slides with their own QR). Demo: counts fill in 3 s.
+- A in demo = toast. Presenter: `sl5con/presenter.html` (S in the deck, or phone + token); poll box per slide
+  (answers, open/closed, most picked, median). Admin: a new run takes the active run's talk.
+- S15: "building the air gap is known engineering; doing frontier research inside it is the open part".
+- S18: "Your first answer" + what it was; ~3 s visible run on click 3; pessimistic/optimistic; footnotes moved to notes.

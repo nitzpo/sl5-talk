@@ -136,11 +136,11 @@
       var s = x.dataset.s, k = x.dataset.k;
       if (s === "rogue") {
         if (k === "mine") return cell(x, res.mine.rogue.band, "");
-        return cell(x, res.p50.rogue.band, "worried: " + res.worried.rogue.band + "<br>confident: " + res.confident.rogue.band);
+        return cell(x, res.p50.rogue.band, "pessimistic: " + res.worried.rogue.band + "<br>optimistic: " + res.confident.rogue.band);
       }
       if (k === "mine") { var v = verdict(res.mine[s]); return cell(x, v.big, v.small); }
       var m = verdict(res.p50[s]);
-      cell(x, m.big, (m.small ? m.small + "<br>" : "") + "worried: " + short(res.worried[s]) + "<br>confident: " + short(res.confident[s]));
+      cell(x, m.big, (m.small ? m.small + "<br>" : "") + "pessimistic: " + short(res.worried[s]) + "<br>optimistic: " + short(res.confident[s]));
     });
     var f = el.querySelector(".fin-kept");
     if (f) f.textContent = res.kept.length ? "Kept my number (under " + S.MIN + " answers): " + res.kept.join(", ") + "." : "";
@@ -150,7 +150,25 @@
     if (el.id !== "s18" && el.id !== "s17") return;
     compute(function (res) { var f = document.getElementById("s18"); if (f) render(f, res); });
   }
-  Deck.onChange(function (el) { onSlide(el); });
+  // Click 3, forward: a visible run (~3 s, story by story) before the room's column shows, so the room sees it happen
+  // now (Nov 30). Jumps, reloads and back steps show the final state.
+  var runT = null;
+  function run(el) {
+    var names = ["Reactive CISO", "Proactive", "Crash Program", "the rogue-AI meter"], i = 0, story = el.querySelector(".fin-story");
+    clearInterval(runT); el.classList.add("is-running");
+    story.textContent = names[0];
+    runT = setInterval(function () {
+      i++;
+      if (i < names.length) { story.textContent = names[i]; return; }
+      if (cache.busy) return; // still computing: keep the bar up
+      clearInterval(runT); el.classList.remove("is-running");
+    }, 750);
+  }
+  Deck.onChange(function (el, step, dir) {
+    onSlide(el);
+    if (el.id !== "s18") return;
+    if (step === 3 && dir === 1) run(el); else { clearInterval(runT); el.classList.remove("is-running"); }
+  });
   Deck.listen("store", function () { var c = Deck.current(); if (c.el) onSlide(c.el); });
   window.SL5Finale = { compute: compute, inputs: inputs };
 })();

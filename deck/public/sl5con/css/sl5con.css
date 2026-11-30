@@ -471,3 +471,46 @@
 .fin-gut { font-size: 34px; color: var(--amb); }
 .fin-foot { margin-top: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 22px; }
 .fin-act { font-size: 28px; }
+/* S8 etc. (Nov 30, "weird animation going from number of voters to results"): every track has a transparent outline
+   from the start; before, only the "mine" row got one, so its colour faded from white to transparent = a white flash */
+.cb .cb-track { outline: 2px solid transparent; outline-offset: 4px; }
+/* S9 2→3 (Nov 30, "something is strange with the animation"): the gag and the drawing crossfaded, so for ~0.5 s the
+   notifications, the stamp and the drawing overlapped. Now the gag leaves first (0.3 s), then the drawing comes in. */
+.c9-a { transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+.c9-b { transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.c9-b.on { transition-delay: .35s; }
+.c9-b.on .c9-in { transition-delay: 1.05s; } .c9-b.on .c9-out { transition-delay: 1.95s; }
+/* ---------- Nov 30 review ---------- */
+/* S7: the room's count while voting (and "Voting closed" from click 1); its bars from click 2 */
+.c7-room { position: relative; }
+.c7-count { position: absolute; left: 0; top: 64px; margin: 0; }
+.c7-closed { display: block; margin-top: 10px; font: 600 26px var(--sans); color: var(--mut); }
+.c7-bars:not(.on) .cb-fill { width: 0 !important; } /* the bars grow when they appear, not while hidden */
+/* S9: what both stories ask */
+.c9-head { position: absolute; left: 140px; right: 140px; top: 26px; margin: 0; font: 600 28px var(--sans); color: var(--mut); }
+.c9-a { padding-top: 70px; }
+.gagslide.is-revealed .q-stage { top: 110px; }
+/* S9/S10 (10.2: "isn't my number too close down?"): my number right under the bars, not on the bottom strip */
+.gagslide.is-revealed .env-low { top: 640px; bottom: auto; }
+/* S11 ("isn't the text too close to the footer?"): a shorter photo band once the question is up */
+#s11[data-step="1"] .c11-band, #s11[data-step="2"] .c11-band { height: 230px; }
+#s11[data-step="1"] .c11-grid, #s11[data-step="2"] .c11-grid { top: 250px; }
+/* the bottom strip: my number sealed while its question is asked */
+#ledger .sl-redact { width: 54px; height: 14px; vertical-align: 0; }
+/* "Scan to vote": bottom right, while a poll is open (late arrivals) */
+#voteqr { position: absolute; right: 22px; bottom: 18px; width: 118px; z-index: 6; text-align: center; opacity: 0; transition: opacity .4s; pointer-events: none; }
+body.show-voteqr #voteqr { opacity: 1; }
+#voteqr .qrbox { width: 118px; height: 118px; padding: 9px; background: #fff; border-radius: 10px; box-sizing: border-box; }
+#voteqr .qrbox svg { width: 100%; height: 100%; display: block; }
+#voteqr span { display: block; margin-top: 6px; font: 600 15px var(--sans); color: var(--mut); }
+.demo-badge { top: 10px; right: auto; left: 50%; transform: translateX(-50%); }
+/* S18: the first answer explained; a visible run before the room's column */
+.fin-gutc .fin-small { max-width: 300px; }
+.fin-run { position: absolute; left: 1420px; top: 190px; width: 360px; display: none; flex-direction: column; gap: 14px; font-size: 26px; }
+#s18.is-running .fin-run { display: flex; }
+#s18.is-running .fin-c[data-k="yours"], #s18.is-running .fin-foot { visibility: hidden; }
+.fin-bar { display: block; height: 10px; border-radius: 5px; background: #1c2027; overflow: hidden; }
+.fin-bar i { display: block; height: 100%; width: 40%; background: var(--amb); border-radius: 5px; animation: finbar 1.1s ease-in-out infinite; }
+@keyframes finbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+.fin-story { font-size: 22px; }
+.demo-badge { top: 4px; right: 8px; left: auto; transform: none; font-size: 12px; padding: 3px 8px; }
