@@ -181,6 +181,8 @@
   // S18: the room's gut (Q9) opens next to the Crash Program, the story that matches its wording
   function gut(el) {
     var x = el.querySelector(".fin-gut"); if (!x) return;
+    var act = el.querySelector(".fin-act"), a = actNow();
+    if (act) act.innerHTML = a && a.txt ? "Your time to activate: <b class=\"amb\">" + Math.round(a.txt.months) + " months</b>. The Standard: within six months." : "";
     var p = POLL["c-Q9"], d = SL5Poll.store["c-Q9"], sm = d && d.counts ? S.summary(p, d) : null;
     if (!sm || !sm.n) { x.textContent = "no answers"; return; }
     var b = sm.p50.bin;

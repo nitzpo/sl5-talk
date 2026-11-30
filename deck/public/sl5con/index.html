@@ -393,16 +393,23 @@
 </section>
 
 <section class="slide" id="s18" data-title="The rerun (finale)" data-at="27:30" data-clicks="3" data-ledger>
+  <!-- js/finale.js: the v2 simulator (js/v2engine.gen.js) rerun on the room's answers. Click 1 your gut, 2 my numbers, 3 yours. -->
   <div class="pad">
     <div class="fin">
       <div class="fin-h"><span></span><span>Your gut</span><span>The simulator, my numbers</span><span>The simulator, your numbers</span></div>
-      <div class="fin-r"><span>Reactive CISO</span><span></span><span data-in="2"></span><span data-in="3"></span></div>
-      <div class="fin-r"><span>Proactive</span><span></span><span data-in="2"></span><span data-in="3"></span></div>
-      <div class="fin-r"><span>Crash Program (best case)</span><span class="fin-gut" data-in="1"></span><span data-in="2"></span><span data-in="3"></span></div>
-      <div class="fin-r fin-rogue"><span>Rogue-AI gauge <small class="mut">(the lab's own model, outside the SL)</small></span><span></span><span data-in="2"></span><span data-in="3"></span></div>
+      <div class="fin-r"><span>Reactive CISO</span><span></span><span class="fin-c" data-k="mine" data-s="reactive-ciso" data-in="2"></span><span class="fin-c" data-k="yours" data-s="reactive-ciso" data-in="3"></span></div>
+      <div class="fin-r"><span>Proactive</span><span></span><span class="fin-c" data-k="mine" data-s="proactive-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="proactive-program" data-in="3"></span></div>
+      <div class="fin-r"><span>Crash Program (best case)</span><span class="fin-gut" data-in="1"></span><span class="fin-c" data-k="mine" data-s="crash-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="crash-program" data-in="3"></span></div>
+      <div class="fin-r fin-rogue"><span>Rogue AI in 2030 <small class="mut">Proactive: the lab's own model getting its weights out</small></span><span></span><span class="fin-c" data-k="mine" data-s="rogue" data-in="2"></span><span class="fin-c" data-k="yours" data-s="rogue" data-in="3"></span></div>
+    </div>
+    <div class="fin-foot" data-in="3">
+      <p class="fin-act"></p>
+      <p class="mut">Worried: each of your answers at the room's quarter that is worse for the lab. Confident: the better quarter.</p>
+      <p class="mut fin-kept"></p>
+      <p class="mut">Not in this rerun yet: insiders who walk out, copying the model through its API.</p>
     </div>
   </div>
-  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes)</li></ul></aside>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> your gut (Crash row) <i class="clk">▶︎</i> the simulator on my numbers <i class="clk">▶︎</i> on yours: the middle case, with the worried and the confident case under it.</li><li>Worried case = every answer at the room's quartile that is worse for the lab; confident = the better one.</li></ul></aside>
 </section>
 
 <!-- ============================== ACT 8 · CLOSE ============================== -->
@@ -431,6 +438,8 @@
 <script src="js/demo.js"></script>
 <script src="js/poll.js"></script>
 <script src="js/sl5con.js"></script>
+<script src="js/v2engine.gen.js"></script>
+<script src="js/finale.js"></script>
 <script>Deck.start();</script>
 </body>
 </html>

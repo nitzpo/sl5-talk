@@ -460,3 +460,14 @@
 .c0-cta { font: 700 30px var(--sans); text-transform: none; letter-spacing: 0; }
 /* S15: the simulator's line may wrap (Nov 30) */
 #s15 .env { min-height: 130px; } #s15 .env-open { white-space: normal; max-width: 1640px; }
+/* S18 finale cells (Nov 30): the verdict, then small lines (no SL5 / worried / confident) */
+#s18 .pad { padding-top: 70px; }
+#s18 .fin { margin: 0; gap: 0; }
+#s18 .fin-r { padding: 18px 0; align-items: start; }
+.fin-big { display: block; font-size: 34px; line-height: 1.15; }
+.fin-small { display: block; margin-top: 6px; font: 500 19px/1.4 var(--sans); color: var(--mut); }
+.fin-c[data-k="yours"] .fin-big { color: var(--amb); }
+.fin-rogue .fin-big { font-size: 28px; }
+.fin-gut { font-size: 34px; color: var(--amb); }
+.fin-foot { margin-top: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 22px; }
+.fin-act { font-size: 28px; }

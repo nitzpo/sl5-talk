@@ -89,3 +89,15 @@
   so reveals, counts, ledger, revote and S14 show made-up votes without phones or an admin key. Votes are already in
   (no fill-up); numbers are seeded per question (same on reload); revotes keep the center, narrower spread.
 - Never on talk day: refused on the production `sl5-deck.*` host; a badge says "Demo: made-up votes".
+
+## Finale (S18), Nov 30
+- Engine: v2 bundled from `nitzpo/sl5` @ `ce55db1` (PR #27 head, NOT pinned; Nitzan: "no pin for now"). Rebuild with
+  `tools/sl5con/build_v2engine.sh <checkout>` at the pin. ~50 ms per story run; 13 runs on entering S17/S18.
+- Answers → engine values (brief §4): Q12 → bar τ (v/10, 0.05–0.4) · Q16a/b → strong multiplier (1 − (1 − v/10)/reach,
+  reach 0.81 people / 0.95 physical, averaged) · Q10a×b → detection weights scaled to the product · ACT → lead times
+  (facility PHY-01; clearances PER-01/04; hardware HW-01/02/07; links NET-05, SRV-01; workflows shown only) · CAP →
+  wave capacity × room/12 per planned story · QG → gap presets (≤2.5 closed, with host lead min/max; ≤3.5 research;
+  else open) · Q8 → Internal = not served, else served.
+- Not in the rerun yet (said on screen): Q15 (no structural-exit override in v2), distillation (no gap preset).
+- Cells: verdict = SL held from (heldFrom), else best level held + "no SL5 by 2035"; yours = median case, plus worried
+  (each input at its worse quartile) and confident. Rogue-AI row = Proactive in 2030, band word.
