@@ -458,3 +458,5 @@
 /* no all-caps labels (Nov 29 rule; demo mode made them visible): column heads, finale heads, S0 call to action */
 .col-h, .fin-h { font: 600 24px var(--sans); text-transform: none; letter-spacing: 0; }
 .c0-cta { font: 700 30px var(--sans); text-transform: none; letter-spacing: 0; }
+/* S15: the simulator's line may wrap (Nov 30) */
+#s15 .env { min-height: 130px; } #s15 .env-open { white-space: normal; max-width: 1640px; }
