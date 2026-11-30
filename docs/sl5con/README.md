@@ -86,6 +86,6 @@
 
 ## Demo mode (Nov 30)
 - `?demo` on a preview or localhost URL: a fake poll server inside the page (`js/demo.js`) answers the deck's API calls,
-  so reveals, counts, ledger, revote and S14 show made-up votes without phones or an admin key. Groups fill over 15 s
-  after they open; numbers are seeded per question (same on reload); revotes keep the center, narrower spread.
+  so reveals, counts, ledger, revote and S14 show made-up votes without phones or an admin key. Votes are already in
+  (no fill-up); numbers are seeded per question (same on reload); revotes keep the center, narrower spread.
 - Never on talk day: refused on the production `sl5-deck.*` host; a badge says "Demo: made-up votes".

@@ -66,11 +66,14 @@
   // forward entry: close first, then set current (both read-modify-write `open` server-side)
   function pollActions(el) {
     var ids = closeIds(el);
+    expectClosed(ids);
+    if (curOf(el) && !curAt(el)) expectOpen(D.GROUPS[curOf(el)] || []);
     var p = ids.length ? admin("open", { ids: ids, open: false }) : Promise.resolve();
     return p.then(function () { if (curOf(el) && !curAt(el)) return admin("current", { current: curOf(el) }); });
   }
   function reveal(el) {
     var ids = revealIds(el);
+    expectClosed(ids);
     return ids.length ? admin("open", { ids: ids, open: false }).then(function () { tick(); }) : Promise.resolve();
   }
   // What phones should show at (slide, step), as if walked forward from S0: the last data-poll-current, that group's
@@ -88,6 +91,7 @@
   }
   function applyEffective(el, step) {
     var e = effective(el, step);
+    expect = {}; expectOpen(e.cur && D.GROUPS[e.cur] ? D.GROUPS[e.cur].filter(function (id) { return e.shut.indexOf(id) < 0; }) : []);
     return admin("current", { current: e.cur }).then(function (ok) { return ok && e.shut.length ? admin("open", { ids: e.shut, open: false }) : ok; })
       .then(function (ok) { return { ok: ok, cur: e.cur }; });
   }
@@ -106,6 +110,14 @@
 
   // ---------- results store + rendering ----------
   var store = {}, voters = {}, timer = null, lastOk = 0, enteredAt = 0, activeEl = null;
+  // Polls the deck has opened and not closed since. Their results are hidden server-side; mark them hidden here at
+  // once, and ignore bars from a fetch that predates the open (the load-time fetch of every group runs while all
+  // polls are closed). Without this, entering a poll slide flashed stale bars, then switched to the counter
+  // (Nitzan, Nov 30: "it shows bars of results, then disappears and starts counting").
+  var expect = {};
+  function hiddenCopy(d) { return { counts: null, hidden: true, open: true, total: d ? d.total : 0, skip: d ? d.skip : 0 }; }
+  function expectOpen(ids) { ids.forEach(function (id) { if (!POLL[id] || !POLL[id].hide) return; expect[id] = 1; if (!store[id] || store[id].counts) store[id] = hiddenCopy(store[id]); }); }
+  function expectClosed(ids) { ids.forEach(function (id) { delete expect[id]; }); }
   function liveEls(el) { return el.querySelectorAll("[data-results],[data-voters],[data-skip],[data-total]"); }
   function grpsFor(el) {
     var g = {};
@@ -180,7 +192,10 @@
   function fetchGroups(grps) {
     return Promise.all(grps.map(function (g) {
       return SL5Fetch(base + "/api/results?grp=" + encodeURIComponent(g), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (d) { Object.assign(store, d.polls); voters[g] = d.voters; });
+        .then(function (d) {
+          Object.keys(d.polls).forEach(function (id) { var x = d.polls[id]; store[id] = expect[id] && x.counts ? hiddenCopy(x) : x; });
+          voters[g] = d.voters;
+        });
     }));
   }
 
@@ -214,7 +229,7 @@
       lastIdx = idx;
       if (liveEls(el).length) { try { render(el); } catch (e) { console.error(e); } tick(); }
     } else if (dir === 1 && el.dataset.reveal !== undefined && step === +el.dataset.reveal) reveal(el);
-    else if (dir === 1 && curAt(el) && step === curAt(el) && curOf(el)) admin("current", { current: curOf(el) }).then(tick);
+    else if (dir === 1 && curAt(el) && step === curAt(el) && curOf(el)) { expectOpen(D.GROUPS[curOf(el)] || []); render(el); admin("current", { current: curOf(el) }).then(tick); }
   });
 
   window.SL5Poll = {

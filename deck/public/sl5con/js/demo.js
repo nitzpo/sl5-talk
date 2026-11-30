@@ -2,7 +2,8 @@
  * Turn on with ?demo (or #demo) on a preview or localhost; ignored on the production deck host (never on talk day).
  * A fake poll server runs in the page: it answers poll.js's /api/results and /api/admin/* calls, so every path
  * (counts while open, hidden results, reveal on close, ledger, revote, finale) runs exactly as with real phones.
- * Each group "fills" over ~15 s after it opens; numbers are seeded per question, so a reload shows the same ones.
+ * Votes are already in when a question opens (Nitzan, Nov 30: "I just want to see how it looks with the votes in");
+ * numbers are seeded per question, so a reload shows the same ones.
  * A badge on screen says the votes are made up.
  */
 (function () {
@@ -19,7 +20,7 @@
   if (!on || Deck.thumb) return;
   if (/^sl5-deck\./.test(location.hostname)) { console.warn("demo mode refused on the production deck host"); return; }
 
-  var DEMO = "demo://votes", FILL_MS = 15000;
+  var DEMO = "demo://votes";
   var D = window.SL5_POLLS, POLL = {}, GRP = D.GROUPS;
   D.POLLS.forEach(function (p) { POLL[p.id] = p; });
 
@@ -45,13 +46,10 @@
   }
 
   // fake server state: like a fresh rehearsal run (current idle, all closed)
-  var st = { current: "idle", open: {}, openedAt: {} };
-  function shown(id) { // while open, answers keep arriving for FILL_MS after the group opened
+  var st = { current: "idle", open: {} };
+  function shown(id) { // all votes in; while open the results stay hidden (count only), as with real phones
     var f = profile(id);
-    if (!st.open[id]) return f;
-    var g = POLL[id].grp, k = Math.min(1, (Date.now() - (st.openedAt[g] || 0)) / FILL_MS);
-    var t = Math.round(f.total * k), sk = Math.round(f.skip * k);
-    return { counts: null, total: t, skip: sk };
+    return st.open[id] ? { counts: null, total: f.total, skip: f.skip } : f;
   }
   function results(grps) {
     var polls = {}, voters = 0;
@@ -69,7 +67,7 @@
   function adminCall(path, body) {
     if (path === "current") {
       st.current = body.current;
-      if (GRP[body.current]) { st.openedAt[body.current] = Date.now(); GRP[body.current].forEach(function (id) { st.open[id] = true; }); }
+      if (GRP[body.current]) GRP[body.current].forEach(function (id) { st.open[id] = true; });
     } else if (path === "open") (body.ids || []).forEach(function (id) { st.open[id] = !!body.open; });
     return { ok: true };
   }
