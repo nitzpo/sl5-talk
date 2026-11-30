@@ -106,3 +106,7 @@
   StoryOutcome gains peak SL + rogue-AI per sample (use them; drop `rogueAt`). New overrides aboveTopShare,
   aiAfterTopRate, vectorAiShift. Structural exit (Q15) + DEFAULT_SLIDERS export promised for the merge. Expect the
   stories' numbers to move: a public-API lab is capped near SL3 until SRV-03 lands; Crash budget = full catalogue.
+- S3 re-shot Nov 30 from the v2 UI pass (PR #27 head 0b68aaf, light mode, 2x): `img/sim-stage.webp` (2026 default, By stage:
+  stages, OC ladder, approach Insider, its vectors, numbered path, "Told as a scenario in The Long Game") for clicks 1–6;
+  `img/sim-timeline.webp` (`?view=stage&story=crash-program&at=2030`, Timeline panel) for click 7. Capture: run the app
+  (vite), localStorage `sl5v2_intro_seen=1`, URL params as above. Re-shoot if the UI changes again.
