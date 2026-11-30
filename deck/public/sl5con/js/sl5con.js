@@ -30,7 +30,7 @@
   var SLOTS = [
     { k: "bar", t: "Attacks allowed at SL5 (of 10)", mine: "2", v: function () { return need(["c-Q12"], function (s) { return num(s[0].p50.v); }); } },
     { k: "strong", t: "Beat a 2-person rule, a one-way link (of 10)", mine: "4, 3", v: function () { return need(["c-Q16a", "c-Q16b"], function (s) { return num(s[0].p50.v) + ", " + num(s[1].p50.v); }); } },
-    { k: "detect", t: "Failed attacks caught (of 10)", mine: "5", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return num(s[0].p50.v * s[1].p50.v / 10); }); } },
+    { k: "detect", t: "Failed attempts stopped (of 10)", mine: "5", v: function () { return need(["c-Q10a", "c-Q10b"], function (s) { return num(s[0].p50.v * s[1].p50.v / 10); }); } },
     { k: "exit", t: "Insiders who walk out (of 10)", mine: "6", v: function () { return need(["c-Q15"], function (s) { return num(s[0].p50.v); }); } },
     { k: "lead", t: "Months from go to SL5", mine: "44", v: function () { var a = actNow(); return a && a.txt ? { txt: String(Math.round(a.txt.months)) } : a; } },
     { k: "cap", on: "lead", t: "Controls built in parallel", mine: "12", v: function () { return need(["c-CAP"], function (s) { return String(Math.round(s[0].p50.v)); }); } },
@@ -151,16 +151,22 @@
       var v = spreadOf(c);
       return '<div class="c12-c' + (c === p ? " is-pick" : "") + '"><span class="mono c12-k">' + (i + 1) + '</span><b>' + c.t + '</b>' +
         '<span class="c12-bar"><i style="width:' + (v == null ? 0 : Math.round(v * 100)) + '%"></i></span><span class="mono mut">' +
-        (v == null ? "no answers yet" : "the middle half of you spans " + Math.round(v * 100) + "% of the scale") + "</span></div>";
+        (v == null ? "no answers yet" : "how far apart you are: " + Math.round(v * 100) + "% of the scale") + "</span></div>";
     }).join("");
     el.querySelector(".c12-q").textContent = p.ids.length === 1 ? POLL[p.ids[0]].q : p.t;
     var n = el.querySelector(".c12-n"); n.dataset.voters = p.g;
     var after = el.querySelector(".c12-after");
     if (after.dataset.g !== p.g) {
       after.dataset.g = p.g;
+      // One stacked bar for before and one for after, per question: fits two questions above the strip (Nov 30: the
+      // side-by-side bar lists for a two-question pick ran into the strip)
       after.innerHTML = '<p class="cq">Before and after talking to your neighbours</p><div class="c12-rows">' + p.ids.map(function (id) {
-        return '<div class="c12-row"><p class="rq">' + (p.ids.length === 1 ? POLL[id].q : POLL[id].short) + '</p><div class="cols"><div class="col"><p class="col-h">Before</p><div class="cbars compact" data-results="' + id +
-          '"></div></div><div class="col"><p class="col-h">After</p><div class="cbars compact" data-results="' + id + '.r"></div></div></div></div>';
+        var P0 = POLL[id];
+        var seen = document.querySelector('.slide:not(#s12) [data-results="' + id + '"]'), rq = seen && seen.closest('.col') && seen.closest('.col').querySelector('.rq');
+        return '<div class="c12-row"><p class="rq">' + (rq ? rq.textContent : P0.q) + '</p>' +
+          '<div class="legend c12-leg">' + P0.o.map(function (o, i) { return '<span class="lg' + i + '">' + o + "</span>"; }).join("") + "</div>" +
+          '<div class="srow"><p class="rq">Before</p><div class="cbars stack" data-results="' + id + '"></div></div>' +
+          '<div class="srow"><p class="rq">After</p><div class="cbars stack" data-results="' + id + '.r"></div></div></div>';
       }).join("") + "</div>";
     }
   }

@@ -76,7 +76,7 @@ const SL5CON_POLLS = [
     o: ["2027", "2028", "2029", "2030–31", "2032 or later"],
     bins: [[2027, 2028], [2028, 2029], [2029, 2030], [2030, 2032], [2032, 2036]], top: "label" },
   { id: "c-N3", grp: "c-Q9", short: "SL5 optionality by end of 2028?",
-    q: "Chance that at least one U.S. lab could activate SL5 within six months by the end of 2028?",
+    q: "Chance that by the end of 2028 at least one U.S. lab could switch on SL5 security within six months of deciding to?",
     o: ["<10%", "10–30%", "30–60%", "60–90%", ">90%"],
     bins: [[0, 10], [10, 30], [30, 60], [60, 90], [90, 100]] },
   { id: "c-Q1", grp: "c-Q1", short: "Minimum level of attacker to steal the weights today?",
@@ -99,11 +99,11 @@ const SL5CON_POLLS = [
     q: "The only link out of the weights network is one-way: data can come in, nothing goes out. A top state team already inside tries to copy the weights out through it. Out of 10 tries, how many succeed?",
     o: ["0", "1", "2–3", "4–5", "6+"],
     bins: [[-0.5, 0.5], [0.5, 1.5], [1.5, 3.5], [3.5, 5.5], [5.5, 8.5]], ...OUT10 },
-  { id: "c-Q10a", grp: "c-Q10", short: "Noticed: failed approaches out of 10",
-    q: "A top state team tries one approach (e.g. phishing a researcher) and it fails. At a well-defended lab, out of 10 such failed approaches, how many does the lab notice?",
+  { id: "c-Q10a", grp: "c-Q10", short: "Noticed: failed attempts out of 10",
+    q: "A top state team tries one way in (e.g. phishing a researcher) and it fails. At a well-defended lab, out of 10 such failed attempts, how many does the lab notice?",
     o: ["0–1", "2–3", "4–5", "6–7", "8–10"],
     bins: [[-0.5, 1.5], [1.5, 3.5], [3.5, 5.5], [5.5, 7.5], [7.5, 10.5]], ...OUT10 },
-  { id: "c-Q10b", grp: "c-Q10", short: "Stopped: noticed campaigns out of 10",
+  { id: "c-Q10b", grp: "c-Q10", short: "Stopped: noticed campaigns that give up, out of 10",
     q: "When the lab does notice, out of 10 such campaigns, how many actually stop, rather than switching to another approach?",
     o: ["0–1", "2–3", "4–5", "6–7", "8–10"],
     bins: [[-0.5, 1.5], [1.5, 3.5], [3.5, 5.5], [5.5, 7.5], [7.5, 10.5]], ...OUT10 },
@@ -115,7 +115,7 @@ const SL5CON_POLLS = [
   ...qgRows(),
   { id: "c-Q8", grp: "c-Q8", short: "At SL5: how is the top model used?",
     q: "At SL5, how is the lab's most capable model used?",
-    o: ["Public API, same weights", "Vetted customers only, from a hardened facility", "Internal only; the public gets a different model"] },
+    o: ["Public API, running the top model itself", "Vetted customers only, from a hardened facility", "Internal only; the public gets a different model"] },
   { id: "c-N6", grp: "c-N6", len: [45], short: "How much does SL5 slow down research?",
     q: "If you lock an AI lab inside SL5 controls today (strict air-gaps, no open internet, real two-person rules for every action), how much does it slow down AI research?",
     o: ["<10%", "10–30%", "30–50%", ">50%"] },
@@ -136,11 +136,11 @@ function actRows() {
   const o = ["≤6 months", "6–12 months", "1–2 years", "2+ years"];
   const bins = [[0, 6], [6, 12], [12, 24], [24, 48]]; // months; "2+ years" = 36 (Nov 29)
   return [
-    ["facility", "SCIF-grade facility built and accredited"],
-    ["clearance", "Staff cleared"],
+    ["facility", "Government-grade secure building (SCIF) built and certified"],
+    ["clearance", "Staff given government security clearances"],
     ["hardware", "Secure hardware delivered and installed"],
-    ["links", "One-way links and secure interfaces (incl. serving) in place"],
-    ["workflows", "Research workflows moved inside"],
+    ["links", "One-way links, and a secure way to serve the model, in place"],
+    ["workflows", "Researchers' daily work moved inside the secure site"],
   ].map(([k, q]) => ({ id: `c-ACT.${k}`, grp: "c-ACT", short: q, q, o, bins, lo: 0, hi: 48, unit: "months" })).concat([
     // ✅ Nov 29 (Nitzan): on the ACT phone screen as a bottom slider (was its own slide). Asked in the model's own
     // unit (Nitzan: "the model's units are better"): v2's waveCapacity = controls in build at once (Proactive 12,

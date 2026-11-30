@@ -67,7 +67,7 @@
   <div class="c3-tag mono" data-out="1">SL5 Explorable v2</div>
   <!-- one spotlight per click, on the simulator's own screen (v2 UI pass 0b68aaf, Nov 30; coordinates = its 1920×1080 layout) -->
   <div class="spot" data-in="1" data-out="2" style="left:1540px;top:236px;width:370px;height:176px"></div>
-  <div class="spot-lbl" data-in="1" data-out="2" style="right:400px;top:250px"><b>OC1 → OC5</b><span>RAND's attacker tiers. SL-n: OC-n's campaigns <span class="amb">usually fail</span>.</span></div>
+  <div class="spot-lbl" data-in="1" data-out="2" style="right:400px;top:250px"><b>OC1 → OC5</b><span>RAND's attacker tiers. At SL5, OC5's campaigns <span class="amb">usually fail</span> (SL3: OC3, and so on).</span></div>
   <div class="spot" data-in="2" data-out="3" style="left:134px;top:130px;width:1344px;height:66px"></div>
   <div class="spot-lbl" data-in="2" data-out="3" style="left:300px;top:230px"><b>stage</b><span>get in, reach the weights, get them out</span></div>
   <div class="spot" data-in="3" data-out="4" style="left:1544px;top:490px;width:362px;height:60px"></div>
@@ -75,11 +75,11 @@
   <div class="spot" data-in="4" data-out="5" style="left:352px;top:328px;width:896px;height:320px"></div>
   <div class="spot-lbl" data-in="4" data-out="5" style="left:300px;top:690px"><b>attack path</b><span>one vector per stage, chained: the attacker's easiest. Numbered 1, 2, 3 on the controls it meets.</span></div>
   <div class="spot" data-in="5" data-out="6" style="left:1544px;top:462px;width:362px;height:30px"></div>
-  <div class="spot-lbl" data-in="5" data-out="6" style="right:400px;top:430px"><b>approach</b><span>a broad way in: remote, insider, physical, supply chain, the served model</span></div>
+  <div class="spot-lbl" data-in="5" data-out="6" style="right:400px;top:430px"><b>approach</b><span>a broad way in: remote, insider, physical, supply chain, or the served model (through its public API)</span></div>
   <div class="spot" data-in="6" data-out="7" style="left:1544px;top:552px;width:362px;height:28px"></div>
   <div class="spot-lbl" data-in="6" data-out="7" style="right:400px;top:540px"><b>scenario</b><span>a path told as a story</span></div>
   <div class="spot" data-in="7" style="left:14px;top:834px;width:1490px;height:240px"></div>
-  <div class="spot-lbl" data-in="7" style="left:300px;top:560px"><b>Timeline</b><span>the security level over the years as a story plays, here the Crash Program. The finale reruns these stories on your numbers.</span></div>
+  <div class="spot-lbl" data-in="7" style="left:300px;top:560px"><b>Timeline</b><span>the security level over the years as a lab's plan plays out. Here the Crash Program: twice the capacity, all the money, national-security help.</span></div>
   <aside class="notes"><p class="nh">1:00 · 7 clicks (fast)</p><ul>
 <li>(Nitzan's notes) A refresher on the real screen, not a lecture. <i class="clk">▶︎</i> OC tiers <i class="clk">▶︎</i> stage <i class="clk">▶︎</i> attack vector <i class="clk">▶︎</i> attack path <i class="clk">▶︎</i> approach <i class="clk">▶︎</i> scenario <i class="clk">▶︎</i> the Timeline (Crash Program)</li>
 <li>Don't say what "usually fail" means in numbers: that's Q12. One line: AI already lifts attackers by up to a tier on code and credential attacks; OC5 gets only a small speed boost.</li>
@@ -154,7 +154,7 @@
         <p class="hands"><span class="tag">No connection</span>Show of hands</p>
       </div>
       <div class="col" data-in="1">
-        <p class="col-h">Tel Aviv, Nov 22 (62 answers)</p>
+        <p class="col-h">My Tel Aviv talk, Nov 22 (62 answers)</p>
         <div class="cbars compact static">
           <div class="cb lead"><div class="cb-lbl">A $1M budget: a top-tier crime syndicate or one insider</div><div class="cb-track"><div class="cb-fill" style="width:55%"></div></div><div class="cb-pct">55%</div></div>
           <div class="cb"><div class="cb-lbl">A $10M budget: a standard state cyber operation</div><div class="cb-track"><div class="cb-fill" style="width:40%"></div></div><div class="cb-pct">40%</div></div>
@@ -185,7 +185,7 @@
       <div class="c8-side">
         <div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> 2 of 10</div></div>
         <div class="srcrow c8-src" data-in="3">
-          <p class="srcq sm">RAND: SL-n “likely thwarts” OC-n</p>
+          <p class="srcq sm">RAND: SL5 “likely thwarts” OC5</p>
           <p class="srcq sm">The SL5 Standard: “could plausibly thwart”</p>
           <p class="mono mut c8-icdcap">What “likely” means in intelligence assessments (ICD 203):</p>
           <img class="c8-icd" src="img/icd203-likely.webp" alt="ICD 203: likely = 55-80%">
@@ -203,15 +203,17 @@
   <p class="c9-head">Two of the strongest controls. Against a top state team, how often do they still fail?</p>
   <div class="gag-stage c9-gag">
     <div class="c9-a" data-out="3">
-      <p class="c9-req"><b>Export request:</b> weights checkpoint <span>Two-person rule: needs 2 approvals</span></p>
+      <p class="c9-req"><b>Two-person rule:</b> nobody touches the weights alone. A second person must be there and approve.</p>
       <div class="c9-pair">
         <div class="c9-who">
-          <p class="c9-st"><i class="c9-av">1</i><b>Approver 1</b><span class="c9-stat"><span class="c9-wait" data-out="1">Waiting</span><span class="c9-ok" data-in="1">Approved</span></span><span class="c9-tag" data-in="1">recruited</span></p>
-          <div class="ios" data-in="1"><span class="ios-app"><i class="ic ic-bank"></i>BANK<em>now</em></span><b>MSS wire transfer: $2,000,000.00</b></div>
+          <p class="c9-st"><i class="c9-av">1</i><b>Person 1</b><span class="c9-stat"><span class="c9-wait" data-out="1">Waiting</span><span class="c9-ok" data-in="1">Approved</span></span><span class="c9-tag" data-in="1">recruited</span></p>
+          <p class="c9-role">asks for a copy of the weights</p>
+          <div class="ios" data-in="1"><span class="ios-app"><i class="ic ic-bank"></i>BANK<em>now</em></span><b>Wire received: $2,000,000.00</b><span>from China's Ministry of State Security</span></div>
         </div>
         <div class="c9-who">
-          <p class="c9-st"><i class="c9-av">2</i><b>Approver 2</b><span class="c9-stat"><span class="c9-wait" data-out="2">Waiting</span><span class="c9-ok" data-in="2">Approved</span></span></p>
-          <div class="ios" data-in="2"><span class="ios-app"><i class="ic ic-chat"></i>CHAT<em>12:58</em></span><b>Bro I just want to go to lunch, LGTM 👍</b></div>
+          <p class="c9-st"><i class="c9-av">2</i><b>Person 2</b><span class="c9-stat"><span class="c9-wait" data-out="2">Waiting</span><span class="c9-ok" data-in="2">Approved</span></span><span class="c9-tag" data-in="2">didn't look</span></p>
+          <p class="c9-role">checks the request, then approves</p>
+          <div class="ios" data-in="2"><span class="ios-app"><i class="ic ic-chat"></i>CHAT<em>12:58</em></span><b>Bro I just want to go to lunch. Looks good to me 👍</b></div>
         </div>
       </div>
       <p class="c9-stamp" data-in="2">Approved</p>
@@ -230,22 +232,22 @@
   </div>
   <p class="hands gag-hands"><span class="tag">No connection</span>Show of hands per question</p>
   <div class="env env-low"><div class="env-sealed" data-in="4" data-out="5"><b>My numbers:</b> <span class="redact"></span></div><div class="env-open pop" data-in="5"><b>My numbers:</b> about 4 and about 3 of 10</div></div>
-  <aside class="notes"><p class="nh">2:00 · 5 clicks</p><ul><li>(Nitzan's notes) The gag while they vote; one beat per click, the question being told is lit. Export request, needs two approvals <i class="clk">▶︎</i> approver 1 gets paid by the MSS <i class="clk">▶︎</i> approver 2 wants lunch → APPROVED <i class="clk">▶︎</i> the one-way link <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my numbers</li></ul></aside>
+  <aside class="notes"><p class="nh">2:00 · 5 clicks</p><ul><li>(Nitzan's notes) The gag while they vote; one beat per click, the question being told is lit. The two-person rule: nobody copies the weights alone <i class="clk">▶︎</i> person 1 gets paid by China's MSS <i class="clk">▶︎</i> person 2, the one who's supposed to check, wants lunch → APPROVED <i class="clk">▶︎</i> the one-way link <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my numbers</li></ul></aside>
 </section>
 
 <section class="slide gagslide" id="s10" data-title="Q10 notice it" data-at="11:00" data-poll-current="c-Q10" data-reveal="1" data-clicks="2" data-ledger data-slot="detect">
   <div class="gag-stage c10-gag">
     <div class="gpager">
       <div class="lock"><p class="lk-time">2:14</p><p class="lk-date mono">Thursday</p>
-        <div class="ios n-alert"><span class="ios-app"><i class="ic ic-pd"></i>PAGERDUTY<em>now</em></span><b>P1 SIEM alert</b><span>Unusual egress from the weights cluster</span></div>
+        <div class="ios n-alert"><span class="ios-app"><i class="ic ic-pd"></i>PAGERDUTY<em>now</em></span><b>Top-priority security alert</b><span>Unusual data leaving the servers that hold the weights</span></div>
         <div class="ios n-ack"><span class="ios-app"><i class="ic ic-pd"></i>PAGERDUTY<em>now</em></span><b>Acknowledged ✓</b><span>by the on-call engineer</span></div>
         <p class="lk-zzz">z<span>z</span><span>z</span></p>
       </div>
     </div>
   </div>
   <div class="q-stage cols">
-    <div class="col"><p class="rq">Noticed: of 10 failed approaches, how many does a well-defended lab notice?</p><div class="cbars live compact" data-results="c-Q10a"></div></div>
-    <div class="col"><p class="rq">Stopped: once noticed, of 10 campaigns, how many actually stop?</p><div class="cbars live compact" data-results="c-Q10b"></div></div>
+    <div class="col"><p class="rq">Noticed: of 10 failed attempts, how many does a well-defended lab notice?</p><div class="cbars live compact" data-results="c-Q10a"></div></div>
+    <div class="col"><p class="rq">Stopped: once noticed, of 10 campaigns, how many give up instead of trying another way?</p><div class="cbars live compact" data-results="c-Q10b"></div></div>
   </div>
   <p class="hands gag-hands"><span class="tag">No connection</span>Show of hands per question</p>
   <div class="env env-low"><div class="env-sealed" data-in="1" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> 5 of 10 noticed and stopped (a mature programme), about 3 at a typical lab today. <span class="c10-room"></span></div></div>
@@ -300,11 +302,11 @@
   <div class="pad">
     <div class="legend"><span class="lg0">≤6 months</span><span class="lg1">6–12 months</span><span class="lg2">1–2 years</span><span class="lg3">2+ years</span></div>
     <div class="srows">
-      <div class="srow"><p class="rq">SCIF-grade facility built and accredited</p><div class="cbars live stack" data-results="c-ACT.facility"></div></div>
-      <div class="srow"><p class="rq">Staff cleared</p><div class="cbars live stack" data-results="c-ACT.clearance"></div></div>
+      <div class="srow"><p class="rq">Government-grade secure building (SCIF) built and certified</p><div class="cbars live stack" data-results="c-ACT.facility"></div></div>
+      <div class="srow"><p class="rq">Staff given government security clearances</p><div class="cbars live stack" data-results="c-ACT.clearance"></div></div>
       <div class="srow"><p class="rq">Secure hardware delivered and installed</p><div class="cbars live stack" data-results="c-ACT.hardware"></div></div>
-      <div class="srow"><p class="rq">One-way links and secure interfaces (incl. serving)</p><div class="cbars live stack" data-results="c-ACT.links"></div></div>
-      <div class="srow"><p class="rq">Research workflows moved inside</p><div class="cbars live stack" data-results="c-ACT.workflows"></div></div>
+      <div class="srow"><p class="rq">One-way links, and a secure way to serve the model</p><div class="cbars live stack" data-results="c-ACT.links"></div></div>
+      <div class="srow"><p class="rq">Researchers' daily work moved inside the secure site</p><div class="cbars live stack" data-results="c-ACT.workflows"></div></div>
       <div class="srow cap"><p class="rq">Controls under construction at once <span class="mut c14-capk">of about 60: up to 5, 6–10, 11–20, 21–40, all</span></p><div class="cbars live stack" data-results="c-CAP"></div></div>
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
@@ -322,8 +324,8 @@
     <div class="gapcards" data-out="1">
       <div class="gapcard"><img class="gc-pic" src="img/qg-airgap-plane.webp" alt=""><b>Stopping data from crossing an air gap</b><span>against: carrying data out of an isolated network</span></div>
       <div class="gapcard"><img class="gc-pic" src="img/qg-chip-crowbar.webp" alt=""><b>Hardware that resists tampering</b><span>against: someone inside, after a break-in, defeating the racks' tamper protection</span></div>
-      <div class="gapcard"><img class="gc-pic" src="img/qg-api-weights-ribbon.webp" alt=""><b>Serving without leaking the weights</b><span>against: weight-scale data pulled out through the API</span></div>
-      <div class="gapcard"><img class="gc-pic" src="img/qg-puppet-approver.webp" alt=""><b>Keeping the lab's own model from manipulating its operators</b><span>against: a model that talks its human approver into it</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-api-weights-ribbon.webp" alt=""><b>Serving without leaking the weights</b><span>against: the weights carried out through the API's answers</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-puppet-approver.webp" alt=""><b>Keeping the lab's own model from manipulating the people who run it</b><span>against: a model that talks its human approver into letting it out</span></div>
       <div class="gapcard"><img class="gc-pic" src="img/qg-distill-funnel.webp" alt=""><b>Serving without letting the model be copied</b><span>against: distillation, training a copy on its answers</span></div>
     </div>
     <p class="counter gc-count live" data-out="1"><span class="n" data-voters="c-QG">–</span> answers</p>
@@ -333,11 +335,11 @@
         <div class="srow"><p class="rq">Stopping data from crossing an air gap</p><div class="cbars live stack" data-results="c-QG.airgap"></div></div>
         <div class="srow"><p class="rq">Hardware that resists tampering</p><div class="cbars live stack" data-results="c-QG.hardware"></div></div>
         <div class="srow"><p class="rq">Serving without leaking the weights</p><div class="cbars live stack" data-results="c-QG.api"></div></div>
-        <div class="srow"><p class="rq">Keeping the lab's own model from manipulating its operators</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
+        <div class="srow"><p class="rq">Keeping the lab's own model from manipulating the people who run it</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
         <div class="srow"><p class="rq">Serving without letting the model be copied (distillation)</p><div class="cbars live stack" data-results="c-QG.distill"></div></div>
       </div>
       <div class="env"><div class="env-sealed" data-out="2"><b>The simulator today:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>The simulator today:</b> building the air gap is known engineering; doing frontier research inside it is the open part. The other four need research.</div></div>
-      <p class="mut c15-rev" data-in="3">Row 4: the OpenAI and Hugging Face incident. Row 2: NVIDIA's rack-scale confidential computing.</p>
+      <p class="mut c15-rev" data-in="3">Row 4: OpenAI's Hugging Face model evaluation security incident (July 2026). Row 2: NVIDIA's rack-scale confidential computing (data stays encrypted even while the chips use it).</p>
     </div>
     <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
   </div>
@@ -369,7 +371,7 @@
     <p class="cq">Lock an AI lab inside SL5 controls today: how much does it slow down AI research?</p>
     <div class="cols">
       <div class="col"><p class="col-h">This room</p><div class="cbars live" data-results="c-N6"></div><p class="hands"><span class="tag">No connection</span>Show of hands</p></div>
-      <div class="col" data-in="2"><p class="col-h">Tel Aviv, Nov 22 (63 answers)</p>
+      <div class="col" data-in="2"><p class="col-h">My Tel Aviv talk, Nov 22 (63 answers)</p>
         <div class="cbars static">
           <div class="cb"><div class="cb-lbl">&lt;10%</div><div class="cb-track"><div class="cb-fill" style="width:10%"></div></div><div class="cb-pct">10%</div></div>
           <div class="cb"><div class="cb-lbl">10–30%</div><div class="cb-track"><div class="cb-fill" style="width:21%"></div></div><div class="cb-pct">21%</div></div>
@@ -385,11 +387,11 @@
 <section class="slide" id="s17" data-title="Timelines (+N3 reveal)" data-at="26:30" data-len="30,45" data-clicks="1">
   <div class="pad">
     <div class="c17-lines">
-      <p><b>14 months to 3.5 years</b> <span class="mut">RAND, for one inference facility</span></p>
-      <p><b>at least 5 years</b> <span class="mut">the RAND and Irregular agenda, for a whole lab</span></p>
-      <p><b>optionality by 2028/29, then activate within six months</b> <span class="mut">the SL5 Standard</span></p>
+      <p><b>14 months to 3.5 years</b> <span class="mut">RAND, for one inference facility (a data center that runs the model)</span></p>
+      <p><b>at least 5 years</b> <span class="mut">RAND and Irregular (an AI security firm), for a whole lab</span></p>
+      <p><b>ready by 2028/29 to switch on within six months</b> <span class="mut">the SL5 Standard</span></p>
     </div>
-    <div class="col" data-in="1"><p class="col-h">You: activate SL5 within six months by end of 2028?</p><div class="cbars compact" data-results="c-N3"></div></div>
+    <div class="col" data-in="1"><p class="col-h">Your answer: could a U.S. lab switch on SL5 within six months, by end 2028?</p><div class="cbars compact" data-results="c-N3"></div></div>
   </div>
   <aside class="notes"><p class="nh">1:00 · 1 click</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> N3, this room</li></ul></aside>
 </section>
@@ -399,18 +401,17 @@
   <div class="pad">
     <div class="fin">
       <div class="fin-h"><span></span><span>Your first answer</span><span>The simulator, my numbers</span><span>The simulator, your numbers</span></div>
-      <div class="fin-r"><span>Reactive CISO</span><span></span><span class="fin-c" data-k="mine" data-s="reactive-ciso" data-in="2"></span><span class="fin-c" data-k="yours" data-s="reactive-ciso" data-in="3"></span></div>
-      <div class="fin-r"><span>Proactive</span><span></span><span class="fin-c" data-k="mine" data-s="proactive-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="proactive-program" data-in="3"></span></div>
-      <div class="fin-r"><span>Crash Program (best case)</span><span class="fin-gutc" data-in="1"><b class="fin-gut"></b><span class="fin-small">the first question: SL5 as fast as it can, starting today</span></span><span class="fin-c" data-k="mine" data-s="crash-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="crash-program" data-in="3"></span></div>
+      <div class="fin-r"><span>Reactive CISO<small class="fin-sub">defenses only after threats show up</small></span><span></span><span class="fin-c" data-k="mine" data-s="reactive-ciso" data-in="2"></span><span class="fin-c" data-k="yours" data-s="reactive-ciso" data-in="3"></span></div>
+      <div class="fin-r"><span>Proactive<small class="fin-sub">start now, research on day one, quick wins first</small></span><span></span><span class="fin-c" data-k="mine" data-s="proactive-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="proactive-program" data-in="3"></span></div>
+      <div class="fin-r"><span>Crash Program (best case)<small class="fin-sub">twice the capacity, all the money, national-security help</small></span><span class="fin-gutc" data-in="1"><b class="fin-gut"></b><span class="fin-small">the first question: SL5 as fast as it can, starting today</span></span><span class="fin-c" data-k="mine" data-s="crash-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="crash-program" data-in="3"></span></div>
       <div class="fin-r fin-rogue"><span>Rogue AI in 2030 <small class="mut">Proactive: the lab's own model getting its weights out</small></span><span></span><span class="fin-c" data-k="mine" data-s="rogue" data-in="2"></span><span class="fin-c" data-k="yours" data-s="rogue" data-in="3"></span></div>
     </div>
-    <div class="fin-run" aria-hidden="true"><b>Running the simulator on your answers</b><span class="fin-bar"><i></i></span><span class="fin-story mut"></span></div>
     <div class="fin-foot" data-in="3">
       <p class="fin-act"></p>
       <p class="mut fin-kept"></p>
     </div>
   </div>
-  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> your gut (Crash row) <i class="clk">▶︎</i> the simulator on my numbers <i class="clk">▶︎</i> on yours: the middle case, with the worried and the confident case under it.</li><li>Under the middle case: pessimistic = every answer at the room's quarter that is worse for the lab; optimistic = the better quarter.</li><li>Not in this rerun yet: insiders who walk out, copying the model through its API (v2 adds them at the pin).</li></ul></aside>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> your gut (Crash row) <i class="clk">▶︎</i> the simulator on my numbers <i class="clk">▶︎</i> on yours: the middle case, with the worried and the confident case under it.</li><li>"Your range": from every answer at the room's worried quarter (worse for the lab) to every answer at its confident quarter.</li><li>Not in this rerun yet: insiders who walk out, copying the model through its API (v2 adds them at the pin).</li></ul></aside>
 </section>
 
 <!-- ============================== ACT 8 · CLOSE ============================== -->

@@ -124,3 +124,17 @@
   (answers, open/closed, most picked, median). Admin: a new run takes the active run's talk.
 - S15: "building the air gap is known engineering; doing frontier research inside it is the open part".
 - S18: "Your first answer" + what it was; ~3 s visible run on click 3; pessimistic/optimistic; footnotes moved to notes.
+
+## Nov 30 (later)
+- 45 min is the default length (C: 45 → 30 → 20). Slide `data-at` times are still the 30-min plan: re-time with the talk
+  segments.
+- S9 joke made self-explaining: "Two-person rule: nobody touches the weights alone. A second person must be there and
+  approve." (same as the phone), Person 1 "asks for a copy" + wire "from China's Ministry of State Security" + "recruited";
+  Person 2 "checks the request, then approves" + "Looks good to me 👍" + "didn't look"; stamp sized to the gap.
+- Vote QR: this slide's vote open, or the next slide asks one (W stays open all talk; it doesn't count).
+- S12 after: stacked before/after per question, with the question as shown on S9/S10. Strip: no strikethrough.
+- S18: every row loads at once and lands one by one (year ticking); rows say what each plan is (the simulator's own
+  descriptions); "your range: X to Y"; "contested" glossed "about even odds".
+- Jargon audit (agent): MSS, LGTM, P1 SIEM, egress, SCIF/cleared/accredited, serving, operators, optionality, Irregular,
+  Tel Aviv, SL-n/OC-n, N3 "activate", Q8 "same weights" reworded on slide and phone. Not changed: S6's review window
+  (a verbatim artifact; D23/D24 and "binding vectors" stay), the Anthropic quote's "this bar" (needs a sourced lead-in).

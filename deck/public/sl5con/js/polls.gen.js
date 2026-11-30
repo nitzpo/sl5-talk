@@ -69,7 +69,7 @@ window.SL5_POLLS = {
    "id": "c-N3",
    "grp": "c-Q9",
    "short": "SL5 optionality by end of 2028?",
-   "q": "Chance that at least one U.S. lab could activate SL5 within six months by the end of 2028?",
+   "q": "Chance that by the end of 2028 at least one U.S. lab could switch on SL5 security within six months of deciding to?",
    "o": [
     "<10%",
     "10–30%",
@@ -241,8 +241,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-Q10a",
    "grp": "c-Q10",
-   "short": "Noticed: failed approaches out of 10",
-   "q": "A top state team tries one approach (e.g. phishing a researcher) and it fails. At a well-defended lab, out of 10 such failed approaches, how many does the lab notice?",
+   "short": "Noticed: failed attempts out of 10",
+   "q": "A top state team tries one way in (e.g. phishing a researcher) and it fails. At a well-defended lab, out of 10 such failed attempts, how many does the lab notice?",
    "o": [
     "0–1",
     "2–3",
@@ -281,7 +281,7 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-Q10b",
    "grp": "c-Q10",
-   "short": "Stopped: noticed campaigns out of 10",
+   "short": "Stopped: noticed campaigns that give up, out of 10",
    "q": "When the lab does notice, out of 10 such campaigns, how many actually stop, rather than switching to another approach?",
    "o": [
     "0–1",
@@ -361,8 +361,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-ACT.facility",
    "grp": "c-ACT",
-   "short": "SCIF-grade facility built and accredited",
-   "q": "SCIF-grade facility built and accredited",
+   "short": "Government-grade secure building (SCIF) built and certified",
+   "q": "Government-grade secure building (SCIF) built and certified",
    "o": [
     "≤6 months",
     "6–12 months",
@@ -397,8 +397,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-ACT.clearance",
    "grp": "c-ACT",
-   "short": "Staff cleared",
-   "q": "Staff cleared",
+   "short": "Staff given government security clearances",
+   "q": "Staff given government security clearances",
    "o": [
     "≤6 months",
     "6–12 months",
@@ -469,8 +469,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-ACT.links",
    "grp": "c-ACT",
-   "short": "One-way links and secure interfaces (incl. serving) in place",
-   "q": "One-way links and secure interfaces (incl. serving) in place",
+   "short": "One-way links, and a secure way to serve the model, in place",
+   "q": "One-way links, and a secure way to serve the model, in place",
    "o": [
     "≤6 months",
     "6–12 months",
@@ -505,8 +505,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-ACT.workflows",
    "grp": "c-ACT",
-   "short": "Research workflows moved inside",
-   "q": "Research workflows moved inside",
+   "short": "Researchers' daily work moved inside the secure site",
+   "q": "Researchers' daily work moved inside the secure site",
    "o": [
     "≤6 months",
     "6–12 months",
@@ -760,7 +760,7 @@ window.SL5_POLLS = {
    "short": "At SL5: how is the top model used?",
    "q": "At SL5, how is the lab's most capable model used?",
    "o": [
-    "Public API, same weights",
+    "Public API, running the top model itself",
     "Vetted customers only, from a hardened facility",
     "Internal only; the public gets a different model"
    ]
@@ -1019,8 +1019,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-Q10a.r",
    "grp": "c-R10",
-   "short": "Revote: Noticed: failed approaches out of 10",
-   "q": "A top state team tries one approach (e.g. phishing a researcher) and it fails. At a well-defended lab, out of 10 such failed approaches, how many does the lab notice?",
+   "short": "Revote: Noticed: failed attempts out of 10",
+   "q": "A top state team tries one way in (e.g. phishing a researcher) and it fails. At a well-defended lab, out of 10 such failed attempts, how many does the lab notice?",
    "o": [
     "0–1",
     "2–3",
@@ -1060,7 +1060,7 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-Q10b.r",
    "grp": "c-R10",
-   "short": "Revote: Stopped: noticed campaigns out of 10",
+   "short": "Revote: Stopped: noticed campaigns that give up, out of 10",
    "q": "When the lab does notice, out of 10 such campaigns, how many actually stop, rather than switching to another approach?",
    "o": [
     "0–1",
@@ -1104,7 +1104,7 @@ window.SL5_POLLS = {
    "short": "Revote: At SL5: how is the top model used?",
    "q": "At SL5, how is the lab's most capable model used?",
    "o": [
-    "Public API, same weights",
+    "Public API, running the top model itself",
     "Vetted customers only, from a hardened facility",
     "Internal only; the public gets a different model"
    ],

@@ -121,9 +121,16 @@
   function expectOpen(ids) { ids.forEach(function (id) { if (!POLL[id] || !POLL[id].hide) return; expect[id] = 1; if (!store[id] || store[id].counts) store[id] = hiddenCopy(store[id]); }); qrState(); }
   function expectClosed(ids) { ids.forEach(function (id) { delete expect[id]; }); qrState(); }
   // A small "scan to vote" QR in the corner while a poll is open, for late arrivals (Nov 30); not on slides with their own QR.
+  // Only where it helps (Nov 30, Nitzan: "doesn't have to appear always; during polls or right before them"): this
+  // slide's own vote is open, or the next slide asks one. The opening W poll stays open all talk; it doesn't count.
   function qrState() {
-    var el = activeEl, own = el && el.querySelector("[data-qr]");
-    document.body.classList.toggle("show-voteqr", !!base && !thumb && !own && Object.keys(expect).length > 0);
+    var el = activeEl, show = false;
+    if (el && base && !thumb && !el.querySelector("[data-qr]")) {
+      var g = curOf(el), sl = Deck.slides(), nx = sl[sl.indexOf(el) + 1];
+      show = !!(g && D.GROUPS[g] && D.GROUPS[g].some(function (id) { return expect[id]; })) ||
+        !!(nx && nx.dataset.pollCurrent && !nx.querySelector("[data-qr]"));
+    }
+    document.body.classList.toggle("show-voteqr", show);
   }
   function liveEls(el) { return el.querySelectorAll("[data-results],[data-voters],[data-skip],[data-total]"); }
   function grpsFor(el) {

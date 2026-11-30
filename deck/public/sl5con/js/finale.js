@@ -117,6 +117,9 @@
     if (o.heldFrom[3]) return { big: "SL3 from " + yr(o.heldFrom[3]), small: small };
     return { big: "below SL3", small: small };
   }
+  // one short line each (Nov 30: the two "quarter" lines wrapped): the room's range, worried end first
+  function range(a, b) { return a === b ? "your range: all " + a : "your range: " + a + " to " + b; }
+  function gloss(b) { return b === "contested" ? "about even odds" : ""; }
   function short(o) { var v = verdict(o); return v.big; }
   function cell(x, big, small) { x.innerHTML = '<b class="fin-big">' + big + "</b>" + (small ? '<span class="fin-small">' + small + "</span>" : ""); }
 
@@ -127,7 +130,7 @@
       cells.forEach(function (x) {
         if (x.dataset.k !== "mine") return cell(x, "", "the rerun on your numbers will be published after the talk");
         if (!M) return cell(x, "–", "");
-        if (x.dataset.s === "rogue") return cell(x, M.rogue.band, "");
+        if (x.dataset.s === "rogue") return cell(x, M.rogue.band, gloss(M.rogue.band));
         var v = verdict(M[x.dataset.s]); cell(x, v.big, v.small);
       });
       return;
@@ -135,12 +138,13 @@
     cells.forEach(function (x) {
       var s = x.dataset.s, k = x.dataset.k;
       if (s === "rogue") {
-        if (k === "mine") return cell(x, res.mine.rogue.band, "");
-        return cell(x, res.p50.rogue.band, "pessimistic: " + res.worried.rogue.band + "<br>optimistic: " + res.confident.rogue.band);
+        if (k === "mine") return cell(x, res.mine.rogue.band, gloss(res.mine.rogue.band));
+        var gl = gloss(res.p50.rogue.band);
+        return cell(x, res.p50.rogue.band, (gl ? gl + "<br>" : "") + range(res.worried.rogue.band, res.confident.rogue.band));
       }
       if (k === "mine") { var v = verdict(res.mine[s]); return cell(x, v.big, v.small); }
       var m = verdict(res.p50[s]);
-      cell(x, m.big, (m.small ? m.small + "<br>" : "") + "pessimistic: " + short(res.worried[s]) + "<br>optimistic: " + short(res.confident[s]));
+      cell(x, m.big, (m.small ? m.small + "<br>" : "") + range(short(res.worried[s]), short(res.confident[s])));
     });
     var f = el.querySelector(".fin-kept");
     if (f) f.textContent = res.kept.length ? "Kept my number (under " + S.MIN + " answers): " + res.kept.join(", ") + "." : "";
@@ -150,24 +154,35 @@
     if (el.id !== "s18" && el.id !== "s17") return;
     compute(function (res) { var f = document.getElementById("s18"); if (f) render(f, res); });
   }
-  // Click 3, forward: a visible run (~3 s, story by story) before the room's column shows, so the room sees it happen
-  // now (Nov 30). Jumps, reloads and back steps show the final state.
-  var runT = null;
+  // Click 3, forward: every row of the room's column runs at once, each with its own bar and the simulated year ticking
+  // from 2026 to 2035; they finish one by one and each result lands as its bar ends (Nov 30, Nitzan: "show simultaneous
+  // loading for every line with some animation so they finish one by one"). Jumps, reloads, back steps: final state.
+  var runT = null, DUR = [1600, 2300, 3000, 3600];
   function run(el) {
-    var names = ["Reactive CISO", "Proactive", "Crash Program", "the rogue-AI meter"], i = 0, story = el.querySelector(".fin-story");
+    var cells = [].slice.call(el.querySelectorAll('.fin-c[data-k="yours"]')), t0 = Date.now();
     clearInterval(runT); el.classList.add("is-running");
-    story.textContent = names[0];
+    cells.forEach(function (c, i) {
+      c.classList.remove("is-done");
+      var L = c.querySelector(".fin-load");
+      if (!L) { L = document.createElement("span"); L.className = "fin-load"; L.innerHTML = '<span class="fin-track"><i class="fin-fill"></i></span><span class="fin-yr mono"></span>'; c.appendChild(L); }
+      L.querySelector(".fin-fill").style.animationDuration = DUR[i] + "ms";
+      L.querySelector(".fin-fill").style.animationName = "none"; void L.offsetWidth; L.querySelector(".fin-fill").style.animationName = "";
+    });
     runT = setInterval(function () {
-      i++;
-      if (i < names.length) { story.textContent = names[i]; return; }
-      if (cache.busy) return; // still computing: keep the bar up
-      clearInterval(runT); el.classList.remove("is-running");
-    }, 750);
+      var dt = Date.now() - t0, all = true;
+      cells.forEach(function (c, i) {
+        var f = Math.min(1, dt / DUR[i]);
+        c.querySelector(".fin-yr").textContent = "simulating " + Math.min(2035, 2026 + Math.floor(f * 10));
+        if (f >= 1 && !cache.busy) c.classList.add("is-done"); else all = false;
+      });
+      if (all) { clearInterval(runT); el.classList.remove("is-running"); }
+    }, 80);
   }
   Deck.onChange(function (el, step, dir) {
     onSlide(el);
     if (el.id !== "s18") return;
-    if (step === 3 && dir === 1) run(el); else { clearInterval(runT); el.classList.remove("is-running"); }
+    if (step === 3 && dir === 1) run(el);
+    else { clearInterval(runT); el.classList.remove("is-running"); el.querySelectorAll(".fin-c").forEach(function (c) { c.classList.remove("is-done"); }); }
   });
   Deck.listen("store", function () { var c = Deck.current(); if (c.el) onSlide(c.el); });
   window.SL5Finale = { compute: compute, inputs: inputs };

@@ -21,9 +21,9 @@
     set: function (k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
   };
   var thumb = params.has("thumb"); // presenter previews: no keys, no mouse, no overlays
-  var LENS = [30, 20, 45]; // C cycles in this order
-  var len = +(params.get("len") || LS.get("sl5con:len") || 30);
-  if (LENS.indexOf(len) < 0) len = 30;
+  var LENS = [45, 30, 20]; // C cycles in this order; 45 = default (Nov 30)
+  var len = +(params.get("len") || LS.get("sl5con:len") || 45);
+  if (LENS.indexOf(len) < 0) len = 45;
   var cut = len !== 30; // kept for sync/presenter messages: "not the default version"
   function inLen(el) { var l = el.dataset.len; return !l || l.split(",").map(Number).indexOf(len) >= 0; }
   var cur = -1, step = 0, list = [];
@@ -109,7 +109,7 @@
 
   function setLen(v) {
     var id = list[cur] && list[cur].id;
-    len = v; cut = len !== 30; LS.set("sl5con:len", len === 30 ? null : String(len));
+    len = v; cut = len !== 45; LS.set("sl5con:len", len === 45 ? null : String(len));
     buildList();
     var idx = list.findIndex(function (el) { return el.id === id; });
     if (idx < 0) { // current slide dropped: move to next visible
@@ -232,7 +232,7 @@
     current: function () { return { el: list[cur], step: step, idx: cur, cut: cut, len: len }; },
     next: next, prev: prev, go: function (id, s) { var i = list.findIndex(function (el) { return el.id === id; }); if (i >= 0) go(i, s || 0, 0); },
     toast: toast, warn: warn, params: params, LS: LS, thumb: thumb, black: black, ask: ask, key: function (k) { key(k, null); },
-    setCut: function (v) { if (v !== cut) setLen(v ? 20 : 30); }, setLen: function (v) { if (v !== len && LENS.indexOf(v) >= 0) setLen(v); }, len: function () { return len; },
+    setCut: function (v) { if (v !== cut) setLen(v ? 30 : 45); }, setLen: function (v) { if (v !== len && LENS.indexOf(v) >= 0) setLen(v); }, len: function () { return len; },
     slides: function () { return list.slice(); }, all: function () { return all.slice(); },
     isBlack: function () { return document.body.classList.contains("black"); },
     emit: function (ev, x) { (bus[ev] || []).forEach(function (f) { f(x); }); },
