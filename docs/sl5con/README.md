@@ -83,3 +83,9 @@
 - S14: click 2 lights the longest row + time to activate; click 3 lights the parallel row + my 12.
 - S15 / QG rows: named as defences ("Stopping data from crossing an air gap", …), phone stem "How close is each defence to working…". Notion question bank not yet updated to match.
 - Ledger: two labelled rows, "My number" / "Your answer"; the answer row says "after the vote" / "no answers" / "too few answers".
+
+## Demo mode (Nov 30)
+- `?demo` on a preview or localhost URL: a fake poll server inside the page (`js/demo.js`) answers the deck's API calls,
+  so reveals, counts, ledger, revote and S14 show made-up votes without phones or an admin key. Groups fill over 15 s
+  after they open; numbers are seeded per question (same on reload); revotes keep the center, narrower spread.
+- Never on talk day: refused on the production `sl5-deck.*` host; a badge says "Demo: made-up votes".

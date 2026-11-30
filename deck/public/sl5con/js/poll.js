@@ -23,7 +23,7 @@
 
   var urlKey = thumb ? null : SL5UrlKey();
   if (urlKey) LS.set("sl5:deckkey", urlKey);
-  var key = LS.get("sl5:deckkey");
+  var key = window.SL5_DEMO ? "demo" : LS.get("sl5:deckkey"); // demo.js: the fake server takes any key
   Deck.listen("urlkey", function (k) { key = k; LS.set("sl5:deckkey", k); Deck.warn(""); repush(Deck.current().el); });
   Deck.listen("key", function (k) {
     if (k === "k" || k === "K") {

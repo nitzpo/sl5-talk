@@ -453,3 +453,8 @@
 .c9-who .ios { padding: 22px 26px 24px; } .c9-who .ios b { font-size: 36px; } .c9-who .ios-app { font-size: 19px; }
 .c9-stamp { top: 400px; }
 .c9-out { top: 236px; }
+/* demo mode (?demo): never mistakable for live votes */
+.demo-badge { position: fixed; top: 12px; right: 14px; z-index: 50; font: 700 14px var(--mono); color: #111; background: var(--amb); padding: 5px 10px; border-radius: 8px; opacity: .92; pointer-events: none; }
+/* no all-caps labels (Nov 29 rule; demo mode made them visible): column heads, finale heads, S0 call to action */
+.col-h, .fin-h { font: 600 24px var(--sans); text-transform: none; letter-spacing: 0; }
+.c0-cta { font: 700 30px var(--sans); text-transform: none; letter-spacing: 0; }
