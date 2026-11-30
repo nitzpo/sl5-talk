@@ -101,3 +101,8 @@
 - Not in the rerun yet (said on screen): Q15 (no structural-exit override in v2), distillation (no gap preset).
 - Cells: verdict = SL held from (heldFrom), else best level held + "no SL5 by 2035"; yours = median case, plus worried
   (each input at its worse quartile) and confident. Rogue-AI row = Proactive in 2030, band word.
+- v2 batch (not merged, heads-up Nov 30): GAP_HOSTS keys stay; "V-X-5" moves to SRV-02 (public serving, ships closed);
+  "V-PHYS-5" also covers V-PHYS-5S; new "V-ML-5" = distillation (SRV-03) → map QG row 5 to it at the rebuild.
+  StoryOutcome gains peak SL + rogue-AI per sample (use them; drop `rogueAt`). New overrides aboveTopShare,
+  aiAfterTopRate, vectorAiShift. Structural exit (Q15) + DEFAULT_SLIDERS export promised for the merge. Expect the
+  stories' numbers to move: a public-API lab is capped near SL3 until SRV-03 lands; Crash budget = full catalogue.
