@@ -154,9 +154,8 @@
   measured" (SCIF concrete · a two-person rule against a recruited insider · noticed vs stopped), beat 2 "Checklists: built
   for noisy ransomware and audits" vs "A nation-state: a 12-month operation, and no easier target to switch to". Notes lead
   with the accidental-simulator origin + the coffee line; "wrong door / castle" kept light.
-  The picture (Nitzan's watermarked_img_8758864484797027014.jpg: checklist + padlock left, vault door + clock right) is not
-  in the repo yet: a dashed placeholder frame stands in. When it arrives: assets/sl5con/s1b-checklist-vault.webp + a 1920px
-  copy in img/, replace the `.c1b-ph` div with `<img class="c1b-img" src="img/s1b-checklist-vault.webp" alt="">`.
+  The picture (Nitzan's watermarked_img_8758864484797027014.jpg: checklist + padlock left, vault door + clock right):
+  assets/sl5con/s1b-checklist-vault.webp, lifted 110px so its drawings clear the text; beat 2's columns sit under its halves.
 - S13: the conference's goal ("Reaching SL5 in the next 12 to 24 months", SL5Con's goal) above the Standard's sentence;
   notes: "concrete, clearances and custom hardware don't care about config flags". Same image as before (= Nitzan's
   watermarked_img_5907622019500851418.jpg).
@@ -166,4 +165,5 @@
 - Images already in the deck = Nitzan's inventory: S11 checkpoint (…1120636079321312212), S13 (…5907622019500851418),
   S15 cards: plane (…1720193924218033398), crowbar/chip (…1601934631976531609), number ribbon (…5439177332172037166),
   marionette (…2545931667128819693), funnel (…2636375693896233239); the turnstile (…1944330582408251534) is on S9.
-  Not received: S10's optional alarm clock (…5268361991195776878).
+  S10's alarm clock (…5268361991195776878): assets/sl5con/s10-alarm-clock.webp, next to the phone (slide copy cropped to
+  the clock).
