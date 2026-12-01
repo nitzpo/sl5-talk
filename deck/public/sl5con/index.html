@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fix My Numbers</title>
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/deck.css">
+<link rel="stylesheet" href="css/sl5con.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308090b'/%3E%3Crect x='12' y='28' width='40' height='8' rx='4' fill='%23ffb020'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="stage">
+<!-- SL5Con, Dec 4 2026. Flow + decisions: Notion "Fix My Numbers: the talk, slide by slide" (docs/sl5con/README.md).
+     30-min version by default; data-len="30,45" = not in the 20-min version; data-len="45" = 45 only. M2 skeleton:
+     visuals are placeholders (.ph); quotes still need the word-for-word pass against their sources. -->
+
+<!-- ============================== ACT 0 · BEFORE WE START ============================== -->
+<section class="slide" id="s0" data-title="Pre-show: title + W" data-at="pre" data-poll-current="c-W">
+  <div class="wall" aria-hidden="true"></div><div class="wall-shade"></div>
+  <div class="pad c0">
+    <h1 class="c0-title">Fix My<br>Numbers</h1>
+    <p class="c0-sub">A live recalibration of SL5 Explorable</p>
+    <p class="c0-name">Nitzan Pomerantz</p>
+  </div>
+  <div class="c0-card live">
+    <p class="c0-cta">Scan and keep it open</p>
+    <div class="qrbox c0-qr" data-qr="vote"></div>
+    <p class="url small" data-url="vote"></p>
+    <p class="c0-q">Where do you work?</p>
+    <p class="counter"><span class="n" data-voters="c-W">–</span> phones in</p>
+  </div>
+  <aside class="notes"><p class="nh">before the start</p><ul><li>QR up while people sit down. W only splits results later (groups of 8+), never shown as bars.</li></ul></aside>
+</section>
+
+<!-- ============================== ACT 1 · YOUR GUT ============================== -->
+<section class="slide" id="s1" data-title="Opening" data-at="0:00">
+  <div class="wall" aria-hidden="true"></div><div class="wall-shade c1-shade"></div>
+  <div class="pad center">
+    <p class="statement">Fix My Numbers</p>
+    <p class="h2 mut c1-sub">A live recalibration of SL5 Explorable</p>
+  </div>
+  <aside class="notes"><p class="nh">1:00 · title card only</p><ul>
+<li>(draft from the Notion plan) Keep it short; the story is on the next slide.</li>
+<li><b>"This room is the people who will actually have to build SL5: at the labs, in government, in the data centers, in the chips. Everyone here wants SL5. Nobody agrees how far away it is. I built a simulator that guesses. Today, you fix its guesses."</b></li>
+</ul></aside>
+</section>
+<section class="slide" id="s1b" data-title="The guesses and the mismatch" data-at="1:00" data-clicks="2">
+  <!-- Notion S1b (Dec 1): the checklist-vs-vault-door picture (Nitzan's watermarked_img_8758864484797027014.jpg) with two
+       click beats; beat 2's columns sit under the picture's two halves. -->
+  <img class="c1b-img" src="img/s1b-checklist-vault.webp" alt="">
+  <div class="c1b-shade"></div>
+  <div class="pad c1b">
+    <div class="c1b-beat" data-in="1" data-out="2">
+      <p class="c1b-h">Guesses nobody has measured</p>
+      <ul class="c1b-list"><li>How long the concrete for a SCIF takes</li><li>A two-person rule against a recruited insider</li><li>An attack noticed, or an attack stopped</li></ul>
+    </div>
+    <div class="c1b-beat c1b-vs" data-in="2">
+      <div><p class="c1b-h">Checklists</p><p class="c1b-t">built for noisy ransomware and audits</p></div>
+      <div><p class="c1b-h amb">A nation-state</p><p class="c1b-t">a 12-month operation, and no easier target to switch to</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">1:30 · 2 clicks (20 min: 45 s)</p><ul>
+<li>(draft from the Notion plan) Lead with how the simulator happened by accident, and be honest about it: <b>"I sat in Tel Aviv, drank way too much coffee, and made educated guesses. Today, I'm putting my guesses on trial in front of the people who actually do this for a living."</b></li>
+<li><i class="clk">▶︎</i> The guesses nobody has measured: how long the SCIF concrete takes; a two-person rule against a recruited insider; noticing an attack vs. stopping it.</li>
+<li><i class="clk">▶︎</i> The mismatch: checklists are built for noisy ransomware and audits. A nation-state runs a 12-month operation against you, and there is no easier target for it to switch to. Keep the "wrong door / castle" image light, one line at most.</li>
+</ul></aside>
+</section>
+
+<section class="slide" id="s2" data-title="Q9 gut (+N3 on the phone)" data-at="2:30" data-poll-current="c-Q9">
+  <div class="pad">
+    <div class="c2-q h1">A top-3 lab decides <span class="amb">today</span> to reach SL5 as fast as it can, with government help. When is it there?</div>
+    <div class="c2-row live">
+      <div class="seal"><span class="redact"></span><span>Sealed until the end</span></div>
+      <p class="counter"><span class="n" data-voters="c-Q9">–</span> answers</p>
+    </div>
+    <p class="hands"><span class="tag">No connection</span>Show of hands: 2027, 2028, 2029, 2030–31, 2032 or later</p>
+  </div>
+  <aside class="notes"><p class="nh">1:00</p><ul><li>(Nitzan's notes) Q9 is sealed; N3 rides along on the phone, revealed on the timelines slide.</li></ul></aside>
+</section>
+
+<!-- ============================== ACT 2 · SAME WORDS, SAME MAP ============================== -->
+<section class="slide" id="s3" data-title="Same words, same map (on the simulator)" data-at="3:30" data-poll-close="c-Q9,c-N3" data-clicks="7">
+  <img class="c3-img" src="img/sim-stage.webp" alt="" data-out="7">
+  <img class="c3-img" src="img/sim-timeline.webp" alt="" data-in="7">
+  <div class="c3-tag mono" data-out="1">SL5 Explorable v2</div>
+  <!-- one spotlight per click, on the simulator's own screen (v2 UI pass 0b68aaf, Nov 30; coordinates = its 1920×1080 layout) -->
+  <div class="spot" data-in="1" data-out="2" style="left:1540px;top:236px;width:370px;height:176px"></div>
+  <div class="spot-lbl" data-in="1" data-out="2" style="right:400px;top:250px"><b>OC1 → OC5</b><span>RAND's attacker tiers. At SL5, OC5's campaigns <span class="amb">usually fail</span> (SL3: OC3, and so on).</span></div>
+  <div class="spot" data-in="2" data-out="3" style="left:134px;top:130px;width:1344px;height:66px"></div>
+  <div class="spot-lbl" data-in="2" data-out="3" style="left:300px;top:230px"><b>stage</b><span>get in, reach the weights, get them out</span></div>
+  <div class="spot" data-in="3" data-out="4" style="left:1544px;top:490px;width:362px;height:60px"></div>
+  <div class="spot-lbl" data-in="3" data-out="4" style="right:400px;top:470px"><b>attack vector</b><span>one technique per stage: a bribed insider, standing access, carrying media out. RAND lists 38.</span></div>
+  <div class="spot" data-in="4" data-out="5" style="left:352px;top:328px;width:896px;height:320px"></div>
+  <div class="spot-lbl" data-in="4" data-out="5" style="left:300px;top:690px"><b>attack path</b><span>one vector per stage, chained: the attacker's easiest. Numbered 1, 2, 3 on the controls it meets.</span></div>
+  <div class="spot" data-in="5" data-out="6" style="left:1544px;top:462px;width:362px;height:30px"></div>
+  <div class="spot-lbl" data-in="5" data-out="6" style="right:400px;top:430px"><b>approach</b><span>a broad way in: remote, insider, physical, supply chain, or the served model (through its public API)</span></div>
+  <div class="spot" data-in="6" data-out="7" style="left:1544px;top:552px;width:362px;height:28px"></div>
+  <div class="spot-lbl" data-in="6" data-out="7" style="right:400px;top:540px"><b>scenario</b><span>a path told as a story</span></div>
+  <div class="spot" data-in="7" style="left:14px;top:834px;width:1490px;height:240px"></div>
+  <div class="spot-lbl" data-in="7" style="left:300px;top:560px"><b>Timeline</b><span>the security level over the years as a lab's plan plays out. Here the Crash Program: twice the capacity, all the money, national-security help.</span></div>
+  <aside class="notes"><p class="nh">1:00 · 7 clicks (fast)</p><ul>
+<li>(Nitzan's notes) A refresher on the real screen, not a lecture. <i class="clk">▶︎</i> OC tiers <i class="clk">▶︎</i> stage <i class="clk">▶︎</i> attack vector <i class="clk">▶︎</i> attack path <i class="clk">▶︎</i> approach <i class="clk">▶︎</i> scenario <i class="clk">▶︎</i> the Timeline (Crash Program)</li>
+<li>Don't say what "usually fail" means in numbers: that's Q12. One line: AI already lifts attackers by up to a tier on code and credential attacks; OC5 gets only a small speed boost.</li>
+</ul></aside>
+</section>
+
+
+
+<section class="slide" id="s6" data-title="How it was built (D28)" data-at="4:30" data-len="30,45" data-clicks="3">
+  <div class="pad">
+    <div class="c6-steps">
+      <div class="c6-step" data-in="1">
+        <div class="c6-art c6-rand">
+          <p class="r-cap"><b>Table 5.2</b> Capability Assessment (excerpt)</p>
+          <table><tr><th>Attack vector</th><th>OC1</th><th>OC2</th><th>OC3</th><th>OC4</th><th>OC5</th></tr>
+          <tr><td>Exploiting vulnerabilities for which a patch exists</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+          <tr><td>Finding and exploiting individual zero-days</td><td>1</td><td>2</td><td>4</td><td>5</td><td>5</td></tr>
+          <tr><td>Direct access to zero-days at scale</td><td>1</td><td>1</td><td>2</td><td>4</td><td>5</td></tr>
+          <tr><td>Social engineering</td><td>3</td><td>4</td><td>5</td><td>5</td><td>5</td></tr>
+          <tr><td>Password brute-forcing and cracking</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td></tr>
+          <tr><td>Exploitation of exposed credentials</td><td>3</td><td>3</td><td>4</td><td>5</td><td>5</td></tr>
+          <tr><td>Intentional backdoors in algorithms, protocols, or products</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
+          <tr><td>Additional (less secure) copies of sensitive data</td><td>2</td><td>2</td><td>3</td><td>5</td><td>5</td></tr>
+          <tr><td>Discovering existing vulnerabilities in the ML stack</td><td>1</td><td>2</td><td>4</td><td>4</td><td>5</td></tr>
+          </table>
+        </div>
+        <p><b>38 attack vectors</b>, scored by RAND for every attacker tier</p>
+      </div>
+      <div class="c6-step" data-in="2">
+        <div class="c6-art c6-code"><p class="ed-tab mono">blocks-physical.json</p><pre class="mono">{
+  <i>"id"</i>: <s>"PHY-01"</s>,
+  <i>"name"</i>: <s>"ICD 705 SCIF-Grade Construction"</s>,
+  <i>"time_to_deploy_months"</i>: { <i>"min"</i>: <u>18</u>, <i>"max"</i>: <u>48</u> },
+  <i>"counters"</i>: [
+    { <i>"vector_id"</i>: <s>"V-PHYS-1"</s>, <i>"strength"</i>: <b>"strong"</b> },
+    { <i>"vector_id"</i>: <s>"V-NET-2"</s>, <i>"strength"</i>: <s>"partial"</s> },
+    { <i>"vector_id"</i>: <s>"V-NET-3"</s>, <i>"strength"</i>: <s>"partial"</s> },
+    { <i>"vector_id"</i>: <s>"V-PHYS-6"</s>, <i>"strength"</i>: <s>"partial"</s> },
+    …
+  ]
+}</pre></div>
+        <p><b>59 controls</b> from RAND and the SL5 Standard, each mapped to the attack steps it counters</p>
+      </div>
+    </div>
+  </div>
+  <div class="c6-cc rise" data-in="3">
+    <div class="cc-bar"><span class="cc-dots"><i></i><i></i><i></i></span><span class="mono">claude ~/sl5</span></div>
+    <div class="cc-body mono">
+      <p class="cc-hi"><span class="cc-star">*</span> Claude Code</p>
+      <p class="cc-tool"><span class="cc-dot"></span><b>Agent</b>(Independent second review of the 31 map changes)</p>
+      <p class="cc-res">keep 9, downgrade 2, revert 19, other 1</p>
+      <p class="cc-say"><span class="cc-dot w"></span><span><b>Upgrades cluster on the binding vectors.</b> They concentrate on whatever bound OC5. […] D23 and D24 say the goal was to make SL5 reachable. <mark>That is a calibration motive, not security evidence.</mark></span></p>
+    </div>
+    <p class="cc-src mono">the reviewer agent's report, research/v2/link-review-2026-11.md</p>
+  </div>
+  <aside class="notes"><p class="nh">1:30 · 3 clicks</p><ul>
+<li>(Nitzan's notes) <i class="clk">▶︎</i> RAND's table <i class="clk">▶︎</i> the control map <i class="clk">▶︎</i> the reviewer agent on the building agent's changes: "That is a calibration motive, not security evidence." 19 of 31 reverted.</li>
+<li><b>"If we let AI grade its own security homework, we reach SL5 next Tuesday."</b></li>
+<li>Bridge: <b>"Today the numbers come from you."</b></li>
+</ul></aside>
+</section>
+
+<!-- ============================== ACT 3 · STEALING IT TODAY ============================== -->
+<section class="slide" id="s7" data-title="Q1: Tel Aviv first, then this room" data-at="6:00" data-poll-current="c-Q1" data-reveal="1" data-clicks="4" data-ledger>
+  <div class="pad">
+    <p class="cq">You need to steal the flagship model weights from a top-3 AI lab today. What is the minimum level of attacker needed to pull it off?</p>
+    <div class="cols">
+      <div class="col c7-room">
+        <p class="col-h">This room</p>
+        <p class="counter c7-count" data-out="2"><span class="n" data-voters="c-Q1">–</span> answers <span class="c7-closed" data-in="1">Voting closed</span></p>
+        <div class="c7-bars" data-in="2"><div class="cbars compact live" data-results="c-Q1" data-model="0"></div></div>
+        <p class="hands"><span class="tag">No connection</span>Show of hands</p>
+      </div>
+      <div class="col" data-in="1">
+        <p class="col-h">My Tel Aviv talk, Nov 22 (62 answers)</p>
+        <div class="cbars compact static">
+          <div class="cb lead"><div class="cb-lbl">A $1M budget: a top-tier crime syndicate or one insider</div><div class="cb-track"><div class="cb-fill" style="width:55%"></div></div><div class="cb-pct">55%</div></div>
+          <div class="cb"><div class="cb-lbl">A $10M budget: a standard state cyber operation</div><div class="cb-track"><div class="cb-fill" style="width:40%"></div></div><div class="cb-pct">40%</div></div>
+          <div class="cb"><div class="cb-lbl">A $1B budget: a superpower's top-priority operation</div><div class="cb-track"><div class="cb-fill" style="width:5%"></div></div><div class="cb-pct">5%</div></div>
+          <div class="cb c7-zero"><div class="cb-lbl">Impossible, even for a superpower <span class="c7-tag">0 of 62</span></div><div class="cb-track"><div class="cb-fill" style="width:0%"></div></div><div class="cb-pct">0%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="env"><div class="env-sealed" data-out="3"><b>My number:</b> <span class="redact"></span></div>
+      <div class="env-open pop" data-in="3"><b>My number:</b> $1M. In the simulator, a $1M campaign usually succeeds against a typical lab today.</div></div>
+    <p class="srcq sm" data-in="4">“Security measures that are robust against nation-state-level actors … <span class="amb">we do not believe any frontier AI developer currently meets this bar; we do not either</span> …” <span class="mono mut">Anthropic, Risk Report, Aug 2026</span></p>
+  </div>
+  <aside class="notes"><p class="nh">2:00 · 4 clicks</p><ul>
+<li><i class="clk">▶︎</i> Tel Aviv first: <b>"Zero of 62 Israeli security practitioners said it's impossible... Let's see if San Francisco is more optimistic, or if you actually work at the labs."</b></li>
+<li>(voting closes on the same click, so nobody votes after seeing Tel Aviv) <i class="clk">▶︎</i> this room's bars <i class="clk">▶︎</i> my number <i class="clk">▶︎</i> Anthropic</li>
+</ul></aside>
+</section>
+
+<!-- ============================== ACT 4 · STOPPING A STATE ============================== -->
+<section class="slide" id="s8" data-title="Q12 attacks allowed at SL5" data-at="8:00" data-poll-current="c-Q12" data-reveal="1" data-clicks="3" data-ledger data-slot="bar">
+  <div class="pad">
+    <div class="qgrid">
+      <div>
+        <p class="cq">Ten top-priority state campaigns hit a lab. How many may succeed for it to still count as SL5?</p>
+        <div class="cbars live" data-results="c-Q12" data-model="2"></div>
+        <p class="hands"><span class="tag">No connection</span>Show of hands: none, 1, 2, 3, 4 or more</p>
+      </div>
+      <div class="c8-side">
+        <div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> 2 of 10</div></div>
+        <div class="srcrow c8-src" data-in="3">
+          <p class="srcq sm">RAND: SL5 “likely thwarts” OC5</p>
+          <p class="srcq sm">The SL5 Standard: “could plausibly thwart”</p>
+          <p class="mono mut c8-icdcap">What “likely” means in intelligence assessments (ICD 203):</p>
+          <img class="c8-icd" src="img/icd203-likely.webp" alt="ICD 203: likely = 55-80%">
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">1:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my number <i class="clk">▶︎</i> the sources. If "likely" means 55–80% stopped, up to 4 of 10 could succeed.</li></ul></aside>
+</section>
+
+<section class="slide gagslide" id="s9" data-title="Q16 two-person rule, one-way link" data-at="9:30" data-poll-current="c-Q16" data-reveal="4" data-clicks="5" data-ledger data-slot="strong">
+  <!-- Nov 29 (Nitzan: "need more animation so it's clear what I'm talking about in each part"): one beat per click.
+       0 the request needs 2 approvals · 1 approver 1 gets paid · 2 approver 2 wants lunch → APPROVED
+       3 the one-way link · 4 close → bars · 5 my numbers. The question being told is lit; the other is dimmed. -->
+  <p class="c9-head">Two of the strongest controls. Against a top state team, how often do they still fail?</p>
+  <div class="gag-stage c9-gag">
+    <div class="c9-a" data-out="3">
+      <p class="c9-req"><b>Two-person rule:</b> nobody touches the weights alone. A second person must be there and approve.</p>
+      <div class="c9-pair">
+        <div class="c9-who">
+          <p class="c9-st"><i class="c9-av">1</i><b>Person 1</b><span class="c9-stat"><span class="c9-wait" data-out="1">Waiting</span><span class="c9-ok" data-in="1">Approved</span></span><span class="c9-tag" data-in="1">recruited</span></p>
+          <p class="c9-role">asks for a copy of the weights</p>
+          <div class="ios" data-in="1"><span class="ios-app"><i class="ic ic-bank"></i>BANK<em>now</em></span><b>Wire received: $2,000,000.00</b><span>from China's Ministry of State Security</span></div>
+        </div>
+        <div class="c9-who">
+          <p class="c9-st"><i class="c9-av">2</i><b>Person 2</b><span class="c9-stat"><span class="c9-wait" data-out="2">Waiting</span><span class="c9-ok" data-in="2">Approved</span></span><span class="c9-tag" data-in="2">didn't look</span></p>
+          <p class="c9-role">checks the request, then approves</p>
+          <div class="ios" data-in="2"><span class="ios-app"><i class="ic ic-chat"></i>CHAT<em>12:58</em></span><b>Bro I just want to go to lunch. Looks good to me 👍</b></div>
+        </div>
+      </div>
+      <p class="c9-stamp" data-in="2">Approved</p>
+    </div>
+    <div class="c9-b" data-in="3">
+      <div class="c9-pic"><img src="img/s9-oneway-turnstile.webp" alt="">
+        <p class="c9-call c9-in"><b>Data comes in</b></p>
+        <p class="c9-call c9-out"><b>Nothing goes out</b></p>
+      </div>
+      <div class="c9-bt"><p class="c9-req"><b>The only link out</b> is one-way</p><p class="c9-bs">A top state team is already inside. It tries to copy the weights out through the link.</p></div>
+    </div>
+  </div>
+  <div class="q-stage cols">
+    <div class="col c9-qa"><p class="rq">Two-person rule, one recruited insider. Out of 10, how many still get a copy out?</p><div class="cbars live compact" data-results="c-Q16a" data-model="3"></div></div>
+    <div class="col c9-qb"><p class="rq">One-way link out, a team already inside. Out of 10 tries, how many succeed?</p><div class="cbars live compact" data-results="c-Q16b" data-model="2"></div></div>
+  </div>
+  <p class="hands gag-hands"><span class="tag">No connection</span>Show of hands per question</p>
+  <div class="env env-low"><div class="env-sealed" data-in="4" data-out="5"><b>My numbers:</b> <span class="redact"></span></div><div class="env-open pop" data-in="5"><b>My numbers:</b> about 4 and about 3 of 10</div></div>
+  <aside class="notes"><p class="nh">2:00 · 5 clicks</p><ul><li>(Nitzan's notes) The gag while they vote; one beat per click, the question being told is lit. The two-person rule: nobody copies the weights alone <i class="clk">▶︎</i> person 1 gets paid by China's MSS <i class="clk">▶︎</i> person 2, the one who's supposed to check, wants lunch → APPROVED <i class="clk">▶︎</i> the one-way link <i class="clk">▶︎</i> close → bars <i class="clk">▶︎</i> my numbers</li></ul></aside>
+</section>
+
+<section class="slide gagslide" id="s10" data-title="Q10 notice it" data-at="11:30" data-poll-current="c-Q10" data-reveal="1" data-clicks="2" data-ledger data-slot="detect">
+  <div class="gag-stage c10-gag">
+    <img class="c10-clock" src="img/s10-alarm-clock.webp" alt="">
+    <div class="gpager">
+      <div class="lock"><p class="lk-time">2:14</p><p class="lk-date mono">Thursday</p>
+        <div class="ios n-alert"><span class="ios-app"><i class="ic ic-pd"></i>PAGERDUTY<em>now</em></span><b>Top-priority security alert</b><span>Unusual data leaving the servers that hold the weights</span></div>
+        <div class="ios n-ack"><span class="ios-app"><i class="ic ic-pd"></i>PAGERDUTY<em>now</em></span><b>Acknowledged ✓</b><span>by the on-call engineer</span></div>
+        <p class="lk-zzz">z<span>z</span><span>z</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="q-stage cols">
+    <div class="col"><p class="rq">Noticed: of 10 failed attempts, how many does a well-defended lab notice?</p><div class="cbars live compact" data-results="c-Q10a"></div></div>
+    <div class="col"><p class="rq">Stopped: once noticed, of 10 campaigns, how many give up instead of trying another way?</p><div class="cbars live compact" data-results="c-Q10b"></div></div>
+  </div>
+  <p class="hands gag-hands"><span class="tag">No connection</span>Show of hands per question</p>
+  <div class="env env-low"><div class="env-sealed" data-in="1" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> 5 of 10 noticed and stopped (a mature programme), about 3 at a typical lab today. <span class="c10-room"></span></div></div>
+  <aside class="notes"><p class="nh">2:00 · 2 clicks</p><ul><li>(Nitzan's notes) The simulator assumes noticing always stops the campaign; the second question tests that.</li></ul></aside>
+</section>
+
+<section class="slide" id="s11" data-title="Q15 insider walks out (checkpoint)" data-at="13:30" data-len="30,45" data-poll-current="c-Q15" data-reveal="1" data-clicks="2" data-ledger data-slot="exit">
+  <img class="c11-band" src="img/s11-checkpoint.webp" alt="">
+  <div class="pad c11-pad">
+    <div class="qgrid c11-grid">
+      <div>
+        <p class="cq">Ten staff with legitimate access each decide to take a full copy (terabytes). How many get it out of the lab?</p>
+        <div class="cbars live compact" data-results="c-Q15" data-model="2"></div>
+        <p class="hands"><span class="tag">No connection</span>Show of hands</p>
+      </div>
+      <div><div class="env"><div class="env-sealed" data-out="2"><b>My number:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>My number:</b> about 6 of 10, at a typical top lab today</div></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">1:00 · 2 clicks</p><ul><li>(Nitzan's notes) Let the picture land first.</li></ul></aside>
+</section>
+
+<!-- ============================== ACT 5 · TALK TO YOUR NEIGHBOUR ============================== -->
+<section class="slide" id="s12" data-title="Revote: the most split question" data-at="14:30" data-len="30,45" data-clicks="2" data-current-at="1" data-reveal="2" data-revote data-ledger>
+  <div class="pad">
+    <div class="c12-pick" data-out="1">
+      <p class="cq">Where you disagreed the most</p>
+      <div class="c12-cands"></div>
+    </div>
+    <div class="c12-talk" data-in="1" data-out="2">
+      <p class="c12-q"></p>
+      <p class="c12-timer">2:00</p>
+      <p class="h2">Talk to your neighbours. Then vote again on your phone.</p>
+      <p class="counter"><span class="n c12-n" data-voters="c-R12">–</span> answers</p>
+    </div>
+    <div class="c12-after" data-in="2"></div>
+  </div>
+  <aside class="notes"><p class="nh">3:00 · 2 clicks</p><ul><li>(Nitzan's notes) The pick = the question where the room's middle half spread widest. Keys 1, 2, 3 (before the first click) override the pick. <i class="clk">▶︎</i> phones get it again + 2-minute countdown <i class="clk">▶︎</i> close → before and after.</li></ul></aside>
+</section>
+
+<!-- ============================== ACT 6 · BUILDING IT ============================== -->
+<section class="slide" id="s13" data-title="Optionality vs activation" data-at="17:30" data-len="30,45">
+  <img class="c13-img" src="img/s13-construction-vault.webp" alt="">
+  <div class="c13-shade"></div>
+  <div class="pad c13">
+    <p class="c13-goal">“Reaching SL5 in the next 12 to 24 months” <span class="mono mut">SL5Con's goal</span></p>
+    <p class="srcq big2">“to be able to activate that security level within six months of choosing to do so”</p>
+    <p class="mono mut c13-src">The SL5 Standard</p>
+  </div>
+  <aside class="notes"><p class="nh">0:45</p><ul><li>(draft from the Notion plan) <b>"Optionality" and "six-month activation" sound like software flags you flip in a config file. Concrete, clearances and custom hardware don't care about config flags.</b></li><li>This conference is about being ready to go. The next questions: what happens after a lab decides to build.</li></ul></aside>
+</section>
+
+<section class="slide" id="s14" data-title="ACT build times + programmes in parallel" data-at="18:15" data-poll-current="c-ACT" data-reveal="1" data-clicks="3" data-mine-at="2" data-ledger data-slot="lead">
+  <div class="pad">
+    <div class="legend"><span class="lg0">≤6 months</span><span class="lg1">6–12 months</span><span class="lg2">1–2 years</span><span class="lg3">2+ years</span></div>
+    <div class="srows">
+      <div class="srow"><p class="rq">Government-grade secure building (SCIF) built and certified</p><div class="cbars live stack" data-results="c-ACT.facility"></div></div>
+      <div class="srow"><p class="rq">Staff given government security clearances</p><div class="cbars live stack" data-results="c-ACT.clearance"></div></div>
+      <div class="srow"><p class="rq">Secure hardware delivered and installed</p><div class="cbars live stack" data-results="c-ACT.hardware"></div></div>
+      <div class="srow"><p class="rq">One-way links, and a secure way to serve the model</p><div class="cbars live stack" data-results="c-ACT.links"></div></div>
+      <div class="srow"><p class="rq">Researchers' daily work moved inside the secure site</p><div class="cbars live stack" data-results="c-ACT.workflows"></div></div>
+      <div class="srow cap"><p class="rq">Controls under construction at once <span class="mut c14-capk">of about 60: up to 5, 6–10, 11–20, 21–40, all</span></p><div class="cbars live stack" data-results="c-CAP"></div></div>
+    </div>
+    <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
+    <div class="c14-lines">
+      <div class="c14-act" data-in="2" data-out="3"><span class="mut">Your time to activate:</span> <b class="c14-v amb">–</b> <span class="mut c14-how"></span> <span class="c14-vs">My number: 44. The Standard: “within six months”</span></div>
+      <div class="c14-act" data-in="3"><span class="mut">Controls built at the same time:</span> <b class="c14-cv amb">–</b> <span class="c14-vs">My number: 12</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> close → the bars <i class="clk">▶︎</i> the longest row lights up = your time to activate, vs six months <i class="clk">▶︎</i> the last row lights up: controls built at once, vs my 12.</li><li>Time to activate = the longest row. The last row (controls in build at once, the model's own unit) feeds the finale; the model plans 12 for Proactive, 24 for the Crash Program.</li></ul></aside>
+</section>
+
+
+<section class="slide" id="s15" data-title="QG open gaps (defences)" data-at="20:45" data-len="30,45" data-poll-current="c-QG" data-reveal="1" data-clicks="3" data-ledger data-slot="gaps">
+  <div class="pad">
+    <div class="gapcards" data-out="1">
+      <div class="gapcard"><img class="gc-pic" src="img/qg-airgap-plane.webp" alt=""><b>Stopping data from crossing an air gap</b><span>against: carrying data out of an isolated network</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-chip-crowbar.webp" alt=""><b>Hardware that resists tampering</b><span>against: someone inside, after a break-in, defeating the racks' tamper protection</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-api-weights-ribbon.webp" alt=""><b>Serving without leaking the weights</b><span>against: the weights carried out through the API's answers</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-puppet-approver.webp" alt=""><b>Keeping the lab's own model from manipulating the people who run it</b><span>against: a model that talks its human approver into letting it out</span></div>
+      <div class="gapcard"><img class="gc-pic" src="img/qg-distill-funnel.webp" alt=""><b>Serving without letting the model be copied</b><span>against: distillation, training a copy on its answers</span></div>
+    </div>
+    <p class="counter gc-count live" data-out="1"><span class="n" data-voters="c-QG">–</span> answers</p>
+    <div class="gaptable" data-in="1">
+      <div class="legend"><span class="lg0">Solved today</span><span class="lg1">Known engineering</span><span class="lg2">Needs research</span><span class="lg3">No known approach</span></div>
+      <div class="srows">
+        <div class="srow"><p class="rq">Stopping data from crossing an air gap</p><div class="cbars live stack" data-results="c-QG.airgap"></div></div>
+        <div class="srow"><p class="rq">Hardware that resists tampering</p><div class="cbars live stack" data-results="c-QG.hardware"></div></div>
+        <div class="srow"><p class="rq">Serving without leaking the weights</p><div class="cbars live stack" data-results="c-QG.api"></div></div>
+        <div class="srow"><p class="rq">Keeping the lab's own model from manipulating the people who run it</p><div class="cbars live stack" data-results="c-QG.ownmodel"></div></div>
+        <div class="srow"><p class="rq">Serving without letting the model be copied (distillation)</p><div class="cbars live stack" data-results="c-QG.distill"></div></div>
+      </div>
+      <div class="env"><div class="env-sealed" data-out="2"><b>The simulator today:</b> <span class="redact"></span></div><div class="env-open pop" data-in="2"><b>The simulator today:</b> building the air gap is known engineering; doing frontier research inside it is the open part. The other four need research.</div></div>
+      <p class="mut c15-rev" data-in="3">Row 4: OpenAI's Hugging Face model evaluation security incident (July 2026). Row 2: NVIDIA's rack-scale confidential computing (data stays encrypted even while the chips use it).</p>
+    </div>
+    <p class="hands"><span class="tag">No connection</span>Show of hands per row</p>
+  </div>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) The four cards while the room votes; <i class="clk">▶︎</i> close → the table</li></ul></aside>
+</section>
+
+<section class="slide" id="s16" data-title="Q8 serving" data-at="23:15" data-poll-current="c-Q8" data-reveal="1" data-clicks="2" data-ledger data-slot="serve">
+  <div class="pad">
+    <div class="qgrid">
+      <div>
+        <p class="cq">At SL5, how is the lab's most capable model used?</p>
+        <div class="cbars live" data-results="c-Q8"></div>
+        <p class="hands"><span class="tag">No connection</span>Show of hands: public API, vetted customers, internal only</p>
+      </div>
+      <img class="c16-pic" src="img/qg-api-straw.webp" alt="" data-out="2">
+      <div class="srcrow c16-src" data-in="2">
+        <p class="srcq sm">The SL5 Standard v0.1.3: “contains no publicly accessible” components</p>
+        <p class="srcq sm">RAND: “likely unacceptable” for global commercial serving</p>
+        <p class="srcq sm">Anthropic: “the incentive to steal our weights specifically is rising”</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">1:30 · 2 clicks</p><ul><li>(Nitzan's notes)</li></ul></aside>
+</section>
+
+<!-- 45 min only -->
+<section class="slide" id="s16n6" data-title="N6 slowdown (45)" data-at="24:45" data-len="45" data-poll-current="c-N6" data-reveal="1" data-clicks="2">
+  <div class="pad">
+    <p class="cq">Lock an AI lab inside SL5 controls today: how much does it slow down AI research?</p>
+    <div class="cols">
+      <div class="col"><p class="col-h">This room</p><div class="cbars live" data-results="c-N6"></div><p class="hands"><span class="tag">No connection</span>Show of hands</p></div>
+      <div class="col" data-in="2"><p class="col-h">My Tel Aviv talk, Nov 22 (63 answers)</p>
+        <div class="cbars static">
+          <div class="cb"><div class="cb-lbl">&lt;10%</div><div class="cb-track"><div class="cb-fill" style="width:10%"></div></div><div class="cb-pct">10%</div></div>
+          <div class="cb"><div class="cb-lbl">10–30%</div><div class="cb-track"><div class="cb-fill" style="width:21%"></div></div><div class="cb-pct">21%</div></div>
+          <div class="cb"><div class="cb-lbl">30–50%</div><div class="cb-track"><div class="cb-fill" style="width:22%"></div></div><div class="cb-pct">22%</div></div>
+          <div class="cb lead"><div class="cb-lbl">&gt;50%</div><div class="cb-track"><div class="cb-fill" style="width:48%"></div></div><div class="cb-pct">48%</div></div>
+        </div></div>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">1:30 · 2 clicks</p><ul><li>(Nitzan's notes)</li></ul></aside>
+</section>
+
+<!-- ============================== ACT 7 · RERUN ============================== -->
+<section class="slide" id="s17" data-title="Timelines (+N3 reveal)" data-at="24:45" data-len="30,45" data-clicks="1">
+  <div class="pad">
+    <div class="c17-lines">
+      <p><b>14 months to 3.5 years</b> <span class="mut">RAND, for one inference facility (a data center that runs the model)</span></p>
+      <p><b>at least 5 years</b> <span class="mut">RAND and Irregular (an AI security firm), for a whole lab</span></p>
+      <p><b>ready by 2028/29 to switch on within six months</b> <span class="mut">the SL5 Standard</span></p>
+    </div>
+    <div class="col" data-in="1"><p class="col-h">Your answer: could a U.S. lab switch on SL5 within six months, by end 2028?</p><div class="cbars compact" data-results="c-N3"></div></div>
+  </div>
+  <aside class="notes"><p class="nh">1:00 · 1 click</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> N3, this room</li></ul></aside>
+</section>
+
+<section class="slide" id="s18" data-title="The rerun (finale)" data-at="25:45" data-clicks="3" data-ledger>
+  <!-- js/finale.js: the v2 simulator (js/v2engine.gen.js) rerun on the room's answers. Click 1 your gut, 2 my numbers, 3 yours. -->
+  <div class="pad">
+    <div class="fin">
+      <div class="fin-h"><span></span><span>Your first answer</span><span>The simulator, my numbers</span><span>The simulator, your numbers</span></div>
+      <div class="fin-r"><span>Reactive CISO<small class="fin-sub">defenses only after threats show up</small></span><span></span><span class="fin-c" data-k="mine" data-s="reactive-ciso" data-in="2"></span><span class="fin-c" data-k="yours" data-s="reactive-ciso" data-in="3"></span></div>
+      <div class="fin-r"><span>Proactive<small class="fin-sub">start now, research on day one, quick wins first</small></span><span></span><span class="fin-c" data-k="mine" data-s="proactive-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="proactive-program" data-in="3"></span></div>
+      <div class="fin-r"><span>Crash Program (best case)<small class="fin-sub">twice the capacity, all the money, national-security help</small></span><span class="fin-gutc" data-in="1"><b class="fin-gut"></b><span class="fin-small">the first question: SL5 as fast as it can, starting today</span></span><span class="fin-c" data-k="mine" data-s="crash-program" data-in="2"></span><span class="fin-c" data-k="yours" data-s="crash-program" data-in="3"></span></div>
+      <div class="fin-r fin-rogue"><span>Rogue AI in 2030 <small class="mut">Proactive: the lab's own model getting its weights out</small></span><span></span><span class="fin-c" data-k="mine" data-s="rogue" data-in="2"></span><span class="fin-c" data-k="yours" data-s="rogue" data-in="3"></span></div>
+    </div>
+    <div class="fin-foot" data-in="3">
+      <p class="fin-act"></p>
+      <p class="mut fin-kept"></p>
+    </div>
+  </div>
+  <aside class="notes"><p class="nh">2:30 · 3 clicks</p><ul><li>(Nitzan's notes) <i class="clk">▶︎</i> your gut (Crash row) <i class="clk">▶︎</i> the simulator on my numbers <i class="clk">▶︎</i> on yours: the middle case, with the worried and the confident case under it.</li><li>"Your range": from every answer at the room's worried quarter (worse for the lab) to every answer at its confident quarter.</li><li>Not in this rerun yet: insiders who walk out, copying the model through its API (v2 adds them at the pin).</li></ul></aside>
+</section>
+
+<!-- ============================== ACT 8 · CLOSE ============================== -->
+<section class="slide" id="s19" data-title="Close + links" data-at="28:15" data-poll-current="c-links">
+  <div class="pad center">
+    <p class="quote">I'd rather fix a number than defend it.</p>
+    <p class="h2 mut c19-sub">Anonymous results will be published.<br>Find me for a 1:1 today.</p>
+    <div class="c19-qr"><div class="qrbox" data-qr="links"></div><p class="url small" data-url="links"></p></div>
+  </div>
+  <aside class="notes"><p class="nh">1:00</p><ul><li>(Nitzan's notes) Phones switch to the links page.</li></ul></aside>
+</section>
+
+<div id="ledger" aria-hidden="true"></div>
+<div id="voteqr" aria-hidden="true"><div class="qrbox" data-qr="vote"></div><span>Scan to vote</span></div>
+</div>
+<div id="black"></div>
+<div id="hud"></div>
+<div id="toast"></div>
+<div id="status" title=""></div>
+
+<script src="../js/vendor/qrcode.js"></script>
+<script src="../js/config.js"></script>
+<script src="js/polls.gen.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/wall.gen.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/poll.js"></script>
+<script src="js/sl5con.js"></script>
+<script src="../js/sync.js"></script>
+<script src="js/v2engine.gen.js"></script>
+<script src="js/finale.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
