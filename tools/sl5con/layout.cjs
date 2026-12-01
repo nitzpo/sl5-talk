@@ -30,17 +30,21 @@ const { chromium } = require("playwright");
     }
     // text over text: two visible text boxes (not nested) sharing > 25% of the smaller one
     // the ink of the text (a Range over its text nodes), not the element's box: a block <p> spans the row
-    const ink = (e) => { const rg = document.createRange(); let r = null; for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { rg.selectNodeContents(n); const q = rg.getBoundingClientRect(); r = r ? { left: Math.min(r.left, q.left), top: Math.min(r.top, q.top), right: Math.max(r.right, q.right), bottom: Math.max(r.bottom, q.bottom) } : { left: q.left, top: q.top, right: q.right, bottom: q.bottom }; } if (r) { r.width = r.right - r.left; r.height = r.bottom - r.top; } return r; };
+    // one rect per line box (an inline span that wraps is two boxes, not their union)
+    const ink = (e) => { const rg = document.createRange(), out = []; for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { rg.selectNodeContents(n); for (const q of rg.getClientRects()) if (q.width > 2 && q.height > 2) out.push(q); } return out.length ? out : null; };
     // a text under an opaque panel that sits above it (stacked windows, S6) is hidden, not overlapping: skip pairs where
     // one is inside an element with a solid background that the other isn't in
-    const tx = els.filter((e) => vis(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => [e, ink(e)]).filter(([, r]) => r && r.width > 2 && r.height > 2);
+    const tx = els.filter((e) => vis(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => [e, ink(e)]).filter(([, r]) => r);
     for (let i = 0; i < tx.length; i++) for (let j = i + 1; j < tx.length; j++) {
-      const [a, ra] = tx[i], [b, rb] = tx[j];
+      const [a, la] = tx[i], [b, lb] = tx[j];
       if (a.contains(b) || b.contains(a)) continue;
       if (!!a.closest(".c6-cc") !== !!b.closest(".c6-cc")) continue; // S6: the review window pops over the two artifacts (opaque, on purpose)
-      const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (w <= 0 || h <= 0) continue;
-      if (w * h > 0.25 * Math.min(ra.width * ra.height, rb.width * rb.height)) out.push("TEXT OVER TEXT «" + a.textContent.trim().slice(0, 30) + "» × «" + b.textContent.trim().slice(0, 30) + "»");
+      let hit = false;
+      for (const ra of la) for (const rb of lb) {
+        const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (w > 0 && h > 0 && w * h > 0.25 * Math.min(ra.width * ra.height, rb.width * rb.height)) hit = true;
+      }
+      if (hit) out.push("TEXT OVER TEXT «" + a.textContent.trim().slice(0, 30) + "» × «" + b.textContent.trim().slice(0, 30) + "»");
     }
     if (ledOn) for (const sl of led.querySelectorAll(".slot")) {
       const t = sl.querySelector(".sl-t").getBoundingClientRect(), m = sl.children[1].getBoundingClientRect();
