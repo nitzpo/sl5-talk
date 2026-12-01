@@ -138,3 +138,10 @@
 - Jargon audit (agent): MSS, LGTM, P1 SIEM, egress, SCIF/cleared/accredited, serving, operators, optionality, Irregular,
   Tel Aviv, SL-n/OC-n, N3 "activate", Q8 "same weights" reworded on slide and phone. Not changed: S6's review window
   (a verbatim artifact; D23/D24 and "binding vectors" stay), the Anthropic quote's "this bar" (needs a sourced lead-in).
+
+## Dec 1
+- Nitzan: length is his live choice (20–45), nothing to fill; talk segments not wanted for now (dropped).
+- S7: the Anthropic quote gets a lead-in, "Anthropic, on security against nation-state attackers:" (the plan's note:
+  Anthropic "says no frontier developer meets the nation-state" bar). Confirm with Nitzan.
+- Notion slide-by-slide page synced to the built deck (Dec 1). The parent page's question bank still has the old
+  wordings for N3, Q10a, Q8 option 1, the ACT rows and the QG rows (the phone texts changed Nov 30).
