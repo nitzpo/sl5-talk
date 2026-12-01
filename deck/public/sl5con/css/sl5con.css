@@ -548,3 +548,28 @@ body.show-voteqr #voteqr { opacity: 1; }
 /* S9: the stamp fits the gap between the cards (bottom 538) and the questions (top 715): smaller, flatter (measured) */
 .c9-stamp { top: 499px; left: 545px; font-size: 76px; border-width: 8px; padding: 2px 26px; transform: rotate(-5deg); }
 .c9-stamp[data-in]:not(.on) { transform: rotate(-5deg) scale(2.2); }
+/* S1b (Dec 1): the guesses and the mismatch, over the checklist-vs-vault-door picture */
+.c1b-ph, .c1b-img { position: absolute; inset: 0; width: 1920px; height: 1080px; border-radius: 0; object-fit: cover; }
+.c1b-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,11,.94) 0%, rgba(8,9,11,.78) 45%, rgba(8,9,11,.1) 80%); }
+.c1b { justify-content: center; }
+.c1b-beat { position: absolute; left: 140px; top: 300px; width: 1000px; }
+.c1b-h { font: 800 58px/1.15 var(--sans); margin: 0 0 26px; }
+.c1b-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.c1b-list li { font-size: 40px; color: var(--fg); padding-left: 34px; position: relative; }
+.c1b-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 14px; height: 14px; border-radius: 50%; background: var(--amb); }
+.c1b-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.c1b-t { font-size: 38px; line-height: 1.3; color: var(--mut); margin: 0; }
+/* S13: the conference's goal above the Standard's sentence */
+.c13-goal { font: 600 40px/1.3 var(--sans); color: var(--fg); margin: 0 0 30px; max-width: 1050px; }
+.c13-goal .mono { font-size: 24px; margin-left: 12px; }
+/* S3's tag bottom left: in the 20-min run S3 comes right before a vote, and the vote QR sits bottom right (Dec 1) */
+.c3-tag { right: auto !important; left: 24px !important; }
+/* S1b over the real picture (a split: checklist + padlock left, vault door + clock right): text in the lower third,
+   beat 2's columns under the matching halves */
+.c1b-shade { background: linear-gradient(0deg, rgba(8,9,11,.96) 0%, rgba(8,9,11,.86) 30%, rgba(8,9,11,0) 58%); }
+.c1b-beat { left: 140px; right: 140px; top: auto; bottom: 120px; width: auto; }
+.c1b-h { font-size: 52px; margin-bottom: 20px; }
+.c1b-list { flex-direction: row; gap: 56px; }
+.c1b-list li { font-size: 34px; max-width: 520px; line-height: 1.25; }
+.c1b-vs { grid-template-columns: 1fr 1fr; gap: 160px; }
+.c1b-t { font-size: 34px; }

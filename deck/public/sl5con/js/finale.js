@@ -32,7 +32,7 @@
   // the room's answers → { sliders, served, overrides(storyId), kept: [names] }
   function inputs(which) {
     var kept = {}, ov = {}, tau = null, served = true, cap = null;
-    function get(id) { var v = val(id, which); if (v === null) kept[nameOf(id)] = 1; return v; }
+    function get(id) { var v = val(id, which); if (v === null && asked(id)) kept[nameOf(id)] = 1; return v; }
     var t = get("c-Q12"); if (t !== null) tau = Math.max(0.05, Math.min(0.4, t / 10));
     var st = ["c-Q16a", "c-Q16b"].map(function (id) { var v = get(id); return v === null ? null : Math.max(0.01, Math.min(1, 1 - (1 - v / 10) / REACH[id])); })
       .filter(function (x) { return x !== null; });
@@ -61,7 +61,7 @@
     cap = get("c-CAP");
     var d8 = SL5Poll.store["c-Q8"];
     if (d8 && d8.counts && S.total(d8.counts) >= S.MIN) served = S.plurality(d8.counts) !== 2; // Internal only → not served
-    else kept[nameOf("c-Q8")] = 1;
+    else if (asked("c-Q8")) kept[nameOf("c-Q8")] = 1;
     var sliders = Object.assign({}, V.DEFAULT_SLIDERS); if (tau !== null) sliders.sl_bar = tau;
     return {
       world: { sliders: sliders, modelServedExternally: served ? undefined : false },
@@ -72,6 +72,12 @@
       },
       kept: Object.keys(kept),
     };
+  }
+  // asked in this version of the talk (20 / 30 / 45 min): its group is some slide's data-poll-current (Dec 1: the 20-min
+  // run skips Q15 and QG; those keep my number without a "too few answers" note)
+  function asked(id) {
+    var g = POLL[id] ? POLL[id].grp : id;
+    return Deck.slides().some(function (s) { return s.dataset.pollCurrent === g; });
   }
   var blocksById = null;
   function blockById(id) {

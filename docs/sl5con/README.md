@@ -148,3 +148,22 @@
   How: the web fetch couldn't read the PDF; `pdftotext -layout` on the saved file + grep did.
 - Notion synced to the built deck (Dec 1): the slide-by-slide page, and the plan page's question bank (N3, Q10a, Q15's
   model value, ACT rows + slider, QG stem + rows, Q8 option 1, the timelines, the Anthropic quote, slot length).
+
+## Dec 1: synced with Notion "slide by slide" (S1b, S13, lengths)
+- S1 → 1 min (title card; framing line). New S1b (1:30, all lengths, 2 clicks) before S2: beat 1 "Guesses nobody has
+  measured" (SCIF concrete · a two-person rule against a recruited insider · noticed vs stopped), beat 2 "Checklists: built
+  for noisy ransomware and audits" vs "A nation-state: a 12-month operation, and no easier target to switch to". Notes lead
+  with the accidental-simulator origin + the coffee line; "wrong door / castle" kept light.
+  The picture (Nitzan's watermarked_img_8758864484797027014.jpg: checklist + padlock left, vault door + clock right) is not
+  in the repo yet: a dashed placeholder frame stands in. When it arrives: assets/sl5con/s1b-checklist-vault.webp + a 1920px
+  copy in img/, replace the `.c1b-ph` div with `<img class="c1b-img" src="img/s1b-checklist-vault.webp" alt="">`.
+- S13: the conference's goal ("Reaching SL5 in the next 12 to 24 months", SL5Con's goal) above the Standard's sentence;
+  notes: "concrete, clearances and custom hardware don't care about config flags". Same image as before (= Nitzan's
+  watermarked_img_5907622019500851418.jpg).
+- Lengths (C: 45 → 30 → 20): 20 = S0 S1 S1b S2 S3 S7 S8 S9 S10 S14 S16 S18 S19 (no S6, S11, S12, S13, S15, S17);
+  30 = all but N6; 45 = + N6. The finale lists "kept my number" only for questions this version asked.
+  Planned start times re-timed for the 30–34 min run with S1b.
+- Images already in the deck = Nitzan's inventory: S11 checkpoint (…1120636079321312212), S13 (…5907622019500851418),
+  S15 cards: plane (…1720193924218033398), crowbar/chip (…1601934631976531609), number ribbon (…5439177332172037166),
+  marionette (…2545931667128819693), funnel (…2636375693896233239); the turnstile (…1944330582408251534) is on S9.
+  Not received: S10's optional alarm clock (…5268361991195776878).
