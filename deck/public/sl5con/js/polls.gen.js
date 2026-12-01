@@ -687,8 +687,8 @@ window.SL5_POLLS = {
    "skip": true,
    "id": "c-QG.ownmodel",
    "grp": "c-QG",
-   "short": "Keeping the lab's own model from manipulating its operators",
-   "q": "Keeping the lab's own model from manipulating its operators",
+   "short": "Keeping the lab's own model from manipulating the people who run it",
+   "q": "Keeping the lab's own model from manipulating the people who run it",
    "o": [
     "Solved today",
     "Known engineering",

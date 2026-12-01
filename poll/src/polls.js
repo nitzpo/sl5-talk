@@ -159,7 +159,7 @@ function qgRows() {
     ["airgap", "Stopping data from crossing an air gap"],
     ["hardware", "Hardware that resists tampering after a break-in (incl. chip level)"],
     ["api", "Serving the model without leaking its weights"],
-    ["ownmodel", "Keeping the lab's own model from manipulating its operators"],
+    ["ownmodel", "Keeping the lab's own model from manipulating the people who run it"],
     // ✅ Nov 29 (Nitzan, option a): distillation as its own gap; v2 makes it counterable by a research-gated control
     ["distill", "Serving the model without letting it be copied (distillation)"],
   ].map(([k, q]) => ({ id: `c-QG.${k}`, grp: "c-QG", short: q, q, o, bins, lo: 1, hi: 4 }));

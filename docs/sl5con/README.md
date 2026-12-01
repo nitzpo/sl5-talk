@@ -141,7 +141,10 @@
 
 ## Dec 1
 - Nitzan: length is his live choice (20–45), nothing to fill; talk segments not wanted for now (dropped).
-- S7: the Anthropic quote gets a lead-in, "Anthropic, on security against nation-state attackers:" (the plan's note:
-  Anthropic "says no frontier developer meets the nation-state" bar). Confirm with Nitzan.
-- Notion slide-by-slide page synced to the built deck (Dec 1). The parent page's question bank still has the old
-  wordings for N3, Q10a, Q8 option 1, the ACT rows and the QG rows (the phone texts changed Nov 30).
+- S7: the Anthropic quote is now its full sentence, checked against the PDF (Risk Report Aug 2026, §4.5.7 "Model weight
+  security", p. 146): "Security measures that are robust against nation-state-level actors are extremely difficult to
+  implement, and we do not believe any frontier AI developer currently meets this bar; we do not either, though we are
+  investing heavily toward achieving it". S16's "the incentive to steal our weights specifically is rising" also checked.
+  How: the web fetch couldn't read the PDF; `pdftotext -layout` on the saved file + grep did.
+- Notion synced to the built deck (Dec 1): the slide-by-slide page, and the plan page's question bank (N3, Q10a, Q15's
+  model value, ACT rows + slider, QG stem + rows, Q8 option 1, the timelines, the Anthropic quote, slot length).
