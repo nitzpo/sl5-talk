@@ -166,9 +166,8 @@ def s6():
 <p class="nl fragment grow" data-fragment-index="1" style="left:410px; top:810px; width:300px; {lab}">Insiders</p>
 <p class="nl" style="left:1210px; top:810px; width:300px; {lab}">Downtime</p>
 {notes("""
-S6 · The triangle · 1:00
-• A server breaks at site B at 3 AM. Three options: keep cleared staff at every site 24/7, allow remote admin access from site A, or put a junior tech on site and walk them through it over a desk phone.
-• Phone-guided hands works for swapping a cable or rebooting a box. It breaks down fast on anything complex, and people start pushing for remote access.
+S6 · The triangle · 0:45
+• Those three options are the corners of a triangle: remote access, insiders, downtime. Push one down and another goes up.
 • What we had: an on-site team 24/7, for every site and every profession (data, servers, network), with remote access only from specific sites.
 ▶ (Remote access shrinks, Insiders grows)
 MUST SAY: "Removing remote access means adding insiders."
