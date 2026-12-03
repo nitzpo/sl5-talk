@@ -142,7 +142,7 @@ def s5():
 {labels}
 {notes("""
 S5 · How our alerts got out · 0:45
-• To get alerts to the ops center without breaking the air gap, we chained one-way links from network to network until one reached a monitoring screen.
+• The alert has to reach the team, on site or at another site, without breaking the air gap. We jumped between networks: one-way links chained from network to network until one reached a monitoring screen in the ops center.
 • Not every network had a path out. When it didn’t, the only alert was a business alert: the receiving side noticed data had stopped arriving.
 """)}
 </section>'''
@@ -299,6 +299,7 @@ def s15():
 <svg class="fragment later" data-fragment-index="1" aria-label="A red dashed line: an improvised way back from Network B to Network A" style="position:absolute; left:{L}px; top:{T}px" width="1664" height="340" viewBox="0 0 1664 340">{redp}</svg>
 {notes("""
 S15 · The way back · 0:45
+• Some of the connections between networks aren’t on any diagram at all.
 • (quote on screen, from a former team member, translated)
 ▶ (two networks; a red dashed line appears between them) When operators have no approved return path to troubleshoot or confirm transfers, they build cross-connections between networks to get the job done.
 MUST SAY: "When the design gives no way back, people build one."
@@ -362,33 +363,86 @@ S17 · The researcher is the model · 1:00
 
 
 # ---------------------------------------------------------------- S19 in practice
-def s19():
-    L, T = 128, 230
-    # node list (svg coords): row1 y0..110: corp 0..300, phys 340..640, bldg 680..980, power 1020..1320, ops 1364..1664
-    # row2 y200..360: A 0..360, TZ 652..1012, B 1304..1664 ; row3 y420..500 mgmt under each ; desk top 560 at x832
+# ---------------------------------------------------------------- the growing drawing (recaps r1..r5, close s19)
+GL, GT = 128, 230
+WALKER = ('<circle cx="20" cy="12" r="10" fill="none" stroke="#f2f0ea" stroke-width="3"/>'
+          + line(20, 22, 20, 58, "#f2f0ea") + line(20, 32, 6, 50, "#f2f0ea") + line(20, 32, 34, 50, "#f2f0ea")
+          + line(20, 58, 8, 94, "#f2f0ea") + line(20, 58, 32, 94, "#f2f0ea"))
+
+
+def growth_parts(stage):
+    """Layers of the drawing as the stories add to it. Each: (story, svg inner, labels, aria). Labels: (html, x, y, w, cls, colour)."""
+    # svg coords (1664x710): row1 y2..110 corp/phys/bldg/power/ops; core y200..360 A | TZ | B; mgmt y420..500; desk top 540 at x832
     core = (rect(2, 200, 356, 160) + rect(654, 200, 356, 160) + rect(1306, 200, 356, 160)
             + diode_link(360, 652, 280) + diode_link(1012, 1304, 280))
-    mg = "".join(rect(cx - 140, 420, 280, 80, MUT) + line(cx, 362, cx, 418, MUT) for cx in (180, 832, 1484))
-    row1 = (rect(2, 2, 296, 108, FG, 3, "12 10") + "".join(rect(x + 2, 2, 296, 108, MUT) for x in (340, 680, 1020))
-            + rect(1366, 2, 296, 108, AMB) + diode_up(1600, 198, 112))
-    dsk = desk(832, 540) + "".join(line(832, 540, x, 502, AMB) for x in (180, 832, 1484))
-    red = (f'<path d="M1400 198 L1400 155 L260 155 L260 206" fill="none" stroke="{RED}" stroke-width="5" stroke-dasharray="18 14" stroke-linecap="round" stroke-linejoin="round"/>'
-           + f'<path d="M244 186 L260 204 L276 186" fill="none" stroke="{RED}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
-    d = lambda s: f"; --d:{s}s"
-    lab = lambda t, x, y, w, cls="", s=0.0, col="": nl(t, L + x, T + y, w, (cls + " in").strip(), d(s) + (f"; color:{col}" if col else ""))
+    y_to = 362 if stage < 2 else 502
+    dsk = desk(832, 540) + "".join(line(832, 540, x, y_to, AMB) for x in (180, 832, 1484))
+    mg = ("".join(rect(cx - 140, 420, 280, 80, MUT) + line(cx, 362, cx, 418, MUT) for cx in (180, 832, 1484))
+          + rect(1366, 2, 296, 108, AMB) + diode_up(1600, 198, 112))
+    people = "".join(f'<g transform="translate({x} 590)">{WALKER}</g>' for x in (500, 550, 600))
+    photo = (f'<path d="M952 585 L1290 612" fill="none" stroke="{RED}" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>'
+             + f'<rect x="1300" y="574" width="44" height="76" rx="8" fill="none" stroke="{RED}" stroke-width="3"/>')
+    back = (f'<path d="M1400 198 L1400 168 L260 168 L260 206" fill="none" stroke="{RED}" stroke-width="5" stroke-dasharray="18 14" stroke-linecap="round" stroke-linejoin="round"/>'
+            + f'<path d="M244 186 L260 204 L276 186" fill="none" stroke="{RED}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+    row1 = rect(2, 2, 296, 108, FG, 3, "12 10") + "".join(rect(x + 2, 2, 296, 108, MUT) for x in (340, 680, 1020))
+    return [
+        (0, core, [("Network A", 0, 255, 360, "", ""), ("Transfer zone", 652, 255, 360, "", ""), ("Network B", 1304, 255, 360, "", "")],
+         "Network A, a transfer zone and Network B joined by one-way links"),
+        (1, dsk, [("Admin desk", 712, 696, 240, "small grey", "")], "One admin desk wired to every side"),
+        (2, mg, [("Management", 40, 442, 280, "small mut", ""), ("Management", 692, 442, 280, "small mut", ""),
+                 ("Management", 1344, 442, 280, "small mut", ""), ("Ops center", 1364, 38, 300, "small", AMB)],
+         "A management network under each network, and an alert path going one way from Network B up to an ops center"),
+        (3, people + photo, [("On site, 24/7", 430, 696, 280, "small grey", ""),
+                             ("Photos of<br>the screen", 1358, 580, 300, "small", RED)],
+         "People on site around the clock at the desk, and a red dashed line from the desk's screen out to a phone"),
+        (4, back, [("A way back", 580, 120, 500, "small", RED)], "A red dashed path from Network B back to Network A"),
+        (5, row1, [("Corporate<br>(internet)", 0, 21, 300, "small", ""), ("Physical<br>security", 340, 21, 300, "small", ""),
+                   ("Building &amp;<br>cooling", 680, 21, 300, "small", ""), ("Power plant", 1020, 38, 300, "small", "")],
+         "More networks: corporate on the internet, physical security, building and cooling, power plant"),
+    ]
+
+
+def growth(stage, final=False):
+    """Recap (final=False): older layers dimmed, the new layer fades in. Final: every layer builds in, story by story."""
+    out = []
+    for story, inner, labels, aria in growth_parts(stage):
+        if story > stage:
+            continue
+        if final:
+            cls, extra = "in", f"; --d:{0.4 * story:.1f}s"
+        elif story == stage:
+            cls, extra = "in", "; --d:.3s"
+        else:
+            cls, extra = "", "; opacity:.4"
+        out.append(svg(1664, 710, inner, GL, GT, cls, aria, extra))
+        for t, x, y, w, c, col in labels:
+            out.append(nl(t, GL + x, GT + y, w, (c + " " + cls).strip(), extra + (f"; color:{col}" if col else "")))
+    return "\n".join(out)
+
+
+RECAPS = {
+    1: ("r1", "Recap: story 1 · 0:10", "Story 1 adds the admin desk: one seat with access to all three."),
+    2: ("r2", "Recap: story 2 · 0:10", "Story 2 adds a management network under each network, and an alert path that hops one way, network to network, to the ops center."),
+    3: ("r3", "Recap: story 3 · 0:10", "Story 3 adds people on site around the clock, and photos of the screen leaving the room."),
+    4: ("r4", "Recap: story 4 · 0:10", "Story 4 adds a way back."),
+    5: ("r5", "Recap: story 5 · 0:10", "Story 5 adds the networks nobody draws: corporate, physical security, building and cooling, power."),
+}
+
+
+def recaps():
+    for stage, (sid, head, text) in RECAPS.items():
+        body = (f'<section id="{sid}" data-transition="fade">\n' + growth(stage) + "\n"
+                + notes(head + "\n(the drawing so far: the new part fades in, the rest is dimmed)\n• " + text) + "\n</section>")
+        write(sid, body)
+
+
+def s19():
     body = f'''<section id="s19" data-transition="fade">
 <p class="h">In practice</p>
-{svg(1664, 710, core, L, T, "in", "Network A, a transfer zone and Network B joined by one-way links", "; --d:0s")}
-{lab("Network A", 0, 255, 360)}{lab("Transfer zone", 652, 255, 360)}{lab("Network B", 1304, 255, 360)}
-{svg(1664, 710, mg, L, T, "in", "A management network under each of them", "; --d:.5s")}
-{lab("Management", 40, 442, 280, "small mut", .5)}{lab("Management", 692, 442, 280, "small mut", .5)}{lab("Management", 1344, 442, 280, "small mut", .5)}
-{svg(1664, 710, row1, L, T, "in", "Corporate network on the internet, physical security, building and cooling, power plant, and an ops center fed one way from Network B", "; --d:1s")}
-{lab("Corporate<br>(internet)", 0, 21, 300, "small", 1)}{lab("Physical<br>security", 340, 21, 300, "small", 1)}{lab("Building &amp;<br>cooling", 680, 21, 300, "small", 1)}{lab("Power plant", 1020, 38, 300, "small", 1)}{lab("Ops center", 1364, 38, 300, "small", 1, "#ffb020")}
-{svg(1664, 710, dsk, L, T, "in", "One admin desk wired to every management network", "; --d:1.5s")}
-{svg(1664, 710, red, L, T, "in", "A red dashed improvised return path from Network B back to Network A", "; --d:2s")}
+{growth(5, final=True)}
 {notes("""
 S19 · Close · 0:45
-(the S1 drawing again, with everything this talk added: transfer zone, management networks, building systems, ops center, the desk, the way back)
+(the drawing after all five stories builds in once more: desk, management and alerts, people and photos, the way back, the extra networks)
 • Air-gapped networks are expensive to build and painful to operate, and that investment is wasted if daily operational friction forces engineers to route around the controls.
 • Design the management networks, the return paths, and the on-site staffing before day one, or your team will improvise them in production.
 → next slide: final words, thank you.
@@ -397,6 +451,6 @@ S19 · Close · 0:45
     write("s19", body)
 
 
-for f in (s3, s5, s6, s9, s10, s14, s15, s17, s19):
+for f in (s3, s5, s6, s9, s10, s14, s15, s17, s19, recaps):
     f()
 print("ok")

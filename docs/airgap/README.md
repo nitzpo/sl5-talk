@@ -29,12 +29,22 @@
 
 Third-party images are not committed (public repo); the blobs live in the artifact.
 
+## Structure (Dec 3, Nitzan's outline: "5 stories")
+Slide ids keep the Notion numbering, but the order is now (deck.json):
+- Opening: title, s1 "On paper" (notes: five stories, each adds to this drawing).
+- Story 1, files piling up → one station with access to every area: s2, s3, r1.
+- Story 2, a fan dies → iLO access and alerts, hard in a real air gap; alerts jump between networks; paging can't reach anyone: s13, s5, s4, r2.
+- Story 3, you need the vendor or a senior engineer → no remote access, no Slack → photos of the screen; then the triangle and failure statistics: s5b, s16 (props), s6a, s6, s7, s8, r3.
+- Story 4, did it arrive?: s14, r4.
+- Story 5, way more networks than expected: s9, s10, s11, s12, s15, r5.
+- What changes at an RSI site: s17, s18 (photo callback). Close: s19 "In practice", thanks.
+- r1…r5 = the growing drawing (`growth()` in gen.py): after each story the new layer fades in and older layers dim; s19 builds all layers in story order.
+
 ## Decisions (Dec 3)
 - Vendor product photos OK with a credit line (S1 Advenica, S12 Belkin).
 - S12 (Nitzan: "we have many KVMs on the desk"): a tower of 8 identical KVMs drops in on arrival, rising off the top of the slide; then the text.
 - QR on the last slide → LinkedIn.
 - Added screen text kept: S8 "16,384 GPUs, 54 days"; S14 heading "Did it arrive?".
 - 15-min cut: hide S7 (staffing math); its notes say so. S13 (broken fan) is no longer cut: it now opens part 1.
-- Order changes (not in the Notion plan): S6a "Who fixes it?" before the triangle; S13 (broken fan, "Which one?") moved before S4, its management lines moved to S11's notes. S5b "How do you get help?" (the phone-photo as the way logs reach a senior engineer or vendor support) after S5; S18 reuses the photo as the callback with "Weights don't fit in a photo. A research idea does." on screen.
 - S15 quote credit: "A former team member".
 - Still open (plan): the team member's real S2 story; desk photo from the team member (would replace the S12 gag); classified details stay off the slides.
