@@ -217,14 +217,15 @@ def s10():
         ("Power<br>plant", 540, 752, 270, 128, 1),
         ("Transfer<br>zone", 540, 250, 236, 186, -1),
     ]
-    out = []
-    for k, (t, l, tp, w, h, r) in enumerate(marks, start=1):
-        if k == 6:  # label at the bottom of the box, under the figure's arrows
+    # click 1: margin note on the paper, right of the figure (Nitzan: the 2-network design may work if very small, in one location)
+    out = ['<p class="mkt fragment" data-fragment-index="1" style="position:absolute; left:1262px; top:540px; width:270px; font-size:36px; transform:rotate(-2deg)">Works if it’s small, in one place</p>']
+    for k, (t, l, tp, w, h, r) in enumerate(marks, start=2):
+        if k == 7:  # label at the bottom of the box, under the figure's arrows
             inner, jc = '<p class="mkt" style="font-size:28px">Transfer zone</p>', "; justify-content:flex-end; padding-bottom:4px"
         else:
             inner, jc = f'<p class="mkt">{t}</p>', ""
         out.append(f'<div class="mk fragment" data-fragment-index="{k}" style="left:{l}px; top:{tp}px; width:{w}px; height:{h}px; transform:rotate({r}deg){jc}">{inner}</div>')
-        out.append(counter(2 + k, "fragment", k))
+        out.append(counter(1 + k, "fragment", k))
     body = f'''<section id="s10" class="foot" data-transition="fade">
 {fig_common()}
 {counter(2)}
@@ -232,8 +233,9 @@ def s10():
 {CREDIT_FIG}
 {notes("""
 S10 · The networks everybody misses · 1:15
-(6 clicks; each draws one red box on the figure and the counter goes up by one, from 2 to 8)
-• Cameras, badge readers, rack cooling, power monitoring: none of them appear on that diagram.
+(7 clicks: a margin note, then one red box per click; the counter goes up by one per box, from 2 to 8)
+▶ (margin note) This architecture may work if it’s very small, in one location.
+• Grow it, and the things that diagram doesn’t show need networks of their own: cameras, badge readers, rack cooling, power monitoring.
 ▶ Corporate (internet). In our environment, building systems lived on a separate corporate network that was itself air-gapped. At an AI lab, corporate IT is on the internet.
 ▶ Management.
 ▶ Physical security. Put physical security or HVAC on corporate IT and you recreate the Target breach, except the pivot leads to model weights instead of credit cards.
