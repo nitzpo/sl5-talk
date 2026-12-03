@@ -85,3 +85,5 @@ section.foot { padding: 128px 128px 160px; }
 .ln { animation: lnin .3s ease-out both; animation-delay: calc(var(--i) * 2s); }
 @keyframes feed { 0% { transform: translateY(0px) } 47.83% { transform: translateY(0px) } 100% { transform: translateY(-676px) } }
 .feed { animation: feed 46s linear both; }
+@keyframes drop{0%{opacity:0;transform:translateY(-260px);animation-timing-function:cubic-bezier(.55,0,1,.45)} 62%{opacity:1;transform:translateY(0px);animation-timing-function:ease-out} 80%{transform:translateY(-12px);animation-timing-function:ease-in} 100%{opacity:1;transform:translateY(0px)}}
+.drop{animation:drop .6s linear both;animation-delay:var(--d,0s)}

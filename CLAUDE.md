@@ -16,6 +16,9 @@ Subtitle: *Protecting from superpowers, and against rogue AI* (final, v7.5, Nov 
 - 30-min live calibration session (20/45 variants). Build notes + decisions: `docs/sl5con/README.md`. Source of truth: Notion "SL5Con talk (Dec 4): plan and question bank" (link in that README); build brief linked there too.
 - Deck: `deck/public/sl5con/` (separate variant; Tel Aviv deck must keep working). Same poll worker; runs have a talk; Tel Aviv's live run 3 "PROD1" is locked: never touch it.
 
+## Third talk: "Air gaps are nice. In theory" (Dec 2026)
+- 15–20 min, no polls. Deck = Claude Slides artifact (public), source copy in `deck/airgap/project/`, generator `tools/airgap/gen.py`. How to edit/publish, images, decisions: `docs/airgap/README.md`. Source of truth: Notion plan v2 (link there); don't mirror it here (non-public notes).
+
 ## User preferences
 - Extremely concise in all interactions and commits; sacrifice grammar.
 - Plans end with a list of unresolved questions (concise).
