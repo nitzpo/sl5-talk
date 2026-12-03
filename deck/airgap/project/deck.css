@@ -87,3 +87,9 @@ section.foot { padding: 128px 128px 160px; }
 .feed { animation: feed 46s linear both; }
 @keyframes drop{0%{opacity:0;transform:translateY(-260px);animation-timing-function:cubic-bezier(.55,0,1,.45)} 62%{opacity:1;transform:translateY(0px);animation-timing-function:ease-out} 80%{transform:translateY(-12px);animation-timing-function:ease-in} 100%{opacity:1;transform:translateY(0px)}}
 .drop{animation:drop .6s linear both;animation-delay:var(--d,0s)}
+.agd{display:flex;align-items:baseline;gap:56px}
+.agd-n{font-family:'JetBrains Mono','Courier New',monospace;font-size:72px;font-weight:700;line-height:1;color:#8a9099;width:56px}
+@keyframes agd-dim{from{color:#f2f0ea}} @keyframes agd-amb{from{color:#f2f0ea}}
+.agd-done{color:#5f656e;animation:agd-dim .8s ease .5s both}
+.agd-now{color:#ffb020;animation:agd-amb .8s ease .5s both}
+@keyframes agd-ndim{from{color:#8a9099}} .agd-n.agd-done,.agd-n.agd-now{animation-name:agd-ndim}

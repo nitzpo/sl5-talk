@@ -4,7 +4,7 @@
 
 - **Content source of truth:** Notion "SL5 Talk 2: Air gaps are nice. In theory (plan v2)": https://app.notion.com/p/42b58933bf328108aa18e8e979d15e2d. Not mirrored here: its reference sections hold notes that are not public. When Nitzan says "plan updated": re-fetch it, diff by slide, update the deck.
 - **Deck:** a Claude Slides artifact, not the `deck/public` engine: https://claude.ai/artifact/F9GPjxmRcqPKLUZw54ZVVE (slug `7287608a-1542-4602-a1cf-47e3d83adb85`). Made public by Nitzan on Dec 3.
-- `deck/airgap/project/` = copy of the artifact's own files (`deck.json`, `deck.css`, `slides/<id>.html`). Slide ids follow the Notion numbering (`title`, `s1`…`s19`, `thanks`; S0 and Poll 2 dropped).
+- `deck/airgap/project/` = copy of the artifact's own files (`deck.json`, `deck.css`, `slides/<id>.html`). Slide ids follow the Notion numbering (`title`, `s1`…`s19`, `thanks`; S0 and Poll 2 dropped), plus `agenda` (after title) and `agenda2` (before s17), which are not in the Notion plan.
 
 ## Editing
 1. Nitzan may edit in the artifact editor: check `get_artifact` version first; if it moved, read the changed files back (`list_files` + `read_file`) into `deck/airgap/project/` before editing.
@@ -32,6 +32,7 @@ Third-party images are not committed (public repo); the blobs live in the artifa
 ## Decisions (Dec 3)
 - Vendor product photos OK with a credit line (S1 Advenica, S12 Belkin).
 - S12 (Nitzan: "we have many KVMs on the desk"): a tower of 8 identical KVMs drops in on arrival, rising off the top of the slide; then the text.
+- Agenda (Nitzan picked the high-level two-part version over a three-jobs map and a "list of jobs" heading): "1 How air gaps really run / 2 What changes at AI labs" after the title; it returns before S17 with part 1 dimmed and part 2 amber.
 - QR on the last slide → LinkedIn.
 - Added screen text kept: S8 "16,384 GPUs, 54 days"; S14 heading "Did it arrive?".
 - 15-min cut: hide S7 (staffing math) and S13 (broken fan); notes say so.
