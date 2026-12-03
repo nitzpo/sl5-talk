@@ -9,7 +9,7 @@
 ## Editing
 1. Nitzan may edit in the artifact editor: check `get_artifact` version first; if it moved, read the changed files back (`list_files` + `read_file`) into `deck/airgap/project/` before editing.
 2. Edit here. Drawing-heavy slides (s3 s5 s6 s9 s10 s14 s15 s17 s19) come from `python3 -I tools/airgap/gen.py deck/airgap` (overwrites them; put changes in gen.py). The rest are hand-written.
-3. Publish: `publish_files`, mode patch, `base_version` = live version; while the artifact is public also `shared_live: "public"` + `artifact_title`.
+3. Publish: `get_artifact` right before every publish (a patch lands on the live version even with an older `base_version`, so an editor save in between gets overwritten silently); `publish_files`, mode patch, `base_version` = live version; while the artifact is public also `shared_live: "public"` + `artifact_title`.
 4. Commit the same files here.
 - QR on `thanks`: `node tools/airgap/qr.cjs deck/public/js/vendor/qrcode.js <url>` → paste the SVG.
 - Speaker notes: plain text in each slide's last `<aside>` (≤4000 chars), from the plan's "Say" bullets; ▶ = click, "MUST SAY:" = bold lines.
@@ -35,6 +35,6 @@ Third-party images are not committed (public repo); the blobs live in the artifa
 - QR on the last slide → LinkedIn.
 - Added screen text kept: S8 "16,384 GPUs, 54 days"; S14 heading "Did it arrive?".
 - 15-min cut: hide S7 (staffing math); its notes say so. S13 (broken fan) is no longer cut: it now opens part 1.
-- Order changes (not in the Notion plan): S6a "Who fixes it?" before the triangle; S13 (broken fan, "Which one?") moved before S4, its management lines moved to S11's notes.
+- Order changes (not in the Notion plan): S6a "Who fixes it?" before the triangle; S13 (broken fan, "Which one?") moved before S4, its management lines moved to S11's notes. S5b "How do you get help?" (the phone-photo as the way logs reach a senior engineer or vendor support) after S5; S18 reuses the photo as the callback with "Weights don't fit in a photo. A research idea does." on screen.
 - S15 quote credit: "A former team member".
 - Still open (plan): the team member's real S2 story; desk photo from the team member (would replace the S12 gag); classified details stay off the slides.
