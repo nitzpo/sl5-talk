@@ -34,6 +34,7 @@ Third-party images are not committed (public repo); the blobs live in the artifa
 - S12 (Nitzan: "we have many KVMs on the desk"): a tower of 8 identical KVMs drops in on arrival, rising off the top of the slide; then the text.
 - QR on the last slide → LinkedIn.
 - Added screen text kept: S8 "16,384 GPUs, 54 days"; S14 heading "Did it arrive?".
-- 15-min cut: hide S7 (staffing math) and S13 (broken fan); notes say so.
+- 15-min cut: hide S7 (staffing math); its notes say so. S13 (broken fan) is no longer cut: it now opens part 1.
+- Order changes (not in the Notion plan): S6a "Who fixes it?" before the triangle; S13 (broken fan, "Which one?") moved before S4, its management lines moved to S11's notes.
 - S15 quote credit: "A former team member".
 - Still open (plan): the team member's real S2 story; desk photo from the team member (would replace the S12 gag); classified details stay off the slides.
