@@ -462,19 +462,24 @@ def recaps():
 
 def s19():
     body = f'''<section id="s19" data-transition="fade">
-<p class="h">In practice</p>
+<div class="fragment fadeback" data-fragment-index="1" style="position:absolute; left:0px; top:0px; width:1920px; height:1080px">
+<p class="h" style="position:absolute; left:128px; top:128px">In practice</p>
 {growth(5, final=True)}
+</div>
+<p class="l fragment" data-fragment-index="1" style="position:absolute; left:128px; top:400px; width:1664px">If you don’t design it,<br><span class="amb">your team will improvise it.</span></p>
 {notes("""
-S19 · Close · 0:45
+S19 · Close · 1:00
 (the drawing after all five stories builds in once more: desk, management and alerts, people and photos, the way back, the extra networks)
 • Air-gapped networks are expensive to build and painful to operate, and that investment is wasted if daily operational friction forces engineers to route around the controls.
-• Design the management networks, the return paths, and the on-site staffing before day one, or your team will improvise them in production.
+• At an AI lab, all five happen at machine speed, and some of the insiders are agents.
+▶ (the drawing dims; the line appears) Design the management networks, the return paths, and the on-site staffing before day one.
+MUST SAY: "If you don’t design it, your team will improvise it."
 → next slide: final words, thank you.
 """)}
 </section>'''
     write("s19", body)
 
 
-for f in (s3, s5, s6, s9, s10, s14, s15, s17, s19, recaps):
+for f in (s3, s5, s6, s9, s10, s14, s15, s19, recaps):  # s17 (AI agents' requests) dropped Dec 4
     f()
 print("ok")

@@ -94,3 +94,4 @@ section.foot { padding: 128px 128px 160px; }
 .stn{font-family:'JetBrains Mono','Courier New',monospace;font-size:64px;font-weight:700;line-height:1.1;color:#ffb020}
 .lesson{position:absolute;left:128px;top:116px;width:1664px;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-1px;color:#ffb020}
 .shade-top{position:absolute;left:0px;top:0px;width:1920px;height:440px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0))}
+.fragment.fadeback{opacity:1;transition:opacity .8s ease} .fragment.fadeback.visible{opacity:.08}

@@ -37,7 +37,7 @@ Slide ids keep the Notion numbering, but the order is now (deck.json):
 - Story 3, you need the vendor or a senior engineer → no remote access, no Slack → photos of the screen; then the triangle and failure statistics: s5b, s16 (props), s6a, s6, s7, s8, r3.
 - Story 4, did it arrive?: s14, r4.
 - Story 5, way more networks than expected: s9, s10, s11, s12, s15, r5.
-- What changes at an RSI site: s17, s18 (photo callback). Close: s19 "In practice", thanks.
+- Close: s19 "In practice" (the drawing builds in) ▶ the drawing fades and "If you don't design it, your team will improvise it." appears; thanks. The AI part (s17 agents' requests, s18 photo callback) was removed Dec 4; its point is one spoken sentence in s19's notes.
 - Every story opens with `story_head(n, title)` (amber number + the incident: 1 Files are piling up, 2 A fan died, 3 You need help, 4 Did it arrive?, 5 How many networks?) and closes on its recap, which shows the story's line in amber (MUST SAY moved there).
 - r1…r5 = the growing drawing (`growth()` in gen.py): after each story the new layer fades in and older layers dim; s19 builds all layers in story order.
 
