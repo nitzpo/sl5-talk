@@ -38,6 +38,7 @@ Slide ids keep the Notion numbering, but the order is now (deck.json):
 - Story 4, did it arrive?: s14, r4.
 - Story 5, way more networks than expected: s9, s10, s11, s12, s15, r5.
 - What changes at an RSI site: s17, s18 (photo callback). Close: s19 "In practice", thanks.
+- Every story opens with `story_head(n, title)` (amber number + the incident: 1 Files are piling up, 2 A fan died, 3 You need help, 4 Did it arrive?, 5 How many networks?) and closes on its recap, which shows the story's line in amber (MUST SAY moved there).
 - r1…r5 = the growing drawing (`growth()` in gen.py): after each story the new layer fades in and older layers dim; s19 builds all layers in story order.
 
 ## Decisions (Dec 3)

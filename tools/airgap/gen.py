@@ -118,7 +118,7 @@ S3 · Three places · 1:15
 • When something stalls, you need admin access to both sides and the zone in between.
 ▶ (a person walks between the rooms) The first time, you walk between rooms.
 ▶ (one desk, lines to all three) By the tenth time, someone asks for one desk wired to all three.
-MUST SAY: "That desk is now the most connected seat in the building."
+(its line lands on the recap that follows)
 """)}
 </section>'''
     write("s3", body)
@@ -185,6 +185,16 @@ def fig_common():
             f'style="position:absolute; left:{FX}px; top:{FY}px; width:1096px; height:784px; object-fit:contain">')
 
 
+def story_head(n, title, pin=True):
+    """Story opener: amber number + the incident in plain words."""
+    c = "sth pin" if pin else "sth"
+    return f'<div class="{c}"><p class="stn">{n}</p><p class="h">{title}</p></div>'
+
+
+# S9/S10: the figure group, scaled down to leave room for the story header
+FIGWRAP = '<div style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; transform-origin:128px 96px; transform:translate(0px,134px) scale(.84)">'
+
+
 def counter(n, cls="", idx=None):
     i = f' data-fragment-index="{idx}"' if idx else ""
     c = ("cnt " + cls).strip()
@@ -196,11 +206,14 @@ CREDIT_FIG = '<p class="credit">Figure 1, SL5 Standard (standard.sl5.org/securit
 
 def s9():
     body = f'''<section id="s9" class="foot" data-transition="fade">
+{story_head(5, "How many networks?")}
+{FIGWRAP}
 {fig_common()}
+</div>
 {counter(2)}
 {CREDIT_FIG}
 {notes("""
-S9 · What the standard draws · 0:30
+S9 · Story 5: how many networks? · 0:30
 • The SL5 Standard draws two networks: the broader SL5 Network, air-gapped and spanning facilities and remote offices, and Weight Enclaves inside it.
 """)}
 </section>'''
@@ -218,6 +231,7 @@ def s10():
         ("Transfer<br>zone", 540, 250, 236, 186, -1),
     ]
     # click 1: margin note on the paper, right of the figure (Nitzan: the 2-network design may work if very small, in one location)
+    cnts = []
     out = ['<p class="mkt fragment" data-fragment-index="1" style="position:absolute; left:1262px; top:540px; width:270px; font-size:36px; transform:rotate(-2deg)">Works if it’s small, in one place</p>']
     for k, (t, l, tp, w, h, r) in enumerate(marks, start=2):
         if k == 7:  # label at the bottom of the box, under the figure's arrows
@@ -225,11 +239,15 @@ def s10():
         else:
             inner, jc = f'<p class="mkt">{t}</p>', ""
         out.append(f'<div class="mk fragment" data-fragment-index="{k}" style="left:{l}px; top:{tp}px; width:{w}px; height:{h}px; transform:rotate({r}deg){jc}">{inner}</div>')
-        out.append(counter(1 + k, "fragment", k))
+        cnts.append(counter(1 + k, "fragment", k))
     body = f'''<section id="s10" class="foot" data-transition="fade">
+{story_head(5, "How many networks?")}
+{FIGWRAP}
 {fig_common()}
-{counter(2)}
 {chr(10).join(out)}
+</div>
+{counter(2)}
+{chr(10).join(cnts)}
 {CREDIT_FIG}
 {notes("""
 S10 · The networks everybody misses · 1:15
@@ -267,14 +285,14 @@ def s14():
     back_svg = (f'<svg class="fragment" data-fragment-index="1" aria-label="An arrow back from the receiver" style="position:absolute; left:0px; top:98px" '
                 f'width="512" height="220" viewBox="0 0 512 220">{back}</svg>')
     body = f'''<section id="s14" data-transition="fade" style="display:flex; flex-direction:column">
-<p class="h">Did it arrive?</p>
+{story_head(4, "Did it arrive?", pin=False)}
 <div style="display:flex; gap:64px; margin-top:auto; margin-bottom:auto">
 {col("Send twice", c1)}
 {col("Error-correct", c2)}
 {col("Ask", c3, back_svg)}
 </div>
 {notes("""
-S14 · How do you know it arrived? · 0:45
+S14 · Story 4: did it arrive? · 0:45
 • A pure one-way link gives the sender no confirmation.
 • To know a transfer actually arrived, you need retries, error correction, or an acknowledgment.
 ▶ (arrow back under Ask) An acknowledgment requires a path back.
@@ -302,7 +320,7 @@ S15 · The way back · 0:45
 • Some of the connections between networks aren’t on any diagram at all.
 • (quote on screen, from a former team member, translated)
 ▶ (two networks; a red dashed line appears between them) When operators have no approved return path to troubleshoot or confirm transfers, they build cross-connections between networks to get the job done.
-MUST SAY: "When the design gives no way back, people build one."
+(its line lands on the recap that follows)
 """)}
 </section>'''
     write("s15", body)
@@ -420,19 +438,25 @@ def growth(stage, final=False):
     return "\n".join(out)
 
 
-RECAPS = {
-    1: ("r1", "Recap: story 1 · 0:10", "Story 1 adds the admin desk: one seat with access to all three."),
-    2: ("r2", "Recap: story 2 · 0:10", "Story 2 adds a management network under each network, and an alert path that hops one way, network to network, to the ops center."),
-    3: ("r3", "Recap: story 3 · 0:10", "Story 3 adds people on site around the clock, and photos of the screen leaving the room."),
-    4: ("r4", "Recap: story 4 · 0:10", "Story 4 adds a way back."),
-    5: ("r5", "Recap: story 5 · 0:10", "Story 5 adds the networks nobody draws: corporate, physical security, building and cooling, power."),
+RECAPS = {  # stage: (id, notes head, what the drawing gains, the story's line)
+    1: ("r1", "Recap: story 1 · 0:15", "Story 1 adds the admin desk: one seat with access to all three.",
+        "That desk is now the most connected seat in the building."),
+    2: ("r2", "Recap: story 2 · 0:15", "Story 2 adds a management network under each network, and an alert path that hops one way, network to network, to the ops center.",
+        "The more critical the network, the more management it carries."),
+    3: ("r3", "Recap: story 3 · 0:15", "Story 3 adds people on site around the clock, and photos of the screen leaving the room.",
+        "Removing remote access means adding insiders."),
+    4: ("r4", "Recap: story 4 · 0:15", "Story 4 adds a way back.",
+        "Knowing it arrived needs a way back."),
+    5: ("r5", "Recap: story 5 · 0:15", "Story 5 adds the networks nobody draws: corporate, physical security, building and cooling, power.",
+        "When the design gives no way back, people build one."),
 }
 
 
 def recaps():
-    for stage, (sid, head, text) in RECAPS.items():
-        body = (f'<section id="{sid}" data-transition="fade">\n' + growth(stage) + "\n"
-                + notes(head + "\n(the drawing so far: the new part fades in, the rest is dimmed)\n• " + text) + "\n</section>")
+    for stage, (sid, head, text, lesson) in RECAPS.items():
+        body = (f'<section id="{sid}" data-transition="fade">\n<p class="lesson">{lesson}</p>\n' + growth(stage) + "\n"
+                + notes(head + "\n(the story's line on top; the drawing so far below: the new part fades in, the rest is dimmed)\n"
+                        + f'MUST SAY: "{lesson}"\n• ' + text) + "\n</section>")
         write(sid, body)
 
 

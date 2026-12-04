@@ -41,7 +41,7 @@ section.foot { padding: 128px 128px 160px; }
 .paper { position: absolute; left: 128px; top: 96px; width: 1420px; height: 824px; background: #f7f5f0; border-radius: 6px; }
 .mk { position: absolute; box-sizing: border-box; border: 5px solid #d0241b; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .mkt { font-family: 'Permanent Marker', 'Comic Sans MS', cursive; color: #d0241b; font-size: 32px; line-height: 1.05; text-align: center; }
-.cnt { position: absolute; left: 1592px; top: 330px; width: 200px; height: 330px; background: #0c0d10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.cnt { position: absolute; left: 1592px; top: 410px; width: 200px; height: 330px; background: #0c0d10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .cn { font-size: 200px; font-weight: 800; line-height: 1; letter-spacing: -6px; text-align: center; }
 .cw { font-size: 36px; font-weight: 600; color: #a9aeb6; text-align: center; }
 
@@ -87,3 +87,10 @@ section.foot { padding: 128px 128px 160px; }
 .feed { animation: feed 46s linear both; }
 @keyframes drop{0%{opacity:0;transform:translateY(-260px);animation-timing-function:cubic-bezier(.55,0,1,.45)} 62%{opacity:1;transform:translateY(0px);animation-timing-function:ease-out} 80%{transform:translateY(-12px);animation-timing-function:ease-in} 100%{opacity:1;transform:translateY(0px)}}
 .drop{animation:drop .6s linear both;animation-delay:var(--d,0s)}
+/* stories: opener header (number + incident), recap punchline */
+.sth{display:flex;align-items:baseline;gap:32px}
+.sth.pin{position:absolute;left:128px;top:128px}
+.sth.photo{text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.stn{font-family:'JetBrains Mono','Courier New',monospace;font-size:64px;font-weight:700;line-height:1.1;color:#ffb020}
+.lesson{position:absolute;left:128px;top:116px;width:1664px;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-1px;color:#ffb020}
+.shade-top{position:absolute;left:0px;top:0px;width:1920px;height:440px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0))}
