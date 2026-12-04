@@ -1,0 +1,10 @@
+<section id="s8" class="foot" data-transition="fade" style="display:flex; align-items:center; gap:64px">
+<div style="width:680px; display:flex; flex-direction:column; gap:24px">
+<p style="font-size:88px; font-weight:800; line-height:1.06; letter-spacing:-2px">1 failure<br>every <span class="amb">3 hours</span></p>
+<p class="lab mut">16,384 GPUs, 54 days</p>
+<p class="h fragment" data-fragment-index="1" style="margin-top:72px">Spare capacity?</p>
+</div>
+<img src="/_blob/33b921ff0222b18118a369fed0e093a8" alt="Table 5 of Meta’s Llama 3 paper: root causes of 419 unexpected interruptions in 54 days of pre-training, led by faulty GPUs, GPU memory, software bugs and network switches and cables" style="width:920px; height:556px; object-fit:contain; border-radius:8px">
+<p class="credit">Meta, “The Llama 3 Herd of Models” (2024), Table 5</p>
+<aside>S8 · Every three hours · 1:00<br>• Meta recorded 419 unplanned interruptions over 54 days on 16,384 GPUs: roughly one failure every three hours.<br>• In synchronous training, one dead GPU or optic halts the run.<br>▶ (Spare capacity?) Spare capacity buys time to keep training, not a pass on fixing hardware. Someone still has to investigate, pull the failed part, and bring a replacement in.<br>• And it’s not just GPUs: switches, optics, storage, power, cooling, diodes.<br>• Automation handled most of Meta’s recoveries, which shrinks the human insider count, but shifts that trust onto the orchestration software itself.</aside>
+</section>

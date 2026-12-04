@@ -16,6 +16,9 @@ Subtitle: *Protecting from superpowers, and against rogue AI* (final, v7.5, Nov 
 - 30-min live calibration session (20/45 variants). Build notes + decisions: `docs/sl5con/README.md`. Source of truth: Notion "SL5Con talk (Dec 4): plan and question bank" (link in that README); build brief linked there too.
 - Deck: `deck/public/sl5con/` (separate variant; Tel Aviv deck must keep working). Same poll worker; runs have a talk; Tel Aviv's live run 3 "PROD1" is locked: never touch it.
 
+## Third talk: "Air gaps are nice. In theory" (Dec 2026)
+- 15–20 min, no polls. Deck = Claude Slides artifact (public), source copy in `deck/airgap/project/`, generator `tools/airgap/gen.py`. How to edit/publish, images, decisions: `docs/airgap/README.md`. Source of truth: Notion plan v2 (link there); don't mirror it here (non-public notes).
+
 ## User preferences
 - Extremely concise in all interactions and commits; sacrifice grammar.
 - Plans end with a list of unresolved questions (concise).
@@ -113,7 +116,8 @@ The user generates the photoreal images in Gemini (Nano Banana Pro); prompts are
   - ⚠️ Learning (Nov 19, review): `.fwd` = the slide was *entered* forward. A click animation keyed on it never plays after a jump/reload + click. Key in-slide click animations on the step hook's `dir` (class set when `s === N && dir === 1`), and give every other way into that step the final state.
   - ⚠️ Learning (Nov 30, Nitzan: "it shows bars of results, then disappears and starts counting"): SL5Con's load-time fetch of every group (all closed) left bars in the store; entering a poll slide rendered them before the open took effect. When the deck changes server state, update local state synchronously before the first render; check by sampling the screen every 50 ms right after entry, not one screenshot seconds later.
   - ⚠️ Learning (Nov 30, Nitzan: "weird animation going from number of voters to results"): a property transitioned on a class that JS adds later (outline-color on `.is-model`) starts from its default (currentColor = white) → a flash. Give the base state the same property with the start value. Also (Nov 30): the SL5Con admin page made every new run an SL5Con run (`newTalk="sl5con"`), so `tools/e2e.mjs` (Tel Aviv) failed 3 checks; I hadn't run it after M1. Run e2e after any poll/admin change, Tel Aviv included.
-  - ⚠️ Learning (Nov 30, Nitzan: "why does it show my number before the vote?"): anything on screen during a vote (the bottom strip too) must not show my answer: it anchors the room.
+  - ⚠️ Learning (Dec 4, Nitzan: "Not just the ordering should have changed… build it around the stories"): when given an outline to build the talk around, change what's on screen so the structure is visible (each section's opener and closing line), not just the slide order. Check: could someone flipping thumbnails name the sections?
+- ⚠️ Learning (Nov 30, Nitzan: "why does it show my number before the vote?"): anything on screen during a vote (the bottom strip too) must not show my answer: it anchors the room.
   - ⚠️ Learning (Nov 30, Nitzan: "this is bad; do you even look at what you generate?"): S12's before/after ran into the bottom strip when the revote picked a two-question topic; I had only ever looked at the one-question pick. Every dynamic variant (revote pick, number of rows, wrapped labels, demo vs real data) is a layout to check: run `tools/sl5con/layout.cjs`, then look at each changed slide at each click.
   - ⚠️ Learning: Workers Builds overrides the Worker name with the connected Worker, so `wrangler deploy --env dev` in `vote`'s branch trigger deployed to **live `vote`**. Never deploy another worker from a build trigger; each worker gets its own build config.
 

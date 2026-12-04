@@ -1,0 +1,97 @@
+/* Air gaps are nice. In theory. Dark deck, one amber accent, red only for things that break the rules. */
+body { font-family: 'Inter', Arial, sans-serif; color: #f2f0ea; font-size: 36px; line-height: 1.3; }
+section { background: #0c0d10; padding: 128px; box-sizing: border-box; }
+section.alt { background: #15171c; }
+section.ink { background: #060607; }
+section.black { background: #000000; }
+section.accent { background: #ffb020; color: #17130a; }
+section.foot { padding: 128px 128px 160px; }
+
+/* type scale: 200 / 104 / 64 / 36 / 26 (24 for sources) */
+.xl { font-size: 200px; font-weight: 800; line-height: 1; letter-spacing: -6px; }
+.l { font-size: 104px; font-weight: 800; line-height: 1.06; letter-spacing: -3px; }
+.h { font-size: 64px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; }
+.lab { font-size: 36px; font-weight: 600; line-height: 1.2; }
+.sm { font-size: 26px; line-height: 1.3; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; letter-spacing: 0px; }
+.mut { color: #a9aeb6; }
+.dim { color: #8a9099; }
+.amb { color: #ffb020; }
+.red { color: #ff5a4e; }
+.ctr { text-align: center; }
+.credit { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.3; color: #8a9099; }
+
+/* labels pinned over line drawings */
+.nl { position: absolute; font-size: 36px; font-weight: 600; line-height: 1.2; text-align: center; }
+.nl.small { font-size: 28px; }
+.nl.grey { color: #8a9099; }
+
+/* photo still to come: a visible empty frame, never mistaken for the final picture */
+.ph { position: absolute; box-sizing: border-box; background: #14161a; border: 3px dashed #3a3f47; border-radius: 14px; }
+
+/* monitoring tile (S2) */
+.tile { background: #15171c; border: 2px solid #2a2e35; border-radius: 18px; padding: 56px 120px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+/* alert panel (S4) */
+.alert { width: 860px; background: #15171c; border: 2px solid #2a2e35; border-radius: 18px; padding: 40px 44px; display: flex; flex-direction: column; gap: 26px; }
+.arow { display: flex; gap: 24px; align-items: baseline; border-left: 6px solid #ffb020; padding-left: 22px; }
+.arow.err { border-left: 6px solid #ff5a4e; }
+
+/* red marker notes on the SL5 Standard figure (S10) */
+.paper { position: absolute; left: 128px; top: 96px; width: 1420px; height: 824px; background: #f7f5f0; border-radius: 6px; }
+.mk { position: absolute; box-sizing: border-box; border: 5px solid #d0241b; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.mkt { font-family: 'Permanent Marker', 'Comic Sans MS', cursive; color: #d0241b; font-size: 32px; line-height: 1.05; text-align: center; }
+.cnt { position: absolute; left: 1592px; top: 410px; width: 200px; height: 330px; background: #0c0d10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.cn { font-size: 200px; font-weight: 800; line-height: 1; letter-spacing: -6px; text-align: center; }
+.cw { font-size: 36px; font-weight: 600; color: #a9aeb6; text-align: center; }
+
+/* terminal (S17) */
+.term { position: absolute; left: 128px; top: 128px; width: 1664px; height: 790px; box-sizing: border-box; background: #0f1114; border: 2px solid #2a2e35; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.tbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 36px; border-bottom: 2px solid #2a2e35; }
+.twin { height: 624px; overflow: hidden; margin: 34px 36px 0px 36px; }
+.ln { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 52px; white-space: nowrap; color: #d9d6cf; }
+
+/* click steps (fragments): the plain rule is the look before the click */
+.fragment { opacity: 0; transition: opacity .5s ease; }
+.fragment.visible { opacity: 1; }
+.fragment.dimout { opacity: 1; }
+.fragment.dimout.visible { opacity: .22; }
+.fragment.hideout { opacity: 1; }
+.fragment.hideout.visible { opacity: 0; }
+.fragment.later { transition: opacity .6s ease .9s; }
+.fragment.shrink { opacity: 1; transition: opacity .8s ease, transform .8s ease; }
+.fragment.shrink.visible { opacity: .45; transform: translate(0px, 170px) scale(.7); }
+.fragment.grow { opacity: 1; transition: color .8s ease, transform .8s ease; }
+.fragment.grow.visible { color: #ffb020; transform: translate(-132px, 70px) scale(1.4); }
+
+/* arrival motion */
+@keyframes fadein { from { opacity: 0 } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) } }
+.in { animation: fadein .6s ease both; animation-delay: var(--d, 0s); }
+.up { animation: rise .6s ease both; animation-delay: var(--d, 0s); }
+
+/* counters that climb (S2 queue, S17 requests) */
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 90s linear both }
+.n.rq { animation: count 48s linear both }
+
+/* someone walking between rooms (S3) */
+@keyframes walk { from { transform: translateX(0px) } to { transform: translateX(1264px) } }
+.walker { animation: walk 7s ease-in-out infinite alternate; }
+
+/* agent requests arriving seconds apart, the window scrolling as they pile up (S17) */
+@keyframes lnin { from { opacity: 0 } }
+.ln { animation: lnin .3s ease-out both; animation-delay: calc(var(--i) * 2s); }
+@keyframes feed { 0% { transform: translateY(0px) } 47.83% { transform: translateY(0px) } 100% { transform: translateY(-676px) } }
+.feed { animation: feed 46s linear both; }
+@keyframes drop{0%{opacity:0;transform:translateY(-260px);animation-timing-function:cubic-bezier(.55,0,1,.45)} 62%{opacity:1;transform:translateY(0px);animation-timing-function:ease-out} 80%{transform:translateY(-12px);animation-timing-function:ease-in} 100%{opacity:1;transform:translateY(0px)}}
+.drop{animation:drop .6s linear both;animation-delay:var(--d,0s)}
+/* stories: opener header (number + incident), recap punchline */
+.sth{display:flex;align-items:baseline;gap:32px}
+.sth.pin{position:absolute;left:128px;top:128px}
+.sth.photo{text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.stn{font-family:'JetBrains Mono','Courier New',monospace;font-size:64px;font-weight:700;line-height:1.1;color:#ffb020}
+.lesson{position:absolute;left:128px;top:116px;width:1664px;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-1px;color:#ffb020}
+.shade-top{position:absolute;left:0px;top:0px;width:1920px;height:440px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0))}
+.fragment.fadeback{opacity:1;transition:opacity .8s ease} .fragment.fadeback.visible{opacity:.08}
