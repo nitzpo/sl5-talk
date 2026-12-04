@@ -12,7 +12,7 @@
 3. Publish: `get_artifact` right before every publish (a patch lands on the live version even with an older `base_version`, so an editor save in between gets overwritten silently); `publish_files`, mode patch, `base_version` = live version; while the artifact is public also `shared_live: "public"` + `artifact_title`.
 4. Commit the same files here.
 - QR on `thanks`: `node tools/airgap/qr.cjs deck/public/js/vendor/qrcode.js <url>` → paste the SVG.
-- Speaker notes: plain text in each slide's last `<aside>` (≤4000 chars), from the plan's "Say" bullets; ▶ = click, "MUST SAY:" = bold lines.
+- Speaker notes: plain text in each slide's last `<aside>` (≤4000 chars), one line per bullet joined with `<br>`: the viewer turns a plain newline into a space, from the plan's "Say" bullets; ▶ = click, "MUST SAY:" = bold lines.
 - Clicks = `.fragment` with an explicit `data-fragment-index` on every fragment (indexed ones run before unindexed ones).
 - Look check (artifact-emulator skill): edit view works (thumbnail clicks don't switch slides; ArrowRight does); Present mode doesn't start there, and uploaded images 404. So click-by-click motion and photos need Nitzan's eye.
 

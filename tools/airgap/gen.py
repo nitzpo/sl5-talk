@@ -16,7 +16,8 @@ BLOB = {
 
 
 def notes(text):
-    return "<aside>" + html.escape(text.strip(), quote=False) + "</aside>"
+    """Speaker notes: the Slides viewer keeps a line break only as <br> (a newline counts as a space)."""
+    return "<aside>" + "<br>".join(html.escape(l.strip(), quote=False) for l in text.strip().split("\n")) + "</aside>"
 
 
 def write(sid, body):
